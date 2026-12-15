@@ -1,0 +1,10 @@
+bigapp_customer_sync
+bigapp_document_search
+bigapp_frame_pipeline
+bigapp_log_analytics
+bigapp_order_fulfilment
+bigapp_sensor_timeseries
+chatgpt_1_library_lending
+chatgpt_2_tile_processor
+chatgpt_3_payment_reconciliation
+chatgpt_4_product_recommender

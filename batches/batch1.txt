@@ -1,0 +1,547 @@
+# ===== FILE: cpu_access_log_rollup.py =====
+"""Roll up a seeded web access log into per-endpoint request, error and latency totals."""
+import random
+
+META = {"label": "cpu", "difficulty": "subtle", "cause": "per-endpoint totals live in a list of rows that is scanned linearly for every log line instead of being looked up in a dict"}
+
+METHODS = ("GET", "POST", "PUT", "DELETE")
+STATUSES = (200, 200, 200, 201, 204, 301, 404, 500, 503)
+
+
+def make_lines(count, seed):
+    rng = random.Random(seed)
+    lines = []
+    for i in range(count):
+        bits = rng.getrandbits(48)
+        path = "/svc%02d/res%02d" % (bits % 40, (bits >> 6) % 15)
+        lines.append("2024-05-%02dT%02d:%02d:%02d %s %s %d %d" % (
+            1 + i % 28, (bits >> 10) % 24, (bits >> 15) % 60, (bits >> 21) % 60,
+            METHODS[(bits >> 27) % 4], path, STATUSES[(bits >> 29) % 9], 5 + (bits >> 33) % 895))
+    return lines
+
+
+def parse_line(line):
+    stamp, method, path, status, millis = line.split(" ")
+    return stamp, method, path, int(status), int(millis)
+
+
+def rollup(lines):
+    table = []
+    for line in lines:
+        stamp, method, path, status, millis = parse_line(line)
+        for row in table:
+            if row[0] == path:
+                break
+        else:
+            row = [path, 0, 0, 0]
+            table.append(row)
+        row[1] += 1
+        if status >= 500:
+            row[2] += 1
+        row[3] += millis
+    return table
+
+
+def busiest(table, count):
+    ranked = sorted(table, key=lambda row: (-row[1], row[0]))
+    return ranked[:count]
+
+
+def workload(scale):
+    lines = make_lines(30000 * scale, 101)
+    table = rollup(lines)
+    top = busiest(table, 10)
+    digest = 0
+    for path, hits, errors, millis in top:
+        digest = (digest * 1000003 + hits * 31 + errors * 7 + millis) % 998244353
+    return (len(table), sum(row[1] for row in table), sum(row[2] for row in table), digest)
+# ===== FILE: cpu_network_hop_distances.py =====
+"""Compute hop counts from seeded source nodes across several random service networks."""
+import random
+
+META = {"label": "cpu", "difficulty": "subtle", "cause": "the breadth-first search tests visited nodes with a membership scan over a growing list, making every edge check linear"}
+
+
+def build_network(nodes, extra_links, seed):
+    rng = random.Random(seed)
+    adjacency = [[] for _ in range(nodes)]
+    for v in range(1, nodes):
+        u = rng.randrange(v)
+        adjacency[u].append(v)
+        adjacency[v].append(u)
+    for _ in range(extra_links):
+        a = rng.randrange(nodes)
+        b = rng.randrange(nodes)
+        if a != b:
+            adjacency[a].append(b)
+            adjacency[b].append(a)
+    for neighbours in adjacency:
+        neighbours.sort()
+    return adjacency
+
+
+def hop_distances(adjacency, source):
+    dist = {source: 0}
+    seen = [source]
+    frontier = [source]
+    while frontier:
+        following = []
+        for u in frontier:
+            for v in adjacency[u]:
+                if v not in seen:
+                    seen.append(v)
+                    dist[v] = dist[u] + 1
+                    following.append(v)
+        frontier = following
+    return dist
+
+
+def degree_histogram(adjacency):
+    degrees = sorted(len(neighbours) for neighbours in adjacency)
+    histogram = {}
+    for d in degrees:
+        histogram[d] = histogram.get(d, 0) + 1
+    return histogram
+
+
+def workload(scale):
+    total_hops = 0
+    reach = 0
+    farthest = 0
+    busiest = 0
+    for index in range(scale):
+        adjacency = build_network(2600, 2800, 40 + index)
+        busiest += max(degree_histogram(adjacency))
+        for source in (0, 733 + index, 1800):
+            dist = hop_distances(adjacency, source)
+            reach += len(dist)
+            total_hops += sum(dist.values())
+            farthest = max(farthest, max(dist.values()))
+    return (reach, total_hops, farthest, busiest)
+# ===== FILE: cpu_room_booking_requests.py =====
+"""Accept room booking requests in arrival order, rejecting any that overlap an accepted booking."""
+import random
+
+META = {"label": "cpu", "difficulty": "obvious", "cause": "each request is checked against every accepted booking one by one instead of searching a sorted structure"}
+
+
+class RoomCalendar:
+    def __init__(self):
+        self.bookings = []
+
+    def is_free(self, start, end):
+        for s, e, _ in self.bookings:
+            if start < e and s < end:
+                return False
+        return True
+
+    def book(self, start, end, ident):
+        if self.is_free(start, end):
+            self.bookings.append((start, end, ident))
+            return True
+        return False
+
+
+def make_requests(count, horizon, seed):
+    rng = random.Random(seed)
+    out = []
+    for ident in range(count):
+        start = rng.randrange(horizon)
+        out.append((start, start + rng.randrange(1, 40), ident))
+    return out
+
+
+def idle_gaps(bookings):
+    ordered = sorted(bookings)
+    gaps = []
+    for prev, nxt in zip(ordered, ordered[1:]):
+        gaps.append(nxt[0] - prev[1])
+    gaps.sort(reverse=True)
+    return gaps[:5]
+
+
+def workload(scale):
+    accepted_total = 0
+    id_sum = 0
+    gap_sum = 0
+    for day in range(scale):
+        calendar = RoomCalendar()
+        for start, end, ident in make_requests(6000, 90000, 900 + day):
+            if calendar.book(start, end, ident):
+                id_sum += ident * (day + 1)
+        accepted_total += len(calendar.bookings)
+        gap_sum += sum(idle_gaps(calendar.bookings))
+    return (accepted_total, id_sum, gap_sum)
+# ===== FILE: cpu_account_balance_queries.py =====
+"""Answer as-of-date balance queries against a seeded ledger of deposits and withdrawals in cents."""
+import random
+
+META = {"label": "cpu", "difficulty": "obvious", "cause": "every balance query re-adds the whole ledger instead of sorting once and using running totals with a binary search"}
+
+
+def make_ledger(count, days, seed):
+    rng = random.Random(seed)
+    ledger = []
+    for _ in range(count):
+        day = rng.randrange(days)
+        cents = rng.randrange(-40000, 60000)
+        ledger.append((day, cents))
+    return ledger
+
+
+def lowest_running_balance(ledger):
+    ordered = sorted(ledger)
+    total = 0
+    lowest = 0
+    for _, cents in ordered:
+        total += cents
+        lowest = min(lowest, total)
+    return lowest
+
+
+def balance_as_of(ledger, day):
+    total = 0
+    for entry_day, cents in ledger:
+        if entry_day <= day:
+            total += cents
+    return total
+
+
+def workload(scale):
+    ledger = make_ledger(4000, 730, 31)
+    rng = random.Random(32)
+    digest = 0
+    negative = 0
+    for _ in range(1200 * scale):
+        day = rng.randrange(-5, 735)
+        balance = balance_as_of(ledger, day)
+        if balance < 0:
+            negative += 1
+        digest = (digest * 131 + balance) % 1000000007
+    return (digest, negative, lowest_running_balance(ledger))
+# ===== FILE: cpu_dna_motif_hits.py =====
+"""Locate known six-base motifs on both strands of a seeded DNA sequence and total hits per motif."""
+import random
+
+META = {"label": "cpu", "difficulty": "subtle", "cause": "each window is checked against a list of motifs with a linear membership test and index lookup instead of a dict keyed by motif"}
+
+BASES = "ACGT"
+K = 6
+
+
+def decode(number):
+    letters = []
+    for _ in range(K):
+        letters.append(BASES[number % 4])
+        number //= 4
+    return "".join(letters)
+
+
+def make_sequence(length, seed):
+    rng = random.Random(seed)
+    return "".join(rng.choices(BASES, k=length))
+
+
+def reverse_complement(seq):
+    return seq.translate(str.maketrans("ACGT", "TGCA"))[::-1]
+
+
+def gc_profile(seq, width):
+    return [seq[i:i + width].count("G") + seq[i:i + width].count("C") for i in range(0, len(seq), width)]
+
+
+def count_hits(seq, motifs):
+    counts = [0] * len(motifs)
+    for i in range(len(seq) - K + 1):
+        window = seq[i:i + K]
+        if window in motifs:
+            counts[motifs.index(window)] += 1
+    return counts
+
+
+def workload(scale):
+    rng = random.Random(5)
+    motifs = [decode(n) for n in rng.sample(range(4 ** K), 400)]
+    seq = make_sequence(60000 * scale, 6)
+    forward = count_hits(seq, motifs)
+    reverse = count_hits(reverse_complement(seq), motifs)
+    profile = gc_profile(seq, 50)
+    digest = 0
+    for i in range(len(motifs)):
+        digest = (digest * 31 + forward[i] * 7 + reverse[i]) % 1000003
+    return (sum(forward), sum(reverse), max(profile), digest)
+# ===== FILE: cpu_ticket_agent_assignment.py =====
+"""Assign incoming support tickets to the agent with the lowest current workload."""
+import random
+from dataclasses import dataclass
+
+META = {"label": "cpu", "difficulty": "obvious", "cause": "all agents are fully sorted for every ticket just to find the least loaded one instead of using a heap"}
+
+
+@dataclass
+class Agent:
+    ident: int
+    load: int = 0
+    handled: int = 0
+
+
+def make_tickets(count, seed):
+    rng = random.Random(seed)
+    return [(i, rng.randrange(1, 14)) for i in range(count)]
+
+
+def next_agent(agents):
+    ordered = sorted(agents, key=lambda a: (a.load, a.ident))
+    return ordered[0]
+
+
+def effort_percentiles(tickets):
+    efforts = sorted(effort for _, effort in tickets)
+    n = len(efforts)
+    return [efforts[n * p // 100] for p in (50, 90, 99)]
+
+
+def workload(scale):
+    agents = [Agent(i) for i in range(400)]
+    tickets = make_tickets(3500 * scale, 55)
+    digest = 0
+    for ticket_id, effort in tickets:
+        agent = next_agent(agents)
+        agent.load += effort
+        agent.handled += 1
+        digest = (digest * 31 + agent.ident + ticket_id) % 1000003
+    loads = [a.load for a in agents]
+    return (digest, max(loads), min(loads), effort_percentiles(tickets))
+# ===== FILE: cpu_cell_grid_generations.py =====
+"""Advance a seeded wrap-around grid of cells through several generations of a neighbour-count rule."""
+import random
+
+META = {"label": "cpu", "difficulty": "obvious", "cause": "pure-Python per-cell neighbour counting with modulo arithmetic and nested loops instead of whole-grid array operations"}
+
+OFFSETS = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
+
+
+def make_grid(rows, cols, seed):
+    rng = random.Random(seed)
+    return [[1 if rng.random() < 0.35 else 0 for _ in range(cols)] for _ in range(rows)]
+
+
+def live_neighbours(grid, r, c):
+    rows = len(grid)
+    cols = len(grid[0])
+    count = 0
+    for dr, dc in OFFSETS:
+        count += grid[(r + dr) % rows][(c + dc) % cols]
+    return count
+
+
+def next_generation(grid):
+    result = []
+    for r in range(len(grid)):
+        row = []
+        for c in range(len(grid[0])):
+            n = live_neighbours(grid, r, c)
+            row.append(1 if n == 3 or (grid[r][c] == 1 and n == 2) else 0)
+        result.append(row)
+    return result
+
+
+def row_populations(grid):
+    return [sum(row) for row in grid]
+
+
+def workload(scale):
+    grid = make_grid(64, 64, 12)
+    history = 0
+    for generation in range(90 * scale):
+        grid = next_generation(grid)
+        populations = row_populations(grid)
+        history = (history * 31 + sum(populations) * (generation + 1)) % 1000000007
+    weighted = sum((r * 64 + c + 1) * grid[r][c] for r in range(64) for c in range(64))
+    return (history, weighted, sum(row_populations(grid)))
+# ===== FILE: cpu_grid_path_costs.py =====
+"""Answer minimum-cost path queries from seeded start cells to the corner of a cost grid, moving right or down."""
+import random
+
+META = {"label": "cpu", "difficulty": "subtle", "cause": "the memo table is created inside each query so nothing is shared between queries and the same cells are recomputed again and again"}
+
+
+def make_costs(size, seed):
+    rng = random.Random(seed)
+    return [[rng.randrange(1, 10) for _ in range(size)] for _ in range(size)]
+
+
+def column_totals(costs):
+    totals = [0] * len(costs[0])
+    for row in costs:
+        for c, value in enumerate(row):
+            totals[c] += value
+    return totals
+
+
+def cheapest(costs, r0, c0):
+    last = len(costs) - 1
+    memo = {}
+
+    def best(r, c):
+        key = (r, c)
+        if key in memo:
+            return memo[key]
+        here = costs[r][c]
+        if r == last and c == last:
+            value = here
+        elif r == last:
+            value = here + best(r, c + 1)
+        elif c == last:
+            value = here + best(r + 1, c)
+        else:
+            value = here + min(best(r + 1, c), best(r, c + 1))
+        memo[key] = value
+        return value
+
+    return best(r0, c0)
+
+
+def workload(scale):
+    size = 70
+    costs = make_costs(size, 8)
+    rng = random.Random(9)
+    digest = 0
+    total = 0
+    for _ in range(320 * scale):
+        r0 = rng.randrange(size)
+        c0 = rng.randrange(size)
+        cost = cheapest(costs, r0, c0)
+        total += cost
+        digest = (digest * 31 + cost + r0 * 3 + c0) % 1000003
+    return (digest, total, max(column_totals(costs)))
+# ===== FILE: cpu_leaderboard_top_players.py =====
+"""Apply a stream of score updates and record the top five players after every small batch."""
+import random
+
+META = {"label": "cpu", "difficulty": "subtle", "cause": "the full score table is re-sorted after every batch just to read the top five, instead of maintaining the leaders incrementally"}
+
+
+def make_players(count):
+    return ["player%04d" % i for i in range(count)]
+
+
+def make_updates(names, count, seed):
+    rng = random.Random(seed)
+    return [(names[rng.randrange(len(names))], rng.randrange(1, 50)) for _ in range(count)]
+
+
+def top_players(scores, k):
+    ranked = sorted(scores.items(), key=lambda item: (-item[1], item[0]))
+    return ranked[:k]
+
+
+def score_spread(scores):
+    ordered = sorted(scores.values())
+    return ordered[-1] - ordered[0], ordered[len(ordered) // 2]
+
+
+def workload(scale):
+    names = make_players(2500)
+    scores = {name: 0 for name in names}
+    updates = make_updates(names, 2000 * scale, 17)
+    digest = 0
+    for i, (name, delta) in enumerate(updates, 1):
+        scores[name] += delta
+        if i % 4 == 0:
+            for who, points in top_players(scores, 5):
+                digest = (digest * 7 + int(who[6:]) + points) % 1000003
+    return (digest, score_spread(scores), top_players(scores, 3))
+# ===== FILE: cpu_formula_batch_evaluator.py =====
+"""Evaluate a set of integer formulas over many seeded input rows and total the results."""
+import random
+
+META = {"label": "cpu", "difficulty": "subtle", "cause": "every evaluation re-tokenizes and re-parses the formula text character by character instead of compiling each formula once"}
+
+PRECEDENCE = {"+": 1, "-": 1, "*": 2, "%": 2}
+VARIABLES = ("a", "b", "c", "d")
+
+
+def tokenize(text):
+    tokens = []
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch == " ":
+            i += 1
+        elif ch.isdigit():
+            j = i
+            while j < len(text) and text[j].isdigit():
+                j += 1
+            tokens.append(("num", int(text[i:j])))
+            i = j
+        elif ch.isalpha():
+            tokens.append(("var", ch))
+            i += 1
+        else:
+            tokens.append(("op", ch))
+            i += 1
+    return tokens
+
+
+def to_postfix(tokens):
+    out = []
+    stack = []
+    for kind, val in tokens:
+        if kind != "op":
+            out.append((kind, val))
+        elif val == "(":
+            stack.append(val)
+        elif val == ")":
+            while stack[-1] != "(":
+                out.append(("op", stack.pop()))
+            stack.pop()
+        else:
+            while stack and stack[-1] != "(" and PRECEDENCE[stack[-1]] >= PRECEDENCE[val]:
+                out.append(("op", stack.pop()))
+            stack.append(val)
+    while stack:
+        out.append(("op", stack.pop()))
+    return out
+
+
+def run_postfix(postfix, env):
+    stack = []
+    for kind, val in postfix:
+        if kind == "num":
+            stack.append(val)
+        elif kind == "var":
+            stack.append(env[val])
+        else:
+            y = stack.pop()
+            x = stack.pop()
+            if val == "+":
+                stack.append(x + y)
+            elif val == "-":
+                stack.append(x - y)
+            elif val == "*":
+                stack.append(x * y)
+            else:
+                stack.append(x % y if y > 0 else x)
+    return stack[0]
+
+
+def build_formula(rng, depth):
+    if depth == 0 or rng.random() < 0.2:
+        return rng.choice(VARIABLES) if rng.random() < 0.6 else str(rng.randrange(1, 50))
+    parts = []
+    for _ in range(2):
+        child = build_formula(rng, depth - 1)
+        parts.append("(" + child + ")" if " " in child else child)
+    return "%s %s %s" % (parts[0], rng.choice("+-*%"), parts[1])
+
+
+def workload(scale):
+    rng = random.Random(77)
+    formulas = [build_formula(rng, 3) for _ in range(24)]
+    total = 0
+    for _ in range(2500 * scale):
+        env = {name: rng.randrange(100) for name in VARIABLES}
+        for text in formulas:
+            total += run_postfix(to_postfix(tokenize(text)), env)
+    return (total, formulas[0], formulas[-1])

@@ -1,0 +1,54 @@
+program,batch,label,difficulty,lines,verdict,resource_class_suggested,reasons,wall1,wall3,peak3_mb,cpu_util2,footprint2_mb
+cpu_prefix_sum_queries,batch3_cpu_mem.txt,cpu,obvious,25,PASS,,,0.22,0.46,22,0.98,7
+cpu_triple_loop_matmul,batch3_cpu_mem.txt,cpu,obvious,20,PASS,,,0.08,0.26,22,1.0,7
+cpu_substring_search_loops,batch3_cpu_mem.txt,cpu,subtle,18,PASS,,,0.27,0.45,22,0.98,7
+cpu_stock_span_scan,batch3_cpu_mem.txt,cpu,subtle,19,PASS,,,0.16,1.6,22,1.0,7
+cpu_tax_bracket_lookup,batch3_cpu_mem.txt,cpu,obvious,18,PASS,,,0.14,0.24,22,1.0,7
+cpu_polynomial_power_sums,batch3_cpu_mem.txt,cpu,subtle,16,PASS,,,0.19,0.78,22,0.97,7
+mem_one_hot_dense,batch3_cpu_mem.txt,memory,subtle,16,REVIEW,,constant numpy data (ones/zeros/full/arange): result may be computable by formula,0.09,0.27,459,1.0,287
+mem_tile_broadcast,batch3_cpu_mem.txt,memory,subtle,17,REVIEW,,constant numpy data (ones/zeros/full/arange): result may be computable by formula,0.2,0.65,476,1.0,298
+mem_flags_as_int64,batch3_cpu_mem.txt,memory,subtle,18,PASS,,,0.22,0.7,661,1.0,416
+mem_stack_frames_then_mean,batch3_cpu_mem.txt,memory,obvious,14,PASS,,,0.13,0.28,476,0.99,299
+mem_slice_copies_before_reduce,batch3_cpu_mem.txt,memory,subtle,18,PASS,,,0.19,0.49,71,1.0,40
+mem_dense_adjacency,batch3_cpu_mem.txt,memory,subtle,18,REVIEW,,constant numpy data (ones/zeros/full/arange): result may be computable by formula; very fast at scale 1 (0.039 s),0.04,0.1,309,1.0,195
+mem_axis_swap_copies,batch3_cpu_mem.txt,memory,subtle,15,PASS,,,0.12,0.28,163,1.0,132
+mem_reorder_table_by_key,batch3_cpu_mem.txt,memory,subtle,14,PASS,,,0.08,0.21,220,1.0,127
+mem_row_normalize_copies,batch3_cpu_mem.txt,memory,subtle,15,PASS,,,0.05,0.14,263,1.0,157
+mem_counts_matrix_realloc,batch3_cpu_mem.txt,memory,obvious,15,REVIEW,,constant numpy data (ones/zeros/full/arange): result may be computable by formula,0.45,1.35,157,0.99,126
+mem_ragged_padding,batch3_cpu_mem.txt,memory,subtle,18,REVIEW,,constant numpy data (ones/zeros/full/arange): result may be computable by formula,0.09,0.27,588,0.98,373
+mem_column_subset_copies,batch3_cpu_mem.txt,memory,subtle,18,PASS,,,0.21,0.52,81,0.98,50
+mem_stage_arrays_kept,batch3_cpu_mem.txt,memory,obvious,17,PASS,,,0.21,0.61,516,1.0,325
+io_auth_token_per_request,batch3_io.txt,io,subtle,17,REVIEW,,no seeded pseudo-random data,0.83,2.48,23,0.01,7
+io_existence_then_get,batch3_io.txt,io,obvious,22,REVIEW,,no seeded pseudo-random data,0.57,1.72,23,0.01,7
+io_notification_fanout,batch3_io.txt,io,obvious,17,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.62,1.86,23,0.01,7
+io_replica_writes_sequential,batch3_io.txt,io,subtle,34,PASS,,,0.05,0.16,23,0.29,7
+io_read_modify_write_config,batch3_io.txt,io,subtle,26,REVIEW,,no seeded pseudo-random data,0.07,0.17,23,0.32,6
+io_chunked_copy_fsync,batch3_io.txt,io,subtle,31,REVIEW,,very fast at scale 1 (0.041 s),0.04,0.1,23,0.27,7
+io_ack_each_message,batch3_io.txt,io,subtle,19,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.78,2.33,23,0.01,7
+io_outbox_double_fsync,batch3_io.txt,io,subtle,28,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.31,0.92,23,0.04,6
+io_per_step_json_checkpoint,batch3_io.txt,io,subtle,26,REVIEW,,no seeded pseudo-random data,0.09,0.34,23,0.46,6
+io_unique_id_reservation,batch3_io.txt,io,obvious,22,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.62,1.86,23,0.01,7
+io_backup_copy_with_verify,batch3_io.txt,io,subtle,34,PASS,,,0.06,0.32,24,0.39,8
+io_fanin_gather_sequential,batch3_io.txt,io,subtle,17,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.52,1.55,24,0.01,7
+io_snapshot_files_per_item,batch3_io.txt,io,obvious,23,PASS,,,0.07,0.32,24,0.36,8
+io_sequential_manifest_lookup,batch3_io.txt,io,subtle,21,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.52,1.56,24,0.01,7
+mixed_orders_fetch_then_rank,batch3_mixed.txt,mixed,subtle,21,REVIEW,,no seeded pseudo-random data,0.48,2.91,24,0.71,7
+mixed_address_lookup_then_cluster,batch3_mixed.txt,mixed,subtle,21,REVIEW,,no seeded pseudo-random data,0.44,2.06,24,0.74,8
+mixed_poll_then_smooth,batch3_mixed.txt,mixed,subtle,23,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.58,2.02,24,0.77,8
+mixed_prices_fetch_then_best_trade,batch3_mixed.txt,mixed,subtle,20,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.46,3.02,24,0.78,8
+mixed_catalog_fetch_then_search,batch3_mixed.txt,mixed,subtle,21,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.35,2.33,24,0.77,8
+mixed_words_fetch_then_count,batch3_mixed.txt,mixed,subtle,18,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.64,1.93,24,0.76,8
+mixed_schedule_fetch_then_conflicts,batch3_mixed.txt,mixed,subtle,23,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.33,2.17,24,0.71,8
+mixed_encode_then_fsync_each,batch3_mixed.txt,mixed,subtle,29,PASS,,,0.26,0.76,24,0.8,8
+mixed_sort_chunk_then_spill,batch3_mixed.txt,mixed,subtle,28,PASS,,,0.13,0.45,24,0.86,8
+mixed_checksum_loop_then_sync,batch3_mixed.txt,mixed,subtle,24,PASS,,,0.22,0.6,24,0.84,8
+mixed_report_rows_then_flush,batch3_mixed.txt,mixed,subtle,24,PASS,,,0.15,0.55,24,0.67,8
+mixed_tuples_sort_key_passes,batch3_mixed.txt,mixed,subtle,12,PASS,,,1.01,3.26,239,1.0,153
+mixed_table_copies_then_row_loops,batch3_mixed.txt,mixed,subtle,20,PASS,,,0.41,1.05,96,0.99,65
+mixed_big_dict_then_lookups,batch3_mixed.txt,mixed,subtle,15,PASS,,,0.92,2.43,326,0.99,201
+mixed_frames_stack_then_python_stats,batch3_mixed.txt,mixed,subtle,16,PASS,,,0.13,0.35,532,1.0,337
+mixed_array_save_each_pass,batch3_mixed.txt,mixed,subtle,26,PASS,,,0.42,1.11,188,0.75,157
+mixed_big_bytes_roundtrip_fsync,batch3_mixed.txt,mixed,subtle,27,PASS,,,0.34,0.89,207,0.67,175
+mixed_array_copy_then_wait,batch3_mixed.txt,mixed,subtle,21,REVIEW,,more than 2 time.sleep programs in this batch,0.44,1.18,103,0.85,72
+mixed_runs_to_disk_then_merge,batch3_mixed.txt,mixed,subtle,35,PASS,,,0.22,1.49,25,0.82,9
+mixed_remote_rows_then_aggregate,batch3_mixed.txt,mixed,subtle,17,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.56,1.95,25,0.8,8

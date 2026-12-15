@@ -1,0 +1,268 @@
+# ===== FILE: mixed_pages_then_parse.py =====
+"""Download generated log pages from a remote service, then count distinct request keys across all pages."""
+import hashlib
+import time
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "pages are fetched one at a time (waiting on latency), and the distinct-key count then scans a growing list for every line (CPU)"}
+
+
+def fetch_page(n):
+    time.sleep(0.004)  # stands in for network latency
+    lines = []
+    for i in range(250):
+        h = hashlib.sha256(("%d/%d" % (n, i)).encode()).digest()
+        lines.append("key%04d %d" % (int.from_bytes(h[:2], "big") % 1200, h[2]))
+    return lines
+
+
+def distinct_keys(pages):
+    seen = []
+    weight = 0
+    for page in pages:
+        for line in page:
+            key, value = line.split(" ")
+            weight += int(value)
+            if key not in seen:
+                seen.append(key)
+    return len(seen), weight
+
+
+def workload(scale):
+    pages = [fetch_page(n) for n in range(30 * scale)]
+    return distinct_keys(pages)
+
+# ===== FILE: mixed_buffers_then_loops.py =====
+"""Assemble a long series from generated batches and then score it with a per-element rule."""
+import numpy as np
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "the series is grown by repeated concatenation (large copies) and then scored one element at a time in a Python loop (interpreter CPU)"}
+
+
+def make_batch(rng, size):
+    return rng.integers(0, 1000, size=size, dtype=np.int64)
+
+
+def assemble(batches, size, seed):
+    rng = np.random.default_rng(seed)
+    series = make_batch(rng, size)
+    for _ in range(batches - 1):
+        series = np.concatenate([series, make_batch(rng, size)])
+    return series
+
+
+def score(series):
+    total = 0
+    run = 0
+    for v in series.tolist():
+        run = (run * 3 + v) % 1009
+        if run > 500:
+            total += run - 500
+    return total
+
+
+def workload(scale):
+    series = assemble(60 * scale, 30_000, 45)
+    return score(series), int(series.sum())
+
+# ===== FILE: mixed_sqlite_commit_scan.py =====
+"""Record generated events in an on-disk sqlite file, then total each category with a Python-side pass."""
+import os
+import random
+import sqlite3
+import tempfile
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "every event is committed on its own (disk waits), then the whole table is pulled into Python and totalled with a nested loop (CPU)"}
+
+
+def record_events(con, rnd, count):
+    for i in range(count):
+        con.execute("INSERT INTO events VALUES (?, ?, ?)", (i, rnd.randrange(60), rnd.randrange(1000)))
+        con.commit()
+
+
+def totals(con):
+    rows = con.execute("SELECT category, amount FROM events").fetchall()
+    out = {}
+    for c in sorted({r[0] for r in rows}):
+        out[c] = sum(r[1] for r in rows if r[0] == c)
+    return out
+
+
+def workload(scale):
+    rnd = random.Random(52)
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        con = sqlite3.connect(os.path.join(d, "events.db"))
+        con.execute("CREATE TABLE events (id INTEGER, category INTEGER, amount INTEGER)")
+        con.commit()
+        record_events(con, rnd, 200 * scale)
+        result = totals(con)
+        con.close()
+    return sorted(result.items())[:10], sum(result.values())
+
+# ===== FILE: mixed_snapshots_then_pairs.py =====
+"""Track a board of counters over many steps, keep its history, and count matching pairs in the final board."""
+import random
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "a full copy of the 8,000-counter board is kept at every step (memory growth) and equal pairs are then counted with a quadratic nested loop (CPU)"}
+
+BOARD = 8_000
+
+
+def advance(state, step):
+    for j in range(30):
+        idx = (step * 97 + j * 31) % len(state)
+        state[idx] = (state[idx] + step + j) % 211
+
+
+def run(steps, seed):
+    rnd = random.Random(seed)
+    state = [rnd.randrange(211) for _ in range(BOARD)]
+    history = []
+    for step in range(steps):
+        advance(state, step)
+        history.append(list(state))
+    return history
+
+
+def equal_pairs(board):
+    count = 0
+    for i in range(len(board)):
+        for j in range(i + 1, len(board)):
+            if board[i] == board[j]:
+                count += 1
+    return count
+
+
+def workload(scale):
+    history = run(600 * scale, 18)
+    return equal_pairs(history[-1][:1500]), sum(history[len(history) // 2])
+
+# ===== FILE: mixed_compress_then_fsync.py =====
+"""Compress generated report blocks and store each compressed block in a file, then verify the stored bytes."""
+import os
+import random
+import tempfile
+import zlib
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "every block is compressed at the slowest level (CPU) and then written to its own file and flushed with fsync (disk waits), strictly one after another"}
+
+
+def make_block(rnd, size):
+    words = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel"]
+    return " ".join(rnd.choice(words) + str(rnd.randrange(100)) for _ in range(size)).encode()
+
+
+def store(folder, blocks):
+    sizes = []
+    for i, block in enumerate(blocks):
+        packed = zlib.compress(block, 9)
+        with open(os.path.join(folder, "blk%04d.z" % i), "wb") as f:
+            f.write(packed)
+            f.flush()
+            os.fsync(f.fileno())
+        sizes.append(len(packed))
+    return sizes
+
+
+def workload(scale):
+    rnd = random.Random(61)
+    blocks = [make_block(rnd, 12_000) for _ in range(12 * scale)]
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        sizes = store(d, blocks)
+        check = 0
+        for i, block in enumerate(blocks):
+            with open(os.path.join(d, "blk%04d.z" % i), "rb") as f:
+                check += zlib.crc32(zlib.decompress(f.read())) % 1000
+    return sum(sizes), check
+
+# ===== FILE: mixed_lookups_then_join.py =====
+"""Fetch a record for each generated order from a remote service, then match orders to warehouse stock."""
+import hashlib
+import random
+import time
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "one remote call is made per order (waiting on latency) and orders are then matched to stock by scanning a list for each order (CPU)"}
+
+
+def fetch_record(order_id):
+    time.sleep(0.003)  # stands in for network latency
+    return int.from_bytes(hashlib.sha256(("o%d" % order_id).encode()).digest()[:2], "big") % 3000
+
+
+def match(orders, stock):
+    matched = 0
+    for sku in orders:
+        for item, qty in stock:
+            if item == sku:
+                matched += qty
+                break
+    return matched
+
+
+def workload(scale):
+    rnd = random.Random(72)
+    stock = [(i, rnd.randrange(1, 50)) for i in range(2500)]
+    orders = [fetch_record(n) for n in range(100 * scale)]
+    orders = orders * 50
+    return match(orders, stock), len(orders)
+
+# ===== FILE: mixed_copies_then_fsync_log.py =====
+"""Apply daily adjustments to a large table of balances and log a checkpoint line for every day."""
+import os
+import tempfile
+import zlib
+
+import numpy as np
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "the 40 MB table is copied for every day (memory traffic) and each day's checkpoint line is forced to disk with fsync (disk waits)"}
+
+
+def load_balances(seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 10_000, size=5_000_000, dtype=np.int64)
+
+
+def run(days, folder):
+    table = load_balances(81)
+    path = os.path.join(folder, "checkpoints.log")
+    with open(path, "ab") as log:
+        for day in range(days):
+            nxt = table.copy()
+            nxt += day % 5
+            table = nxt
+            log.write(("%d %d\n" % (day, int(table[::5000].sum()))).encode())
+            log.flush()
+            os.fsync(log.fileno())
+    with open(path, "rb") as f:
+        return zlib.crc32(f.read()), int(table.sum())
+
+
+def workload(scale):
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        return run(12 * scale, d)
+
+# ===== FILE: mixed_interleaved_fetch_compute.py =====
+"""For each generated item, fetch a seed from a remote service and then run a long deterministic mixing loop on it."""
+import hashlib
+import time
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "each item waits for its remote fetch and then burns CPU on mixing, one item at a time, so neither the waiting nor the computing overlaps"}
+
+
+def fetch_seed(item):
+    time.sleep(0.01)  # stands in for network latency
+    return int.from_bytes(hashlib.sha256(("seed%d" % item).encode()).digest()[:4], "big")
+
+
+def mix(seed):
+    x = seed
+    for _ in range(40_000):
+        x = (x * 1103515245 + 12345) % 2147483648
+    return x
+
+
+def workload(scale):
+    total = 0
+    for item in range(25 * scale):
+        total = (total + mix(fetch_seed(item))) % 1_000_000_007
+    return total

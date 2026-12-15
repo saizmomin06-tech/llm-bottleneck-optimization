@@ -1,0 +1,615 @@
+# ===== FILE: mixed_orders_fetch_then_rank.py =====
+"""Fetch the order total of each generated customer from a remote service, then rank the customers by total."""
+import hashlib
+import time
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "one remote call per customer (waiting on latency) and a rank computed by comparing each customer with every other one (CPU)"}
+
+
+def fetch_total(customer):
+    time.sleep(0.005)  # stands in for network latency
+    return int.from_bytes(hashlib.sha256(("c%d" % customer).encode()).digest()[:3], "big") % 100_000
+
+
+def rank_all(totals):
+    ranks = []
+    for a in totals:
+        higher = 0
+        for b in totals:
+            if b > a:
+                higher += 1
+        ranks.append(higher + 1)
+    return ranks
+
+
+def workload(scale):
+    totals = [fetch_total(c) for c in range(40 * scale)]
+    totals = totals * 73
+    ranks = rank_all(totals)
+    return sum(ranks), min(ranks), len(ranks)
+
+# ===== FILE: mixed_address_lookup_then_cluster.py =====
+"""Look up coordinates for generated addresses from a remote service and find the closest pair of addresses."""
+import hashlib
+import time
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "the coordinate lookups are made one at a time (waiting on latency), and the closest pair is then found by testing every pair of points (CPU)"}
+
+
+def lookup(address):
+    time.sleep(0.005)  # stands in for network latency
+    h = hashlib.sha256(("a%d" % address).encode()).digest()
+    return int.from_bytes(h[:2], "big"), int.from_bytes(h[2:4], "big")
+
+
+def closest_pair(points):
+    best = None
+    for i in range(len(points)):
+        xi, yi = points[i]
+        for j in range(i + 1, len(points)):
+            d = (xi - points[j][0]) ** 2 + (yi - points[j][1]) ** 2
+            if best is None or d < best:
+                best = d
+    return best
+
+
+def workload(scale):
+    points = [lookup(a) for a in range(30 * scale)]
+    points = points + [(x + 7 * k, y + 3 * k) for k in range(1, 50) for x, y in points]
+    return closest_pair(points), len(points)
+
+# ===== FILE: mixed_poll_then_smooth.py =====
+"""Poll a remote sensor service for generated readings and compute a moving average over all readings."""
+import hashlib
+import time
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "readings are polled one batch at a time (waiting on latency) and each moving average re-adds its whole window in a Python loop (CPU)"}
+
+WINDOW = 3000
+
+
+def poll(batch):
+    time.sleep(0.005)  # stands in for network latency
+    h = hashlib.sha256(("b%d" % batch).encode()).digest()
+    return [h[i % 32] * 4 + i for i in range(256)]
+
+
+def moving_average(values):
+    out = []
+    for i in range(len(values) - WINDOW + 1):
+        total = 0
+        for v in values[i:i + WINDOW]:
+            total += v
+        out.append(total // WINDOW)
+    return out
+
+
+def workload(scale):
+    readings = []
+    for b in range(30 * scale):
+        readings += poll(b)
+    avg = moving_average(readings)
+    return sum(avg), avg[0], avg[-1]
+
+# ===== FILE: mixed_prices_fetch_then_best_trade.py =====
+"""Fetch a generated daily price series from a remote service in pieces and find the best single buy-then-sell profit."""
+import hashlib
+import time
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "the series is downloaded in many small pieces one at a time (waiting on latency) and the best trade is found by testing every buy day against every later day (CPU)"}
+
+
+def fetch_piece(n):
+    time.sleep(0.005)  # stands in for network latency
+    h = hashlib.sha256(("p%d" % n).encode()).digest()
+    return [100 + (h[i % 32] * 3 + i) % 200 for i in range(110)]
+
+
+def best_trade(prices):
+    best = 0
+    for i in range(len(prices)):
+        for j in range(i + 1, len(prices)):
+            if prices[j] - prices[i] > best:
+                best = prices[j] - prices[i]
+    return best
+
+
+def workload(scale):
+    prices = []
+    for n in range(30 * scale):
+        prices += fetch_piece(n)
+    return best_trade(prices), len(prices)
+
+# ===== FILE: mixed_catalog_fetch_then_search.py =====
+"""Download a generated product catalogue page by page and answer many name searches against it."""
+import hashlib
+import time
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "catalogue pages are fetched one at a time (waiting on latency) and every search scans the whole catalogue in a Python loop (CPU)"}
+
+
+def fetch_page(n):
+    time.sleep(0.005)  # stands in for network latency
+    return ["item-%05d" % (int.from_bytes(hashlib.sha256(("%d/%d" % (n, i)).encode()).digest()[:2], "big") % 40_000) for i in range(100)]
+
+
+def find(catalogue, name):
+    for index, item in enumerate(catalogue):
+        if item == name:
+            return index
+    return -1
+
+
+def workload(scale):
+    catalogue = []
+    for n in range(25 * scale):
+        catalogue += fetch_page(n)
+    hits = 0
+    for q in range(2500 * scale):
+        if find(catalogue, "item-%05d" % ((q * 37) % 40_000)) >= 0:
+            hits += 1
+    return hits, len(catalogue)
+
+# ===== FILE: mixed_words_fetch_then_count.py =====
+"""Fetch generated text snippets from a remote service and count how many times each of a set of words appears."""
+import hashlib
+import time
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "snippets are fetched one at a time (waiting on latency) and every word is counted by scanning the full word list again (CPU)"}
+
+VOCAB = ["w%03d" % i for i in range(150)]
+
+
+def fetch_snippet(n):
+    time.sleep(0.005)  # stands in for network latency
+    h = hashlib.sha256(("s%d" % n).encode()).digest()
+    return [VOCAB[b % 150] for b in h] * 6
+
+
+def workload(scale):
+    words = []
+    for n in range(30 * scale):
+        words += fetch_snippet(n)
+    words = words * 19
+    counts = {}
+    for w in VOCAB:
+        counts[w] = sum(1 for x in words if x == w)
+    return sum(counts.values()), max(counts.values()), len(words)
+
+# ===== FILE: mixed_schedule_fetch_then_conflicts.py =====
+"""Fetch generated availability windows from a remote calendar service and count conflicting pairs."""
+import hashlib
+import time
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "windows are fetched one person at a time (waiting on latency) and conflicts are counted by comparing every pair of windows (CPU)"}
+
+
+def fetch_windows(person):
+    time.sleep(0.005)  # stands in for network latency
+    h = hashlib.sha256(("w%d" % person).encode()).digest()
+    return [(h[i] * 4, h[i] * 4 + 20 + h[i + 1] % 50) for i in range(0, 30, 2)]
+
+
+def count_conflicts(windows):
+    n = 0
+    for i in range(len(windows)):
+        a0, a1 = windows[i]
+        for j in range(i + 1, len(windows)):
+            b0, b1 = windows[j]
+            if a0 < b1 and b0 < a1:
+                n += 1
+    return n
+
+
+def workload(scale):
+    windows = []
+    for p in range(30 * scale):
+        windows += fetch_windows(p)
+    windows = windows * 6
+    return count_conflicts(windows), len(windows)
+
+# ===== FILE: mixed_encode_then_fsync_each.py =====
+"""Encode generated records as text lines and append each one to a log file, forcing every line to disk."""
+import os
+import random
+import tempfile
+import zlib
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "every record is built with character-by-character formatting (CPU) and then flushed to disk with its own fsync (disk waits)"}
+
+
+def make_record(rnd, i):
+    fields = [rnd.randrange(100_000) for _ in range(2500)]
+    return i, fields
+
+
+def encode(record):
+    i, fields = record
+    out = "%06d" % i
+    for f in fields:
+        out += "|"
+        for digit in str(f):
+            out += chr(ord(digit) + 17)
+    return out + "\n"
+
+
+def workload(scale):
+    rnd = random.Random(61)
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        path = os.path.join(d, "records.log")
+        with open(path, "ab") as f:
+            for i in range(100 * scale):
+                f.write(encode(make_record(rnd, i)).encode())
+                f.flush()
+                os.fsync(f.fileno())
+        with open(path, "rb") as f:
+            data = f.read()
+    return zlib.crc32(data), len(data)
+
+# ===== FILE: mixed_sort_chunk_then_spill.py =====
+"""Sort generated chunks of numbers with a simple insertion sort and write each sorted chunk to its own file."""
+import os
+import random
+import tempfile
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "each chunk is sorted with a quadratic insertion sort in Python (CPU) and then written and flushed to disk with fsync before the next chunk starts (disk waits)"}
+
+
+def insertion_sort(values):
+    out = list(values)
+    for i in range(1, len(out)):
+        v = out[i]
+        j = i - 1
+        while j >= 0 and out[j] > v:
+            out[j + 1] = out[j]
+            j -= 1
+        out[j + 1] = v
+    return out
+
+
+def workload(scale):
+    rnd = random.Random(67)
+    checks = 0
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        for c in range(35 * scale):
+            chunk = insertion_sort([rnd.randrange(1_000_000) for _ in range(400)])
+            path = os.path.join(d, "run%03d.txt" % c)
+            with open(path, "w") as f:
+                f.write("\n".join(map(str, chunk)))
+                f.flush()
+                os.fsync(f.fileno())
+            checks += chunk[len(chunk) // 2]
+    return checks
+
+# ===== FILE: mixed_checksum_loop_then_sync.py =====
+"""Compute a rolling checksum over generated data blocks and store each block with its checksum, forcing each store to disk."""
+import os
+import random
+import tempfile
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "the checksum of every block is computed byte by byte in Python (CPU) and each block is then written and flushed with its own fsync (disk waits)"}
+
+
+def checksum(data):
+    a, b = 1, 0
+    for byte in data:
+        a = (a + byte) % 65521
+        b = (b + a) % 65521
+    return (b << 16) | a
+
+
+def workload(scale):
+    rnd = random.Random(71)
+    total = 0
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        for i in range(60 * scale):
+            block = bytes(rnd.getrandbits(8) for _ in range(20_000))
+            c = checksum(block)
+            with open(os.path.join(d, "blk%04d.bin" % i), "wb") as f:
+                f.write(c.to_bytes(4, "big") + block)
+                f.flush()
+                os.fsync(f.fileno())
+            total = (total + c) % 1_000_000_007
+    return total
+
+# ===== FILE: mixed_report_rows_then_flush.py =====
+"""Format generated report rows into fixed-width text lines and save each page of the report, forcing every page to disk."""
+import os
+import random
+import tempfile
+import zlib
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "rows are padded and joined with repeated string concatenation (CPU) and every page is flushed to disk with its own fsync (disk waits)"}
+
+
+def format_row(rnd):
+    line = ""
+    for width in (12, 8, 20, 10):
+        cell = str(rnd.randrange(10 ** 6))
+        line = line + cell + " " * (width - len(cell))
+    return line
+
+
+def workload(scale):
+    rnd = random.Random(73)
+    check = 0
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        for page in range(40 * scale):
+            text = "\n".join(format_row(rnd) for _ in range(1500))
+            with open(os.path.join(d, "page%03d.txt" % page), "w") as f:
+                f.write(text)
+                f.flush()
+                os.fsync(f.fileno())
+            check = (check + zlib.crc32(text.encode())) % 1_000_000_007
+    return check
+
+# ===== FILE: mixed_tuples_sort_key_passes.py =====
+"""Build a large list of generated order tuples and report the first and last order under three different sort keys."""
+import random
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "a list of hundreds of thousands of Python tuples is held in memory (large footprint) and sorted three times with a Python key function (CPU)"}
+
+
+def make_orders(n, seed):
+    rnd = random.Random(seed)
+    return [(rnd.randrange(10_000), rnd.randrange(1_000), "cust%05d" % rnd.randrange(50_000), rnd.randrange(100)) for _ in range(n)]
+
+
+def workload(scale):
+    orders = make_orders(250_000 * scale, 79)
+    by_amount = sorted(orders, key=lambda o: (o[0], o[1]))
+    by_customer = sorted(orders, key=lambda o: (o[2], o[3]))
+    by_mixed = sorted(orders, key=lambda o: o[0] * 7 + o[1] * 3 + o[3])
+    return by_amount[0], by_amount[-1], by_customer[0], by_customer[-1], by_mixed[0]
+
+# ===== FILE: mixed_table_copies_then_row_loops.py =====
+"""Apply daily adjustments to a large generated table and walk through sampled rows in plain Python for a report."""
+import numpy as np
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "the table is copied in full for every day (memory traffic) and sampled rows are then processed value by value in Python (CPU)"}
+
+
+def make_table(seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 1000, size=(40_000, 100), dtype=np.int64)
+
+
+def report(table, day):
+    total = 0
+    for r in range(0, table.shape[0], 10):
+        for v in table[r].tolist():
+            total += v * (day + 1) % 97
+    return total
+
+
+def workload(scale):
+    table = make_table(83)
+    acc = 0
+    for day in range(8 * scale):
+        table = table.copy()
+        table += day % 3
+        acc += report(table, day)
+    return acc, int(table[5, 5])
+
+# ===== FILE: mixed_big_dict_then_lookups.py =====
+"""Build a large dictionary from generated records and answer many lookups with a small Python rule."""
+import random
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "a dictionary of several hundred thousand records with string keys has a large footprint, and every lookup then runs a Python-level rule over the record (CPU)"}
+
+
+def build(n, seed):
+    rnd = random.Random(seed)
+    return {"key%07d" % i: [rnd.randrange(1000) for _ in range(6)] for i in range(n)}
+
+
+def score(record):
+    s = 0
+    for v in record:
+        s += v * v % 13
+    return s
+
+
+def workload(scale):
+    table = build(250_000 * scale, 89)
+    keys = ["key%07d" % ((q * 7919) % (250_000 * scale)) for q in range(200_000)]
+    return sum(score(table[k]) for k in keys), len(table)
+
+# ===== FILE: mixed_frames_stack_then_python_stats.py =====
+"""Average generated sensor frames into one summary frame and compute a spread statistic in plain Python."""
+import numpy as np
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "all frames are kept and stacked into one big array (memory) and the spread is then computed value by value in Python over several rows (CPU)"}
+
+SIDE = 600
+
+
+def mean_and_spread(count, seed):
+    rng = np.random.default_rng(seed)
+    frames = [rng.integers(0, 256, size=(SIDE, SIDE), dtype=np.int64) for _ in range(count)]
+    stack = np.stack(frames)
+    mean = stack.sum(axis=0) // count
+    spread = 0
+    for r in range(SIDE):
+        for v in mean[r].tolist():
+            spread += (v - 128) * (v - 128)
+    return int(mean.sum()), spread
+
+
+def workload(scale):
+    return mean_and_spread(30 * scale, 97)
+
+# ===== FILE: mixed_array_save_each_pass.py =====
+"""Smooth a large generated array in several passes and save a checkpoint file after every pass."""
+import os
+import tempfile
+import zlib
+
+import numpy as np
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "each pass allocates several 40 MB temporaries (memory traffic) and a 10 MB checkpoint is then saved and forced to disk with fsync (disk waits)"}
+
+
+def make_array(seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 1000, size=5_000_000, dtype=np.int64)
+
+
+def smooth(x):
+    a = np.roll(x, 1)
+    b = np.roll(x, -1)
+    return (x + a + b) // 3
+
+
+def workload(scale):
+    x = make_array(101)
+    check = 0
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        for p in range(4 * scale):
+            x = smooth(x)
+            path = os.path.join(d, "pass%02d.npy" % p)
+            with open(path, "wb") as f:
+                np.save(f, x[::4])
+                f.flush()
+                os.fsync(f.fileno())
+            check = (check + int(x[::1000].sum())) % 1_000_000_007
+    return check, int(x.sum())
+
+# ===== FILE: mixed_big_bytes_roundtrip_fsync.py =====
+"""Build a large generated byte block, write it to disk, read it back and compare, several times with different seeds."""
+import os
+import tempfile
+import zlib
+
+import numpy as np
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "a 30 MB block is built and converted to bytes in memory every round (memory traffic) and written with fsync and read back in full (disk waits)"}
+
+
+def make_block(seed):
+    rng = np.random.default_rng(seed)
+    arr = rng.integers(0, 256, size=30_000_000, dtype=np.uint8)
+    arr = np.bitwise_xor(arr, 90)
+    arr = np.bitwise_xor(arr, 17)
+    arr = np.bitwise_xor(arr, 5)
+    return arr.tobytes()
+
+
+def workload(scale):
+    check = 0
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        path = os.path.join(d, "block.bin")
+        for r in range(2 * scale):
+            data = make_block(r)
+            with open(path, "wb") as f:
+                f.write(data)
+                f.flush()
+                os.fsync(f.fileno())
+            with open(path, "rb") as f:
+                back = f.read()
+            check = (check + zlib.crc32(back) + (back == data)) % 1_000_000_007
+    return check
+
+# ===== FILE: mixed_array_copy_then_wait.py =====
+"""Process generated batches of readings in memory and wait for a remote acknowledgement after each batch."""
+import hashlib
+import time
+
+import numpy as np
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "each batch copies several 30 MB arrays (memory traffic) and then waits for its remote acknowledgement before the next batch starts (waiting on latency)"}
+
+
+def make_batch(rng):
+    return rng.integers(0, 1000, size=3_000_000, dtype=np.int64)
+
+
+def process(x):
+    a = x.copy()
+    a += 1
+    b = a * 2
+    return int(b[::97].sum())
+
+
+def acknowledge(n, value):
+    time.sleep(0.005)  # stands in for network latency
+    return hashlib.sha256(("%d:%d" % (n, value)).encode()).hexdigest()[:6]
+
+
+def workload(scale):
+    rng = np.random.default_rng(103)
+    acks = []
+    for n in range(12 * scale):
+        acks.append(acknowledge(n, process(make_batch(rng))))
+    return hashlib.sha256("".join(acks).encode()).hexdigest()[:16]
+
+# ===== FILE: mixed_runs_to_disk_then_merge.py =====
+"""Write generated sorted runs to disk, forcing each to storage, and then merge all runs into one sorted list in Python."""
+import os
+import random
+import tempfile
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "every sorted run is written in pieces with an fsync after each piece (disk waits) and the merge repeatedly scans the heads of all runs in Python (CPU)"}
+
+
+def write_run(folder, i, rnd):
+    values = sorted(rnd.randrange(1_000_000) for _ in range(1500))
+    with open(os.path.join(folder, "run%03d.txt" % i), "w") as f:
+        for start in range(0, len(values), 250):
+            f.write("\n".join(map(str, values[start:start + 250])) + ("\n" if start + 250 < len(values) else ""))
+            f.flush()
+            os.fsync(f.fileno())
+
+
+def read_run(folder, i):
+    with open(os.path.join(folder, "run%03d.txt" % i)) as f:
+        return [int(x) for x in f.read().split("\n")]
+
+
+def merge(runs):
+    positions = [0] * len(runs)
+    out = []
+    while True:
+        best = None
+        for r in range(len(runs)):
+            if positions[r] < len(runs[r]) and (best is None or runs[r][positions[r]] < runs[best][positions[best]]):
+                best = r
+        if best is None:
+            return out
+        out.append(runs[best][positions[best]])
+        positions[best] += 1
+
+
+def workload(scale):
+    rnd = random.Random(107)
+    count = 28 * scale
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        for i in range(count):
+            write_run(d, i, rnd)
+        merged = merge([read_run(d, i) for i in range(count)])
+    return len(merged), merged[0], merged[-1], merged[len(merged) // 2]
+
+# ===== FILE: mixed_remote_rows_then_aggregate.py =====
+"""Fetch generated sales rows for each store from a remote service and total the sales per product with a Python-side loop."""
+import hashlib
+import time
+
+META = {"label": "mixed", "difficulty": "subtle", "cause": "each store is queried in a separate remote call (waiting on latency) and totals are built by scanning all rows once per product (CPU)"}
+
+PRODUCTS = 80
+
+
+def fetch_store(store):
+    time.sleep(0.005)  # stands in for network latency
+    h = hashlib.sha256(("st%d" % store).encode()).digest()
+    return [(h[i] % PRODUCTS, h[i + 1] + 1) for i in range(0, 30, 2)] * 640
+
+
+def workload(scale):
+    rows = []
+    for s in range(25 * scale):
+        rows += fetch_store(s)
+    totals = {}
+    for p in range(PRODUCTS):
+        totals[p] = sum(amount for product, amount in rows if product == p)
+    return sum(totals.values()), max(totals.values()), len(rows)

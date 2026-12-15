@@ -1,0 +1,17 @@
+.env
+.env.*
+
+__pycache__/
+*.pyc
+
+venv/
+.venv/
+
+check_env_report.txt
+*.prof
+
+# Experiment outputs
+results*/
+classifier_results*/
+llm_runs/
+scratch/

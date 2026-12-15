@@ -1,0 +1,515 @@
+# ===== FILE: cpu_prefix_sum_queries.py =====
+"""Answer many range-total queries over a long series of daily sales figures."""
+import random
+
+META = {"label": "cpu", "difficulty": "obvious", "cause": "every query re-adds all the values in its range one by one instead of using running totals"}
+
+
+def make_series(n, seed):
+    rnd = random.Random(seed)
+    return [rnd.randrange(1000) for _ in range(n)]
+
+
+def make_queries(n, count, seed):
+    rnd = random.Random(seed)
+    out = []
+    for _ in range(count):
+        lo = rnd.randrange(n // 2)
+        out.append((lo, lo + rnd.randrange(n // 4, n // 2)))
+    return out
+
+
+def answer(series, queries):
+    results = []
+    for lo, hi in queries:
+        total = 0
+        for v in series[lo:hi]:
+            total += v
+        results.append(total)
+    return results
+
+
+def workload(scale):
+    series = make_series(20_000, 1)
+    results = answer(series, make_queries(20_000, 500 * scale, 2))
+    return sum(results), results[0], results[-1]
+
+# ===== FILE: cpu_triple_loop_matmul.py =====
+"""Multiply two generated square matrices of integers and report a few summary values of the product."""
+import random
+
+META = {"label": "cpu", "difficulty": "obvious", "cause": "the product is computed with three nested pure-Python loops over lists instead of an array library"}
+
+
+def make_matrix(n, seed):
+    rnd = random.Random(seed)
+    return [[rnd.randrange(-9, 10) for _ in range(n)] for _ in range(n)]
+
+
+def multiply(a, b):
+    n = len(a)
+    out = [[0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(n):
+            total = 0
+            for k in range(n):
+                total += a[i][k] * b[k][j]
+            out[i][j] = total
+    return out
+
+
+def workload(scale):
+    n = 70 + 20 * scale
+    c = multiply(make_matrix(n, 3), make_matrix(n, 4))
+    return sum(c[i][i] for i in range(n)), sum(map(sum, c)), c[n // 2][n // 3]
+
+# ===== FILE: cpu_substring_search_loops.py =====
+"""Count how often each of several short patterns occurs in a long generated text, overlaps included."""
+import random
+
+META = {"label": "cpu", "difficulty": "subtle", "cause": "every position of the text is compared against each pattern with a new slice, instead of jumping from match to match with a search routine"}
+
+PATTERNS = ["abcab", "cabba", "bbbab", "acacc", "baabc"]
+
+
+def make_text(n, seed):
+    rnd = random.Random(seed)
+    return "".join(rnd.choice("abc") for _ in range(n))
+
+
+def count_overlapping(text, pat):
+    m = len(pat)
+    hits = 0
+    for i in range(len(text) - m + 1):
+        if text[i:i + m] == pat:
+            hits += 1
+    return hits
+
+
+def workload(scale):
+    text = make_text(250_000 * scale, 11)
+    counts = [count_overlapping(text, p) for p in PATTERNS]
+    return counts, sum(counts)
+
+# ===== FILE: cpu_stock_span_scan.py =====
+"""For every day in a generated price history, find how many consecutive earlier days had a price no higher than that day."""
+import random
+
+META = {"label": "cpu", "difficulty": "subtle", "cause": "each day walks backwards through the earlier days one at a time, so rising prices make the total work quadratic instead of using a stack"}
+
+
+def make_prices(n, seed):
+    rnd = random.Random(seed)
+    return [i * 3 + rnd.randrange(0, 4) for i in range(n)]
+
+
+def spans(prices):
+    result = []
+    for i in range(len(prices)):
+        span = 1
+        j = i - 1
+        while j >= 0 and prices[j] <= prices[i]:
+            span += 1
+            j -= 1
+        result.append(span)
+    return result
+
+
+def workload(scale):
+    s = spans(make_prices(2000 * scale, 5))
+    return sum(s), max(s), s[len(s) // 2]
+
+# ===== FILE: cpu_tax_bracket_lookup.py =====
+"""Compute the tax owed on a long list of generated incomes using a fixed table of brackets."""
+import random
+
+META = {"label": "cpu", "difficulty": "obvious", "cause": "each income is matched to its bracket by scanning the whole bracket list instead of a binary search"}
+
+BRACKETS = [(i * 2500, 5 + (i * 7) % 31) for i in range(60)]
+
+
+def make_incomes(n, seed):
+    rnd = random.Random(seed)
+    return [rnd.randrange(0, 150_000) for _ in range(n)]
+
+
+def rate_for(income):
+    rate = BRACKETS[0][1]
+    for floor, r in BRACKETS:
+        if income >= floor:
+            rate = r
+    return rate
+
+
+def total_tax(incomes):
+    return sum(income * rate_for(income) // 100 for income in incomes)
+
+
+def workload(scale):
+    incomes = make_incomes(40_000 * scale, 17)
+    return total_tax(incomes), len(incomes)
+
+# ===== FILE: cpu_polynomial_power_sums.py =====
+"""Evaluate a long polynomial with integer coefficients at many points, working modulo a prime."""
+import random
+
+META = {"label": "cpu", "difficulty": "subtle", "cause": "each term is built with its own power computation for every point instead of folding the coefficients in one pass"}
+
+MOD = 1_000_003
+
+
+def make_coefficients(n, seed):
+    rnd = random.Random(seed)
+    return [rnd.randrange(MOD) for _ in range(n)]
+
+
+def evaluate(coeffs, x):
+    total = 0
+    for k, c in enumerate(coeffs):
+        total = (total + c * pow(x, k, MOD)) % MOD
+    return total
+
+
+def workload(scale):
+    coeffs = make_coefficients(800, 21)
+    values = [evaluate(coeffs, x) for x in range(2, 2 + 500 * scale)]
+    return sum(values) % MOD, values[0], values[-1]
+
+# ===== FILE: mem_one_hot_dense.py =====
+"""Count how often each product category occurs per region in a large generated list of order labels."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "the labels are expanded into a dense table with one column per category, so the table is far larger than the data and every region slice copies part of it"}
+
+CLASSES = 64
+REGIONS = 8
+
+
+def make_labels(n, seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, CLASSES, size=n), rng.integers(0, REGIONS, size=n)
+
+
+def counts_by_region(labels, regions):
+    onehot = np.zeros((len(labels), CLASSES), dtype=np.float64)
+    onehot[np.arange(len(labels)), labels] = 1.0
+    return np.array([onehot[regions == r].sum(axis=0) for r in range(REGIONS)])
+
+
+def workload(scale):
+    labels, regions = make_labels(250_000 * scale, 31)
+    counts = counts_by_region(labels, regions).astype(np.int64)
+    return int(counts.sum()), int(counts.argmax()), int(counts[3, 5])
+
+# ===== FILE: mem_tile_broadcast.py =====
+"""Apply several sets of per-feature weights to a large generated table of integer measurements."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "the weight vector is tiled into a table as large as the data before multiplying, so each pass builds and reads extra full-size arrays"}
+
+FEATURES = 64
+
+
+def make_table(n, seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 100, size=(n, FEATURES), dtype=np.int64)
+
+
+def weighted_rows(x, w):
+    tiled = np.tile(w, (x.shape[0], 1))
+    return (x * tiled).sum(axis=1)
+
+
+def workload(scale):
+    x = make_table(100_000 * scale, 7)
+    total = 0
+    for k in range(4):
+        w = (np.arange(FEATURES, dtype=np.int64) + k) % 5
+        total += int(weighted_rows(x, w).sum())
+    return total
+
+# ===== FILE: mem_flags_as_int64.py =====
+"""Combine several yes/no checks on a large generated array of readings and count the rows passing all of them."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "every yes/no check is stored as a full int64 array (8 bytes per flag) and all six stay alive until the end"}
+
+CHECKS = 6
+
+
+def make_readings(n, seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 1000, size=n, dtype=np.int64)
+
+
+def pass_count(x):
+    flags = []
+    for k in range(CHECKS):
+        flags.append((x % (k + 3) != 0).astype(np.int64))
+    combined = flags[0]
+    for f in flags[1:]:
+        combined = combined * f
+    return int(combined.sum())
+
+
+def workload(scale):
+    x = make_readings(3_000_000 * scale, 13)
+    return pass_count(x), int(x[::1000].sum())
+
+# ===== FILE: mem_stack_frames_then_mean.py =====
+"""Average many generated sensor frames into one summary frame and report a few of its values."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "obvious", "cause": "all frames are kept in a list and then stacked into one big array, so memory use is two copies of every frame at once"}
+
+SIDE = 400
+
+
+def make_frame(rng):
+    return rng.integers(0, 256, size=(SIDE, SIDE), dtype=np.int64)
+
+
+def mean_frame(count, seed):
+    rng = np.random.default_rng(seed)
+    frames = [make_frame(rng) for _ in range(count)]
+    stack = np.stack(frames)
+    return stack.sum(axis=0) // count
+
+
+def workload(scale):
+    m = mean_frame(60 * scale, 9)
+    return int(m.sum()), int(m[10, 10]), int(m[SIDE - 1, SIDE - 1])
+
+# ===== FILE: mem_slice_copies_before_reduce.py =====
+"""Report the maximum of each of many overlapping windows of a large generated series."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "every window is copied out of the series before its maximum is taken, so the run moves far more data than it reads"}
+
+WIN = 400_000
+
+
+def make_series(n, seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 1_000_000, size=n, dtype=np.int64)
+
+
+def window_maxima(x, starts):
+    out = []
+    for s in starts:
+        window = x[s:s + WIN].copy()
+        out.append(int(window.max()))
+    return out
+
+
+def workload(scale):
+    x = make_series(4_000_000, 19)
+    starts = list(range(0, 3_500_000, 3_500_000 // (400 * scale)))
+    maxima = window_maxima(x, starts)
+    return sum(maxima), max(maxima), len(maxima)
+
+# ===== FILE: mem_dense_adjacency.py =====
+"""Compute the number of links at each node of a generated network given as a list of links."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "the links are stored in a dense node-by-node int64 table, so memory grows with nodes squared although there are only a few links per node"}
+
+
+def make_links(nodes, per_node, seed):
+    rng = np.random.default_rng(seed)
+    src = np.repeat(np.arange(nodes), per_node)
+    dst = rng.integers(0, nodes, size=nodes * per_node)
+    return src, dst
+
+
+def degrees(nodes, src, dst):
+    adj = np.zeros((nodes, nodes), dtype=np.int64)
+    adj[src, dst] = 1
+    adj[dst, src] = 1
+    return adj.sum(axis=1)
+
+
+def workload(scale):
+    nodes = 3000 + 1000 * scale
+    src, dst = make_links(nodes, 5, 23)
+    d = degrees(nodes, src, dst)
+    return int(d.sum()), int(d.max()), int(d[nodes // 2])
+
+# ===== FILE: mem_axis_swap_copies.py =====
+"""Rearrange the axes of a generated 4D block of measurements several times and sample the result."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "every axis swap is followed by a full contiguous copy of the 64 MB block, although the later steps could work on the permuted view"}
+
+
+def make_block(seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 100, size=(40, 50, 60, 70), dtype=np.int64)
+
+
+def rotate_axes(block):
+    return np.ascontiguousarray(np.transpose(block, (1, 2, 3, 0)))
+
+
+def workload(scale):
+    block = make_block(27)
+    acc = 0
+    for k in range(4 * scale):
+        block = rotate_axes(block)
+        acc += int(block[k % block.shape[0], 3, 4, ::3].sum())
+    return acc, block.shape
+
+# ===== FILE: mem_reorder_table_by_key.py =====
+"""Sort a large generated table of records by three different keys and report a checksum for each ordering."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "the whole 100-column table is physically reordered for each key, although only a few values are read afterwards"}
+
+COLS = 100
+
+
+def make_table(n, seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 10_000, size=(n, COLS), dtype=np.int64)
+
+
+def checksum_by_key(table, key_col):
+    order = np.argsort(table[:, key_col], kind="stable")
+    reordered = table[order]
+    return int(reordered[:, 0].sum()), int(reordered[100, 1]), int(reordered[-1, 2])
+
+
+def workload(scale):
+    table = make_table(40_000 * scale, 15)
+    return [checksum_by_key(table, k) for k in (3, 17, 42)]
+
+# ===== FILE: mem_row_normalize_copies.py =====
+"""Standardise the rows of a large generated table of readings and report summary values."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "each step of the standardisation creates a new full-size array (centred, scaled, shifted, clipped) instead of updating one array in place"}
+
+
+def make_table(rows, cols, seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 1000, size=(rows, cols), dtype=np.int64).astype(np.float64)
+
+
+def standardise(x):
+    centred = x - x.mean(axis=1, keepdims=True)
+    scaled = centred / (x.std(axis=1, keepdims=True) + 1.0)
+    shifted = scaled + 3.0
+    return np.clip(shifted, 0.0, 6.0)
+
+
+def workload(scale):
+    x = make_table(4000, 500 * scale, 33)
+    out = standardise(x)
+    return round(float(out.sum()), 2), round(float(out[100, :50].sum()), 3)
+
+# ===== FILE: mem_counts_matrix_realloc.py =====
+"""Build a joint count table of two generated category columns for several batches and report totals."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "obvious", "cause": "a new 4000 by 4000 table of zeros (128 MB) is allocated and cleared for every batch instead of reusing one"}
+
+SIDE = 4000
+
+
+def make_batch(rng, n):
+    return rng.integers(0, SIDE, size=n), rng.integers(0, SIDE, size=n)
+
+
+def batch_counts(a, b):
+    table = np.zeros((SIDE, SIDE), dtype=np.int64)
+    np.add.at(table, (a[:2000], b[:2000]), 1)
+    table[a[2000:], b[2000:]] += 1
+    return int(table.max()), int(table.sum()), int(table[a[0], b[0]])
+
+
+def workload(scale):
+    rng = np.random.default_rng(41)
+    results = [batch_counts(*make_batch(rng, 40_000)) for _ in range(10 * scale)]
+    return sum(r[0] for r in results), sum(r[1] for r in results), sum(r[2] for r in results)
+
+# ===== FILE: mem_ragged_padding.py =====
+"""Compute the total of each generated sequence, where one sequence in the batch is much longer than the others."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "all sequences are padded to the length of the longest one in a dense table, so the table is mostly padding"}
+
+
+def make_sequences(count, seed):
+    rng = np.random.default_rng(seed)
+    seqs = [rng.integers(1, 100, size=int(rng.integers(5, 60))) for _ in range(count)]
+    seqs[count // 2] = rng.integers(1, 100, size=4000)
+    return seqs
+
+
+def totals(seqs):
+    longest = max(len(s) for s in seqs)
+    table = np.zeros((len(seqs), longest), dtype=np.int64)
+    for i, s in enumerate(seqs):
+        table[i, :len(s)] = s
+    return table.sum(axis=1)
+
+
+def workload(scale):
+    seqs = make_sequences(6000 * scale, 37)
+    t = totals(seqs)
+    return int(t.sum()), int(t.max()), int(t[7])
+
+# ===== FILE: mem_column_subset_copies.py =====
+"""Report the total of selected columns of a large generated table for many different column selections."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "each selection builds a new table with a copy of the chosen columns before summing, so the run is dominated by copying data"}
+
+COLS = 400
+
+
+def make_table(rows, seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 1000, size=(rows, COLS), dtype=np.int32)
+
+
+def selection_total(table, cols):
+    chosen = table[:, cols]
+    return int(chosen.sum())
+
+
+def workload(scale):
+    table = make_table(20_000, 43)
+    rng = np.random.default_rng(44)
+    total = 0
+    for _ in range(15 * scale):
+        cols = np.sort(rng.choice(COLS, size=200, replace=False))
+        total += selection_total(table, cols)
+    return total
+
+# ===== FILE: mem_stage_arrays_kept.py =====
+"""Pass generated readings through a chain of processing stages and report a digest of the final stage."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "obvious", "cause": "the output array of every stage is kept in a list for the whole run, although only the last one is ever read"}
+
+STAGES = 40
+
+
+def stage(x, k):
+    return (x * (k + 3) + k) % 1_000_003
+
+
+def run(n, seed):
+    rng = np.random.default_rng(seed)
+    x = rng.integers(0, 1_000_000, size=n, dtype=np.int64)
+    history = [x]
+    for k in range(STAGES):
+        history.append(stage(history[-1], k))
+    return history
+
+
+def workload(scale):
+    history = run(500_000 * scale, 47)
+    last = history[-1]
+    return int(last.sum()), int(last[::997].sum())

@@ -1,0 +1,36 @@
+program,batch,label,difficulty,lines,verdict,resource_class_suggested,reasons,wall1,wall3,peak3_mb,cpu_util2,footprint2_mb
+cpu_access_log_rollup,batch1.txt,cpu,subtle,44,PASS,,,0.37,1.15,22,1.0,6
+cpu_network_hop_distances,batch1.txt,cpu,subtle,53,PASS,,,0.22,0.64,18,1.0,6
+cpu_room_booking_requests,batch1.txt,cpu,obvious,42,PASS,,,0.28,0.99,18,1.0,6
+cpu_account_balance_queries,batch1.txt,cpu,obvious,37,PASS,,,0.21,0.58,18,1.0,6
+cpu_dna_motif_hits,batch1.txt,cpu,subtle,36,PASS,,,0.45,1.52,19,1.0,6
+cpu_ticket_agent_assignment,batch1.txt,cpu,obvious,30,PASS,,,0.24,1.02,19,0.98,4
+cpu_cell_grid_generations,batch1.txt,cpu,obvious,34,PASS,,,0.33,1.09,19,1.0,6
+cpu_grid_path_costs,batch1.txt,cpu,subtle,44,PASS,,,0.27,0.59,21,1.0,6
+cpu_leaderboard_top_players,batch1.txt,cpu,subtle,25,PASS,,,0.4,1.69,19,1.0,6
+cpu_formula_batch_evaluator,batch1.txt,cpu,subtle,80,PASS,,,0.43,1.3,19,1.0,6
+mem_tile_concat_growth,batch2_mem.txt,memory,obvious,14,PASS,,,0.26,3.1,180,0.99,104
+mem_dtype_conversions,batch2_mem.txt,memory,subtle,17,PASS,,,0.66,1.7,167,1.0,140
+mem_transpose_strided_writes,batch2_mem.txt,memory,subtle,19,PASS,,,0.11,0.26,129,1.0,101
+mem_window_matrix,batch2_mem.txt,memory,subtle,14,PASS,,,0.13,0.41,319,1.0,197
+mem_bytes_tail_slicing,batch2_mem.txt,memory,subtle,18,PASS,,,0.25,0.89,119,1.0,63
+mem_prefix_snapshots,batch2_mem.txt,memory,obvious,21,PASS,,,0.08,0.22,200,1.0,125
+mem_filter_chain_copies,batch2_mem.txt,memory,subtle,19,PASS,,,2.17,6.39,165,0.99,138
+mem_neighbor_sums_rolled,batch2_mem.txt,memory,subtle,20,PASS,,,0.49,1.34,156,1.0,128
+mem_full_distance_matrix,batch2_mem.txt,memory,subtle,15,REVIEW,,very fast at scale 1 (0.049 s),0.05,0.13,329,1.0,204
+io_n_plus_one_lookups,batch2_io.txt,io,subtle,19,REVIEW,,no seeded pseudo-random data,0.5,1.5,20,0.02,4
+io_flaky_requests,batch2_io.txt,io,subtle,24,REVIEW,,no seeded pseudo-random data,0.73,2.06,20,0.01,3
+io_reopen_fsync_appends,batch2_io.txt,io,obvious,22,PASS,,,0.06,0.33,20,0.27,6
+io_fsync_per_file,batch2_io.txt,io,subtle,27,PASS,,,0.08,0.19,20,0.29,6
+io_small_page_size,batch2_io.txt,io,subtle,21,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.5,1.51,20,0.02,4
+io_serial_service_calls,batch2_io.txt,io,subtle,17,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.47,1.4,20,0.01,4
+io_stage_spill_to_disk,batch2_io.txt,io,subtle,26,REVIEW,,very fast at scale 1 (0.024 s),0.02,0.1,20,0.43,3
+io_repeated_remote_lookups,batch2_io.txt,io,obvious,18,REVIEW,,more than 2 time.sleep programs in this batch,0.62,1.88,20,0.01,4
+mixed_pages_then_parse,batch2_mixed.txt,mixed,subtle,24,REVIEW,,no seeded pseudo-random data,0.17,0.58,20,0.28,4
+mixed_buffers_then_loops,batch2_mixed.txt,mixed,subtle,22,PASS,,,0.41,2.15,239,1.0,143
+mixed_sqlite_commit_scan,batch2_mixed.txt,mixed,subtle,26,PASS,,,0.21,0.6,20,0.26,6
+mixed_snapshots_then_pairs,batch2_mixed.txt,mixed,subtle,26,PASS,,,0.09,0.14,123,0.99,73
+mixed_compress_then_fsync,batch2_mixed.txt,mixed,subtle,29,REVIEW,,"label mixed but it looks like a single behaviour (CPU use 0.97, footprint 7 MB)",0.47,1.64,20,0.97,7
+mixed_lookups_then_join,batch2_mixed.txt,mixed,subtle,22,PASS,,,0.34,1.04,20,0.1,4
+mixed_copies_then_fsync_log,batch2_mixed.txt,mixed,subtle,25,PASS,,,0.2,0.67,110,0.97,82
+mixed_interleaved_fetch_compute,batch2_mixed.txt,mixed,subtle,17,REVIEW,,no seeded pseudo-random data; more than 2 time.sleep programs in this batch,0.39,1.37,20,0.46,4

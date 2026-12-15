@@ -1,0 +1,10 @@
+cpu_pair_filter
+cpu_edit_distance
+cpu_log_validation
+mem_int_pipeline
+mem_strided_passes
+io_fsync_log
+io_paged_feeds
+db_email_lookup
+db_order_report
+mixed_log_then_hash

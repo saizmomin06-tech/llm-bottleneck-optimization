@@ -1,0 +1,255 @@
+# ===== FILE: io_n_plus_one_lookups.py =====
+"""Resolve display names for a generated list of order lines from a remote catalog service."""
+import hashlib
+import time
+
+META = {"label": "io", "difficulty": "subtle", "cause": "one remote call is made per order line although the service also offers a batch call, so run time is dominated by waiting on round trips"}
+
+
+def name_for(key):
+    return hashlib.sha256(("item-%d" % key).encode()).hexdigest()[:10]
+
+
+class Catalog:
+    def fetch_one(self, key):
+        time.sleep(0.004)  # stands in for network latency
+        return name_for(key)
+
+    def fetch_many(self, keys):
+        time.sleep(0.004 + 0.00005 * len(keys))
+        return {k: name_for(k) for k in keys}
+
+
+def resolve(lines, catalog):
+    return [catalog.fetch_one(k) for k in lines]
+
+
+def workload(scale):
+    lines = [(i * 37 + i // 5) % 500 for i in range(120 * scale)]
+    names = resolve(lines, Catalog())
+    return hashlib.sha256("|".join(names).encode()).hexdigest()[:16]
+
+# ===== FILE: io_flaky_requests.py =====
+"""Fetch a payload for each of many generated keys from a service that sometimes fails and must be retried."""
+import hashlib
+import time
+
+META = {"label": "io", "difficulty": "subtle", "cause": "independent requests run strictly one after another, each followed by fixed waits before its retries"}
+
+
+def request(key, attempt):
+    time.sleep(0.003)  # stands in for network latency
+    h = hashlib.sha256(("%d:%d" % (key, attempt)).encode()).digest()
+    return h[0] % 3 != 0, int.from_bytes(h[1:5], "big")
+
+
+def fetch_with_retries(key):
+    attempt = 0
+    while True:
+        ok, payload = request(key, attempt)
+        if ok:
+            return payload, attempt
+        attempt += 1
+        time.sleep(0.01)
+
+
+def workload(scale):
+    total = 0
+    retries = 0
+    for key in range(80 * scale):
+        payload, attempts = fetch_with_retries(key)
+        total += payload % 1000
+        retries += attempts
+    return total, retries
+
+# ===== FILE: io_reopen_fsync_appends.py =====
+"""Append generated journal entries to a file, making each one durable, and checksum the final file."""
+import os
+import random
+import tempfile
+import zlib
+
+META = {"label": "io", "difficulty": "obvious", "cause": "the journal is reopened and forced to disk with fsync after every single entry"}
+
+
+def entry(rnd, i):
+    return ("%06d|%s|%d\n" % (i, "".join(rnd.choice("klmnop") for _ in range(30)), rnd.randrange(10_000))).encode()
+
+
+def append_entry(path, line):
+    with open(path, "ab") as f:
+        f.write(line)
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def workload(scale):
+    rnd = random.Random(14)
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        path = os.path.join(d, "journal.log")
+        for i in range(250 * scale):
+            append_entry(path, entry(rnd, i))
+        with open(path, "rb") as f:
+            data = f.read()
+    return zlib.crc32(data), len(data)
+
+# ===== FILE: io_fsync_per_file.py =====
+"""Store generated customer statements as separate small files, then read them all back and total them."""
+import os
+import random
+import tempfile
+
+META = {"label": "io", "difficulty": "subtle", "cause": "each of the many small files is flushed to disk with its own fsync before the next one is started"}
+
+
+def statement(rnd, i):
+    amounts = [rnd.randrange(1, 5000) for _ in range(12)]
+    return ("account-%05d\n" % i + "\n".join(str(a) for a in amounts) + "\n").encode()
+
+
+def store(folder, rnd, count):
+    for i in range(count):
+        with open(os.path.join(folder, "st%05d.txt" % i), "wb") as f:
+            f.write(statement(rnd, i))
+            f.flush()
+            os.fsync(f.fileno())
+
+
+def total_all(folder, count):
+    total = 0
+    for i in range(count):
+        with open(os.path.join(folder, "st%05d.txt" % i), "rb") as f:
+            lines = f.read().decode().split("\n")
+        total += sum(int(x) for x in lines[1:] if x)
+    return total
+
+
+def workload(scale):
+    rnd = random.Random(21)
+    count = 120 * scale
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        store(d, rnd, count)
+        return total_all(d, count)
+
+# ===== FILE: io_small_page_size.py =====
+"""Download every record from a paged remote listing and checksum the records in order."""
+import hashlib
+import time
+
+META = {"label": "io", "difficulty": "subtle", "cause": "records are requested ten at a time although the service accepts pages of up to 200, so most of the run is round-trip waiting"}
+
+MAX_PAGE = 200
+
+
+def fetch_page(cursor, size, total):
+    if size > MAX_PAGE:
+        raise ValueError("page too large")
+    time.sleep(0.004)  # stands in for network latency
+    stop = min(cursor + size, total)
+    return [hashlib.sha256(("rec-%d" % i).encode()).digest()[0] for i in range(cursor, stop)], stop
+
+
+def fetch_all(total):
+    cursor = 0
+    records = []
+    while cursor < total:
+        page, cursor = fetch_page(cursor, 10, total)
+        records.extend(page)
+    return records
+
+
+def workload(scale):
+    records = fetch_all(1200 * scale)
+    return len(records), sum(r * (i % 7 + 1) for i, r in enumerate(records))
+
+# ===== FILE: io_serial_service_calls.py =====
+"""Build a small summary for each generated user by asking three independent remote services."""
+import hashlib
+import time
+
+META = {"label": "io", "difficulty": "subtle", "cause": "three independent remote calls per user and many users are made one after another, so the run waits on latency without using the CPU"}
+
+
+def call_service(name, user):
+    time.sleep(0.005)  # stands in for network latency
+    h = hashlib.sha256(("%s:%d" % (name, user)).encode()).digest()
+    return int.from_bytes(h[:4], "big") % 1000
+
+
+def build_summary(user):
+    profile = call_service("profile", user)
+    orders = call_service("orders", user)
+    prefs = call_service("prefs", user)
+    return profile * 3 + orders * 2 + prefs
+
+
+def workload(scale):
+    users = range(30 * scale)
+    scores = [build_summary(u) for u in users]
+    return sum(scores), max(scores)
+
+# ===== FILE: io_stage_spill_to_disk.py =====
+"""Run generated readings through a chain of processing stages and report a digest of the final stage."""
+import hashlib
+import os
+import random
+import tempfile
+
+META = {"label": "io", "difficulty": "subtle", "cause": "every stage writes its full output to a file, forces it to disk with fsync, and the next stage reads it back instead of passing the data on in memory"}
+
+STAGES = 30
+
+
+def stage(values, k):
+    return [(v * (k + 3) + k) % 100_003 for v in values]
+
+
+def spill(path, values):
+    with open(path, "wb") as f:
+        f.write(b"\n".join(str(v).encode() for v in values))
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def load(path):
+    with open(path, "rb") as f:
+        return [int(x) for x in f.read().split(b"\n")]
+
+
+def workload(scale):
+    rnd = random.Random(15)
+    values = [rnd.randrange(100_000) for _ in range(500 * scale)]
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        for k in range(STAGES * scale):
+            path = os.path.join(d, "stage%02d.txt" % k)
+            spill(path, stage(values, k))
+            values = load(path)
+    return hashlib.sha256(",".join(map(str, values)).encode()).hexdigest()[:16]
+
+# ===== FILE: io_repeated_remote_lookups.py =====
+"""Look up the exchange rate for each transaction in a generated stream from a remote rate service."""
+import hashlib
+import random
+import time
+
+META = {"label": "io", "difficulty": "obvious", "cause": "the same few currency pairs are requested from the remote service again for every transaction, with no reuse of earlier answers"}
+
+PAIRS = ["P%02d" % i for i in range(30)]
+
+
+def rate_for(pair):
+    time.sleep(0.004)  # stands in for network latency
+    return int.from_bytes(hashlib.sha256(pair.encode()).digest()[:3], "big") % 900 + 100
+
+
+def convert_all(transactions):
+    total = 0
+    for pair, amount in transactions:
+        total += amount * rate_for(pair)
+    return total
+
+
+def workload(scale):
+    rnd = random.Random(33)
+    transactions = [(rnd.choice(PAIRS), rnd.randrange(1, 500)) for _ in range(150 * scale)]
+    return convert_all(transactions)

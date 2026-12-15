@@ -1,0 +1,478 @@
+# ===== FILE: io_auth_token_per_request.py =====
+"""Fetch a set of values for each of several generated users from a remote data service that requires a token."""
+import hashlib
+import time
+
+META = {"label": "io", "difficulty": "subtle", "cause": "a new token is requested from the remote service before every single data request, although one token works for all of a user's requests"}
+
+
+def fetch_token(user):
+    time.sleep(0.005)  # stands in for network latency
+    return hashlib.sha256(("token-%d" % user).encode()).hexdigest()[:12]
+
+
+def fetch_value(token, key):
+    time.sleep(0.005)  # stands in for network latency
+    return int.from_bytes(hashlib.sha256((token + ":" + str(key)).encode()).digest()[:3], "big") % 1000
+
+
+def get_values(user, keys):
+    return [fetch_value(fetch_token(user), k) for k in keys]
+
+
+def workload(scale):
+    total = 0
+    for user in range(4):
+        total += sum(get_values(user, range(20 * scale)))
+    return total
+
+# ===== FILE: io_existence_then_get.py =====
+"""Download the content of each of many generated document ids from a remote store, skipping ids that do not exist."""
+import hashlib
+import time
+
+META = {"label": "io", "difficulty": "obvious", "cause": "every id is first checked with a separate existence call and then fetched with a second call, doubling the round trips"}
+
+MISSING_EVERY = 7
+
+
+def exists(doc_id):
+    time.sleep(0.005)  # stands in for network latency
+    return doc_id % MISSING_EVERY != 0
+
+
+def get(doc_id):
+    time.sleep(0.005)  # stands in for network latency
+    if doc_id % MISSING_EVERY == 0:
+        return None
+    return hashlib.sha256(("doc-%d" % doc_id).encode()).hexdigest()[:10]
+
+
+def download(ids):
+    docs = {}
+    for doc_id in ids:
+        if exists(doc_id):
+            docs[doc_id] = get(doc_id)
+    return docs
+
+
+def workload(scale):
+    docs = download(range(60 * scale))
+    return len(docs), hashlib.sha256("".join(docs[k] for k in sorted(docs)).encode()).hexdigest()[:16]
+
+# ===== FILE: io_notification_fanout.py =====
+"""Deliver a generated announcement to every subscriber through a remote messaging service."""
+import hashlib
+import time
+
+META = {"label": "io", "difficulty": "obvious", "cause": "subscribers are contacted strictly one after another although the deliveries are independent"}
+
+
+def deliver(subscriber, message):
+    time.sleep(0.005)  # stands in for network latency
+    return hashlib.sha256(("%d:%s" % (subscriber, message)).encode()).hexdigest()[:8]
+
+
+def announce(subscribers, message):
+    receipts = []
+    for s in subscribers:
+        receipts.append(deliver(s, message))
+    return receipts
+
+
+def workload(scale):
+    receipts = []
+    for n in range(3):
+        receipts += announce(range(40 * scale), "announcement-%d" % n)
+    return hashlib.sha256("".join(receipts).encode()).hexdigest()[:16], len(receipts)
+
+# ===== FILE: io_replica_writes_sequential.py =====
+"""Store each generated record in three replica folders and report a checksum of everything stored."""
+import os
+import random
+import tempfile
+import zlib
+
+META = {"label": "io", "difficulty": "subtle", "cause": "each record is written and forced to disk in the three replicas one after another although the replicas are independent"}
+
+REPLICAS = 3
+
+
+def make_record(rnd, i):
+    return ("rec-%05d:" % i + "".join(rnd.choice("qrstuv") for _ in range(200))).encode()
+
+
+def write_durable(path, data):
+    with open(path, "wb") as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def store(folders, i, data):
+    for folder in folders:
+        write_durable(os.path.join(folder, "r%05d.dat" % i), data)
+
+
+def workload(scale):
+    rnd = random.Random(23)
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        folders = []
+        for r in range(REPLICAS):
+            p = os.path.join(d, "replica%d" % r)
+            os.mkdir(p)
+            folders.append(p)
+        count = 40 * scale
+        for i in range(count):
+            store(folders, i, make_record(rnd, i))
+        check = 0
+        for r in range(REPLICAS):
+            for i in range(count):
+                with open(os.path.join(folders[r], "r%05d.dat" % i), "rb") as f:
+                    check = (check + zlib.crc32(f.read())) % 1_000_000_007
+    return check, count
+
+# ===== FILE: io_read_modify_write_config.py =====
+"""Apply a long generated list of setting changes to a JSON settings file and report the final settings digest."""
+import hashlib
+import json
+import os
+import tempfile
+
+META = {"label": "io", "difficulty": "subtle", "cause": "the settings file is read, changed, rewritten and forced to disk again for every single change instead of applying all changes first"}
+
+
+def change_list(n):
+    return [("opt%03d" % (i % 40), (i * 37) % 1000) for i in range(n)]
+
+
+def apply_change(path, key, value):
+    with open(path, "r") as f:
+        settings = json.load(f)
+    settings[key] = value
+    with open(path, "w") as f:
+        json.dump(settings, f, sort_keys=True)
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def workload(scale):
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        path = os.path.join(d, "settings.json")
+        with open(path, "w") as f:
+            json.dump({"opt%03d" % i: 0 for i in range(40)}, f)
+        for key, value in change_list(120 * scale):
+            apply_change(path, key, value)
+        with open(path, "rb") as f:
+            data = f.read()
+    return hashlib.sha256(data).hexdigest()[:16]
+
+# ===== FILE: io_chunked_copy_fsync.py =====
+"""Copy several generated files into a backup folder and report a checksum of the copies."""
+import os
+import random
+import tempfile
+import zlib
+
+META = {"label": "io", "difficulty": "subtle", "cause": "files are copied in 4 KB pieces and forced to disk after every piece instead of after the whole file"}
+
+CHUNK = 4096
+
+
+def make_file(path, size, seed):
+    rnd = random.Random(seed)
+    with open(path, "wb") as f:
+        f.write(bytes(rnd.getrandbits(8) for _ in range(256)) * (size // 256))
+
+
+def copy_durable(src, dst):
+    with open(src, "rb") as fin, open(dst, "wb") as fout:
+        while True:
+            piece = fin.read(CHUNK)
+            if not piece:
+                break
+            fout.write(piece)
+            fout.flush()
+            os.fsync(fout.fileno())
+
+
+def workload(scale):
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        check = 0
+        for i in range(3 * scale):
+            src = os.path.join(d, "src%d.bin" % i)
+            dst = os.path.join(d, "dst%d.bin" % i)
+            make_file(src, 256 * 1024, i)
+            copy_durable(src, dst)
+            with open(dst, "rb") as f:
+                check = (check + zlib.crc32(f.read())) % 1_000_000_007
+    return check
+
+# ===== FILE: io_ack_each_message.py =====
+"""Send a generated stream of messages to a remote queue and collect the acknowledgement for each."""
+import hashlib
+import time
+
+META = {"label": "io", "difficulty": "subtle", "cause": "each message is sent alone and its acknowledgement awaited before the next, although the queue accepts up to 50 messages per call"}
+
+MAX_BATCH = 50
+
+
+def send(messages):
+    if len(messages) > MAX_BATCH:
+        raise ValueError("batch too large")
+    time.sleep(0.005)  # stands in for network latency
+    return [hashlib.sha256(m.encode()).hexdigest()[:6] for m in messages]
+
+
+def send_all(messages):
+    acks = []
+    for m in messages:
+        acks += send([m])
+    return acks
+
+
+def workload(scale):
+    messages = ["msg-%05d" % i for i in range(150 * scale)]
+    acks = send_all(messages)
+    return hashlib.sha256("".join(acks).encode()).hexdigest()[:16], len(acks)
+
+# ===== FILE: io_outbox_double_fsync.py =====
+"""Deliver generated messages to a remote service, recording the progress of each delivery in a local log."""
+import hashlib
+import os
+import tempfile
+import time
+
+META = {"label": "io", "difficulty": "subtle", "cause": "two log lines per message are each forced to disk with fsync, one before and one after the remote call, so most of the run is waiting on storage"}
+
+
+def deliver(message):
+    time.sleep(0.005)  # stands in for network latency
+    return hashlib.sha256(message.encode()).hexdigest()[:8]
+
+
+def log_line(f, text):
+    f.write(text.encode() + b"\n")
+    f.flush()
+    os.fsync(f.fileno())
+
+
+def run(count, folder):
+    receipts = []
+    with open(os.path.join(folder, "outbox.log"), "ab") as f:
+        for i in range(count):
+            message = "m%05d" % i
+            log_line(f, "intent " + message)
+            receipts.append(deliver(message))
+            log_line(f, "done " + message)
+    return receipts
+
+
+def workload(scale):
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        receipts = run(50 * scale, d)
+        with open(os.path.join(d, "outbox.log"), "rb") as f:
+            size = len(f.read())
+    return hashlib.sha256("".join(receipts).encode()).hexdigest()[:16], size
+
+# ===== FILE: io_per_step_json_checkpoint.py =====
+"""Run a generated simulation of account balances for many steps and report a digest of the final balances."""
+import hashlib
+import json
+import os
+import tempfile
+
+META = {"label": "io", "difficulty": "subtle", "cause": "the full balance table is written to a file and forced to disk at every step, although only the final state is read"}
+
+ACCOUNTS = 1500
+
+
+def step(balances, k):
+    for j in range(10):
+        idx = (k * 31 + j * 17) % ACCOUNTS
+        balances[idx] = (balances[idx] + k + j) % 100_003
+
+
+def run(steps, folder):
+    balances = [i * 7 % 1000 for i in range(ACCOUNTS)]
+    path = os.path.join(folder, "state.json")
+    for k in range(steps):
+        step(balances, k)
+        with open(path, "w") as f:
+            json.dump(balances, f)
+            f.flush()
+            os.fsync(f.fileno())
+    with open(path) as f:
+        return json.load(f)
+
+
+def workload(scale):
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        final = run(80 * scale, d)
+    return hashlib.sha256(json.dumps(final).encode()).hexdigest()[:16], sum(final)
+
+# ===== FILE: io_unique_id_reservation.py =====
+"""Create generated customer records, reserving a unique id for each from a remote id service."""
+import hashlib
+import time
+
+META = {"label": "io", "difficulty": "obvious", "cause": "one remote call reserves a single id for each record although the service can reserve a block of ids in one call"}
+
+
+class IdService:
+    def __init__(self):
+        self.next_id = 1000
+
+    def reserve_one(self):
+        time.sleep(0.005)  # stands in for network latency
+        self.next_id += 1
+        return self.next_id - 1
+
+    def reserve_block(self, count):
+        time.sleep(0.005 + 0.0001 * count)
+        first = self.next_id
+        self.next_id += count
+        return list(range(first, first + count))
+
+
+def create_records(names, service):
+    return [(service.reserve_one(), n) for n in names]
+
+
+def workload(scale):
+    names = ["customer-%04d" % i for i in range(120 * scale)]
+    records = create_records(names, IdService())
+    return hashlib.sha256(repr(records).encode()).hexdigest()[:16], records[-1][0]
+
+# ===== FILE: io_backup_copy_with_verify.py =====
+"""Back up many small generated files and confirm that each backup matches its original."""
+import os
+import random
+import tempfile
+import zlib
+
+META = {"label": "io", "difficulty": "subtle", "cause": "every small file is copied with its own fsync and then immediately read back for comparison, so each file costs a disk flush and an extra pair of reads"}
+
+
+def make_files(folder, count, seed):
+    rnd = random.Random(seed)
+    for i in range(count):
+        with open(os.path.join(folder, "f%04d.dat" % i), "wb") as f:
+            f.write(bytes(rnd.getrandbits(8) for _ in range(64)) * 128)
+
+
+def backup_one(src, dst):
+    with open(src, "rb") as fin:
+        data = fin.read()
+    with open(dst, "wb") as fout:
+        fout.write(data)
+        fout.flush()
+        os.fsync(fout.fileno())
+    with open(dst, "rb") as f:
+        return f.read() == data
+
+
+def workload(scale):
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        src = os.path.join(d, "src")
+        dst = os.path.join(d, "dst")
+        os.mkdir(src)
+        os.mkdir(dst)
+        count = 120 * scale
+        make_files(src, count, 29)
+        ok = sum(backup_one(os.path.join(src, "f%04d.dat" % i), os.path.join(dst, "f%04d.dat" % i)) for i in range(count))
+        check = 0
+        for i in range(count):
+            with open(os.path.join(dst, "f%04d.dat" % i), "rb") as f:
+                check = (check + zlib.crc32(f.read())) % 1_000_000_007
+    return ok, check
+
+# ===== FILE: io_fanin_gather_sequential.py =====
+"""Answer each generated search query by asking five index shards and merging their top results."""
+import hashlib
+import time
+
+META = {"label": "io", "difficulty": "subtle", "cause": "the five shards are asked one after another for every query although the shard calls are independent"}
+
+SHARDS = 5
+
+
+def ask_shard(shard, query):
+    time.sleep(0.005)  # stands in for network latency
+    h = hashlib.sha256(("%d/%d" % (shard, query)).encode()).digest()
+    return [int.from_bytes(h[i:i + 2], "big") % 10_000 for i in range(0, 6, 2)]
+
+
+def search(query):
+    merged = []
+    for shard in range(SHARDS):
+        merged += ask_shard(shard, query)
+    return sorted(merged)[:5]
+
+
+def workload(scale):
+    results = [search(q) for q in range(20 * scale)]
+    return sum(sum(r) for r in results), results[-1]
+
+# ===== FILE: io_snapshot_files_per_item.py =====
+"""Process generated work items and save a small result file for each, forcing each file to disk, then total the results."""
+import os
+import random
+import tempfile
+
+META = {"label": "io", "difficulty": "obvious", "cause": "each item's result file is flushed to disk with its own fsync, and the results are only read after all items are done"}
+
+
+def process(rnd, i):
+    return sum(rnd.randrange(100) for _ in range(20)) + i
+
+
+def save_result(folder, i, value):
+    with open(os.path.join(folder, "res%05d.txt" % i), "w") as f:
+        f.write(str(value))
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def workload(scale):
+    rnd = random.Random(53)
+    count = 150 * scale
+    with tempfile.TemporaryDirectory(dir=os.environ.get("BENCH_TMP")) as d:
+        for i in range(count):
+            save_result(d, i, process(rnd, i))
+        total = 0
+        for i in range(count):
+            with open(os.path.join(d, "res%05d.txt" % i)) as f:
+                total += int(f.read())
+    return total, count
+
+# ===== FILE: io_sequential_manifest_lookup.py =====
+"""Check each file name in a generated list against a remote manifest and report how many are listed and their total size."""
+import hashlib
+import time
+
+META = {"label": "io", "difficulty": "subtle", "cause": "the manifest service is asked about one name per call, while it can answer a whole list of names in a single call"}
+
+
+def manifest_lookup(names):
+    time.sleep(0.005)  # stands in for network latency
+    out = {}
+    for n in names:
+        h = hashlib.sha256(n.encode()).digest()
+        out[n] = int.from_bytes(h[:2], "big") if h[2] % 3 else None
+    return out
+
+
+def check_all(names):
+    sizes = {}
+    for n in names:
+        sizes.update(manifest_lookup([n]))
+    return sizes
+
+
+def workload(scale):
+    names = ["file-%05d.bin" % i for i in range(100 * scale)]
+    sizes = check_all(names)
+    listed = [v for v in sizes.values() if v is not None]
+    return len(listed), sum(listed)

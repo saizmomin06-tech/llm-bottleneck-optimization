@@ -1,0 +1,242 @@
+# ===== FILE: mem_tile_concat_growth.py =====
+"""Collect readings from many generated batches into one long series and report summary values."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "obvious", "cause": "the series is rebuilt with np.concatenate after every batch, copying everything collected so far each time"}
+
+
+def read_batch(rng, size):
+    return rng.integers(0, 1000, size=size, dtype=np.int64)
+
+
+def collect(batches, size, seed):
+    rng = np.random.default_rng(seed)
+    series = read_batch(rng, size)
+    for _ in range(batches - 1):
+        series = np.concatenate([series, read_batch(rng, size)])
+    return series
+
+
+def workload(scale):
+    series = collect(80 * scale, 40_000, 17)
+    return int(series.sum()), int(series[::997].sum()), len(series)
+
+# ===== FILE: mem_dtype_conversions.py =====
+"""Apply a series of calibration factors to a large block of integer readings and total the rounded results."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "every call converts the whole block to a new float64 array and allocates two more temporaries, so each pass is dominated by allocating and filling large arrays"}
+
+
+def load_values(n, seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 5000, size=n, dtype=np.int32)
+
+
+def calibrated_total(values, factor):
+    as_float = values.astype(np.float64)
+    as_float *= factor
+    shifted = as_float + 0.5
+    return float(np.floor(shifted).sum())
+
+
+def workload(scale):
+    values = load_values(5_000_000, 23)
+    total = 0.0
+    for k in range(10 * scale):
+        total += calibrated_total(values, 1.0 + k * 0.125)
+    return round(total, 3)
+
+# ===== FILE: mem_transpose_strided_writes.py =====
+"""Transpose a large grid of readings several times, sampling a row after each transpose."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "the transpose copies row i into column i, so every write jumps a full row length and misses the cache"}
+
+
+def make_grid(n, seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 1000, size=(n, n), dtype=np.int64)
+
+
+def transpose_grid(grid):
+    n = grid.shape[0]
+    out = np.empty_like(grid)
+    for i in range(n):
+        out[:, i] = grid[i, :]
+    return out
+
+
+def workload(scale):
+    grid = make_grid(2500, 5)
+    acc = 0
+    for k in range(2 * scale):
+        grid = transpose_grid(grid)
+        acc += int(grid[k % 50, ::7].sum())
+    return acc, int(grid.sum())
+
+# ===== FILE: mem_window_matrix.py =====
+"""Compute running window sums over a long series of generated readings."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "all overlapping windows are materialised as one large 2D array before summing, so memory use is the window length times the series length"}
+
+WINDOW = 64
+
+
+def make_series(n, seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 100, size=n, dtype=np.int64)
+
+
+def window_sums(x, w):
+    windows = np.stack([x[i:i + w] for i in range(len(x) - w + 1)])
+    return windows.sum(axis=1)
+
+
+def workload(scale):
+    x = make_series(120_000 * scale, 8)
+    sums = window_sums(x, WINDOW)
+    return int(sums.max()), int(sums.min()), int(sums[::101].sum())
+
+# ===== FILE: mem_bytes_tail_slicing.py =====
+"""Parse a large binary blob made of fixed-size tagged records and list a short digest of each record."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "each loop step slices off the unread tail of an immutable bytes object, copying all remaining data every time"}
+
+RECORDS = 500
+
+
+def make_blob(size, seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 256, size=RECORDS * (1 + size), dtype=np.uint8).tobytes()
+
+
+def parse_all(blob, size):
+    digests = []
+    while blob:
+        tag, body, blob = blob[0], blob[1:1 + size], blob[1 + size:]
+        digests.append((tag, sum(body[:16])))
+    return digests
+
+
+def workload(scale):
+    size = 20_000 * scale
+    blob = make_blob(size, 3)
+    digests = parse_all(blob, size)
+    return len(digests), sum(t for t, _ in digests), sum(d for _, d in digests)
+
+# ===== FILE: mem_prefix_snapshots.py =====
+"""Evolve a board of counters step by step and report totals for a few chosen earlier steps."""
+import random
+
+META = {"label": "memory", "difficulty": "obvious", "cause": "a full copy of the 20,000-counter board is stored at every step although only every twentieth step is ever read"}
+
+BOARD = 20_000
+
+
+def advance(state, step):
+    for j in range(40):
+        idx = (step * 131 + j * 17) % len(state)
+        state[idx] += (step + j) % 7 + 1
+
+
+def run(steps):
+    rnd = random.Random(6)
+    state = [rnd.randrange(13) for _ in range(BOARD)]
+    history = []
+    for step in range(steps):
+        advance(state, step)
+        history.append(list(state))
+    return history
+
+
+def workload(scale):
+    steps = 400 * scale
+    history = run(steps)
+    wanted = range(0, steps, 20)
+    return [sum(history[k]) for k in wanted]
+
+# ===== FILE: mem_filter_chain_copies.py =====
+"""Drop invalid readings from a large array by applying a list of validity rules one after another."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "each rule filters the array into a new nearly full-size copy, so a long rule list is a long series of 48 MB copies instead of one combined mask"}
+
+RULES = 40
+
+
+def load_readings(n, seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 1_000_000, size=n, dtype=np.int64)
+
+
+def clean(data):
+    for k in range(RULES):
+        data = data[data % (97 + k) != 1]
+    return data
+
+
+def workload(scale):
+    total = 0
+    count = 0
+    for r in range(scale):
+        data = clean(load_readings(6_000_000, 70 + r))
+        total += int(data.sum())
+        count += len(data)
+    return total, count
+
+# ===== FILE: mem_neighbor_sums_rolled.py =====
+"""Smooth a large grid by adding up the eight neighbours of every cell, a few passes in a row."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "each neighbour is fetched with two np.roll calls that each copy the whole 32 MB grid, so a pass is a long series of full-size copies"}
+
+N = 2000
+
+
+def make_grid(seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 50, size=(N, N), dtype=np.int64)
+
+
+def smooth(img):
+    total = img.copy()
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            if dy == 0 and dx == 0:
+                continue
+            total += np.roll(np.roll(img, dy, axis=0), dx, axis=1)
+    return total % 1000
+
+
+def workload(scale):
+    img = make_grid(4)
+    for _ in range(2 * scale):
+        img = smooth(img)
+    return int(img.sum()), int(img[::97, ::89].sum())
+
+# ===== FILE: mem_full_distance_matrix.py =====
+"""For each generated point on a line, find its nearest other point and total the distances."""
+import numpy as np
+
+META = {"label": "memory", "difficulty": "subtle", "cause": "a full n by n distance matrix and several same-size temporaries are built at once, so memory use and traffic grow with n squared"}
+
+
+def make_points(n, seed):
+    rng = np.random.default_rng(seed)
+    return rng.integers(0, 10_000_000, size=n, dtype=np.int64)
+
+
+def nearest(points):
+    dist = np.abs(points[:, None] - points[None, :])
+    np.fill_diagonal(dist, 1 << 60)
+    idx = dist.argmin(axis=1)
+    return idx, np.take_along_axis(dist, idx[:, None], axis=1)[:, 0]
+
+
+def workload(scale):
+    pts = make_points(2000 + 800 * scale, 29)
+    idx, d = nearest(pts)
+    return int(d.sum()), int(idx[::13].sum())
