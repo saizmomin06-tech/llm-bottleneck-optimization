@@ -36,7 +36,7 @@ python check_env.py
 | `manifest.csv` | One row per program: label, difficulty, cause, resource class |
 | `profiles.csv` | One row per profiling run (132 programs x 3 scales x 3 repeats = 1,188 rows) |
 | `predictions.csv`, `predicted_labels_random_forest.json` | Classifier output: held-out predictions for every program |
-| `llm/` | The LLM experiment code (prompts, API client, runner, evaluator, analysis). See `llm/README.md` |
+| `llm/` | The LLM experiment code: prompts, Groq client, runner, evaluator, analysis and token report |
 | `llm_runs/` | Saved model outputs and evaluation tables |
 | `analysis/` | Extra analysis scripts (see `analysis/README.md`) |
 | `runner.py`, `collect.py`, `profile_functions.py`, `check_env.py` | Profiling harness |
@@ -86,10 +86,11 @@ This reads `manifest.csv` and `profiles.csv` from the folder you give it. It com
 
 ### 4. Run the LLM experiment
 
-The code is in `llm/`, and `llm/README.md` explains how to run it. You need an API key for the model provider. Check the connection first:
+The code is in `llm/` and the saved outputs are in `llm_runs/`. You need `pip install scipy` (optional, for the significance test) and a Groq API key:
 
 ```
-python test_api.py
+export GROQ_API_KEY=your-key-here     # on Windows: set GROQ_API_KEY=your-key-here
+python test_api.py                    # check the connection first
 ```
 
 The experiment asks the model to rewrite each slow program under different hints:
@@ -97,12 +98,38 @@ The experiment asks the model to rewrite each slow program under different hints
 | Condition | What the model sees |
 |---|---|
 | A | the code only |
-| B | the code and a summary of its top functions from the profile |
+| B | the code, the measured resource usage and a function-level profile |
 | C | the code and the true bottleneck label |
-| D | the code and a deliberately wrong label |
-| E | the code and the label predicted by the classifier (`predicted_labels_random_forest.json`) |
+| D | the code and a deliberately wrong label (cpu to "I/O-bound", memory to "CPU-bound", io to "memory-bound", mixed to "CPU-bound") |
+| E | the code and the label predicted by the classifier (needs `--predicted predicted_labels_random_forest.json`) |
 
-Each rewrite is run and checked. It counts as a success if the output is still correct at scales 1 to 3 and it runs at least 2x faster. Results go in `llm_runs/`, and `llm/analyze.py` computes success rates and confidence intervals.
+C, D and E use the same sentence template, so only the label differs. Run it in steps:
+
+```
+python llm/pilot.py --dry-run                       # writes every prompt to llm_runs/dryrun_prompts/, estimates tokens
+python llm/pilot.py --max-calls 12                  # a small first batch
+python llm/pilot.py                                 # the rest (resumable, stops at the daily limit)
+python llm/evaluate.py llm_runs/<run>.jsonl         # checks and times every patch (resumable, about 15 s per patch)
+python llm/analyze.py llm_runs/<run>_eval.csv       # success rates and bootstrap intervals
+```
+
+Run `python llm/pilot.py --help` to see all options, including `--results-dir`. The scripts read `manifest.csv` and `profiles.csv` from a results folder. In this repo they are in the root, so pass `--results-dir .` if a script can't find them.
+
+What `evaluate.py` checks:
+
+- The code is extracted from the reply, parsed, and scanned for blocked calls (subprocess, os.system, file deletion, eval, exec).
+- The patch's output must match the original's. The timing run uses one warm-up and then alternating runs of the original and the patch. A patch counts as a success if it is correct and at least 2x faster.
+- Statuses: `ok`, `wrong_output`, `blocked`, `syntax_error`, `no_code`, `no_workload`, `crash`, `timeout`, `skipped_work` (the patch no longer does the file, SQL or sleep work the original did).
+
+**Caution:** the scan guards against accidents, it is not a sandbox. The evaluator runs model-written code on your machine, so run it somewhere safe.
+
+Other notes:
+
+- The temperature is 0.7, so repeated samples differ. Every prompt, reply, model name and timestamp is logged.
+- The model's hidden reasoning tokens count against the provider's limits. Free-tier limits are low (about 8,000 tokens per minute), and the runner stops cleanly at the daily limit.
+- A very large speedup (1000x or more) usually means the patch skipped the work, so judge by success rate, not by raw speedup ratios.
+- If replies get cut off by the output token limit, `python llm/rerun_truncated.py` reruns only those calls with a higher limit (6000 by default) and appends them to `llm_runs/big_rerun.jsonl`. Then evaluate that file as above. This is how the larger-program pilot was repaired.
+- `python llm/token_report.py llm_runs/<run>.jsonl --eval llm_runs/<run>_eval.csv` compares token use across conditions.
 
 ### 5. Extra analyses
 
