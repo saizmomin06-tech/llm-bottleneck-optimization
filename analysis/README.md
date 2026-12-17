@@ -19,4 +19,4 @@ python analysis/a4.py
 | `a8.py` | Larger-program pilot: program size, prompt and reply length, truncation and success per program. Reads `llm_runs/big.jsonl` and `llm_runs/big_eval.csv` (the first, truncated run) |
 | `a9.py` | Median speedup and share at least 2x faster among valid patches, by condition and class |
 
-The headline success rates, the paired bootstrap intervals and the sign tests come from `llm/analyze.py`. See `llm/README.md`.
+The headline success rates, the paired bootstrap intervals and the sign tests come from `llm/analyze.py`. See step 4 of the main README.
