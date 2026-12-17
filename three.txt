@@ -1,3 +1,0 @@
-mixed_lookups_then_join
-mixed_pages_then_parse
-mixed_sqlite_commit_scan
