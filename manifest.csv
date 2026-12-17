@@ -1,0 +1,25 @@
+program,label,difficulty,cause,resource_class
+cpu_fib_recursive,cpu,obvious,exponential recursion without memoization,cpu
+cpu_json_roundtrip,cpu,subtle,repeated JSON encode/decode of in-memory data (serialization looks like I/O),cpu
+cpu_prime_trial,cpu,obvious,trial division loop in pure Python instead of a sieve,cpu
+cpu_quadratic_dedupe,cpu,subtle,quadratic membership test on a list; looks like ordinary data handling,cpu
+cpu_regex_backtracking,cpu,subtle,catastrophic regex backtracking; looks like ordinary text-processing cost,cpu
+cpu_with_big_ballast,cpu,subtle,pure-Python prime search; the large resident array is not the bottleneck,cpu
+db_commit_per_row,db,subtle,one transaction per row; each commit forces a disk sync (may measure like I/O),io
+db_n_plus_one,db,subtle,N+1 query pattern; thousands of tiny queries instead of one join,cpu
+db_python_side_join,db,subtle,join done in Python after fetching entire tables; should be an indexed SQL JOIN,cpu
+db_unindexed_lookup,db,obvious,full table scan on every lookup; missing index,cpu
+io_bulk_write_sync,io,obvious,bulk disk writes limited by storage bandwidth,io
+io_fsync_writes,io,obvious,fsync after every small write; time is spent waiting on storage,io
+io_localhost_sockets,io,subtle,one new connection per request to a server that takes 5 ms to answer (server delay simulated); mostly waiting on the socket,io
+io_simulated_network,io,obvious,sequential blocking calls to a remote service (latency simulated with sleep),io
+io_small_files,io,subtle,"many tiny file operations plus a disk sync; syscall-heavy, so it can look CPU-like",io
+mem_column_stride,memory,subtle,strided column access on a row-major array; cache-miss bound with a small footprint,memory
+mem_copy_churn,memory,obvious,needless full-array copies; limited by memory bandwidth,memory
+mem_large_buffers,memory,obvious,very large allocations and full copies; footprint and page faults dominate,memory
+mem_numpy_temporaries,memory,subtle,temporary arrays from a chained expression; looks like compute but is bandwidth-bound,memory
+mem_random_gather,memory,subtle,random access pattern; cache-miss/latency bound rather than compute bound,memory
+mixed_cpu_io,mixed,subtle,"CPU bursts alternating with I/O waits; roughly half compute, half waiting",mixed
+mixed_cpu_mem,mixed,subtle,large Python-object footprint combined with comparison-heavy sorting,mixed
+mixed_io_then_cpu,mixed,subtle,an I/O-bound phase followed by a CPU-bound phase; neither dominates overall,mixed
+mixed_mem_io,mixed,subtle,a large allocation (memory) followed by a forced disk write (I/O),mixed
