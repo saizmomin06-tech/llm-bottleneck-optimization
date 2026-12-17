@@ -1,0 +1,3302 @@
+[
+ {
+  "program": "bigapp_customer_sync",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 6.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.04. 25% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 18.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 208 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.23,
+    "memory": 0.6849,
+    "io": 0.0717,
+    "mixed": 0.0134
+   },
+   "confidence": 0.3911
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2981,
+    "memory": 0.582,
+    "io": 0.0963,
+    "mixed": 0.0235
+   },
+   "confidence": 0.2863
+  }
+ },
+ {
+  "program": "bigapp_document_search",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 6.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.59. 100% of the CPU time was spent in user code. Peak memory was 19 MB, and memory grew by 2 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 62 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.234,
+    "memory": 0.6667,
+    "io": 0.0844,
+    "mixed": 0.015
+   },
+   "confidence": 0.364
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3874,
+    "memory": 0.4816,
+    "io": 0.1041,
+    "mixed": 0.0269
+   },
+   "confidence": 0.2411
+  }
+ },
+ {
+  "program": "bigapp_frame_pipeline",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 75% of the CPU time was spent in user code. Peak memory was 420 MB, and memory grew by 390 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 12 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1987,
+    "memory": 0.6887,
+    "io": 0.0976,
+    "mixed": 0.015
+   },
+   "confidence": 0.3739
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2931,
+    "memory": 0.5666,
+    "io": 0.1092,
+    "mixed": 0.031
+   },
+   "confidence": 0.2562
+  }
+ },
+ {
+  "program": "bigapp_log_analytics",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.0 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 97% of the CPU time was spent in user code. Peak memory was 26 MB, and memory grew by 9 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 73 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2256,
+    "memory": 0.6675,
+    "io": 0.0919,
+    "mixed": 0.0149
+   },
+   "confidence": 0.3595
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3432,
+    "memory": 0.5238,
+    "io": 0.1063,
+    "mixed": 0.0267
+   },
+   "confidence": 0.2492
+  }
+ },
+ {
+  "program": "bigapp_order_fulfilment",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.0 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 98% of the CPU time was spent in user code. Peak memory was 22 MB, and memory grew by 5 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 13 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2179,
+    "memory": 0.6767,
+    "io": 0.0902,
+    "mixed": 0.0151
+   },
+   "confidence": 0.3676
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3668,
+    "memory": 0.4999,
+    "io": 0.1043,
+    "mixed": 0.0289
+   },
+   "confidence": 0.2406
+  }
+ },
+ {
+  "program": "bigapp_sensor_timeseries",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.0 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.99. 59% of the CPU time was spent in user code. Peak memory was 119 MB, and memory grew by 88 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 18 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2955,
+    "memory": 0.6,
+    "io": 0.088,
+    "mixed": 0.0165
+   },
+   "confidence": 0.3159
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.4248,
+    "memory": 0.4302,
+    "io": 0.1143,
+    "mixed": 0.0307
+   },
+   "confidence": 0.2199
+  }
+ },
+ {
+  "program": "chatgpt_1_library_lending",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 3.0 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 99% of the CPU time was spent in user code. Peak memory was 31 MB, and memory grew by 15 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 71 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1887,
+    "memory": 0.7046,
+    "io": 0.092,
+    "mixed": 0.0148
+   },
+   "confidence": 0.3918
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.316,
+    "memory": 0.5477,
+    "io": 0.1092,
+    "mixed": 0.0271
+   },
+   "confidence": 0.2545
+  }
+ },
+ {
+  "program": "chatgpt_2_tile_processor",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 72% of the CPU time was spent in user code. Peak memory was 372 MB, and memory grew by 341 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 30 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1519,
+    "memory": 0.7366,
+    "io": 0.097,
+    "mixed": 0.0145
+   },
+   "confidence": 0.4236
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2815,
+    "memory": 0.5791,
+    "io": 0.1089,
+    "mixed": 0.0305
+   },
+   "confidence": 0.2635
+  }
+ },
+ {
+  "program": "chatgpt_3_payment_reconciliation",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 7.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.04. 29% of the CPU time was spent in user code. Peak memory was 19 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 32.2 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 324 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2221,
+    "memory": 0.6781,
+    "io": 0.0864,
+    "mixed": 0.0134
+   },
+   "confidence": 0.3746
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2998,
+    "memory": 0.5718,
+    "io": 0.1027,
+    "mixed": 0.0257
+   },
+   "confidence": 0.2725
+  }
+ },
+ {
+  "program": "chatgpt_4_product_recommender",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 12.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.41. 99% of the CPU time was spent in user code. Peak memory was 30 MB, and memory grew by 13 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 120 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.218,
+    "memory": 0.6761,
+    "io": 0.0915,
+    "mixed": 0.0144
+   },
+   "confidence": 0.3676
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3531,
+    "memory": 0.5108,
+    "io": 0.1087,
+    "mixed": 0.0274
+   },
+   "confidence": 0.2422
+  }
+ },
+ {
+  "program": "cpu_access_log_rollup",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 96% of the CPU time was spent in user code. Peak memory was 23 MB, and memory grew by 7 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 101 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.24,
+    "memory": 0.6602,
+    "io": 0.0846,
+    "mixed": 0.0152
+   },
+   "confidence": 0.3586
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3223,
+    "memory": 0.5191,
+    "io": 0.1256,
+    "mixed": 0.033
+   },
+   "confidence": 0.222
+  }
+ },
+ {
+  "program": "cpu_account_balance_queries",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.5 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 94% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 115 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2672,
+    "memory": 0.6417,
+    "io": 0.0767,
+    "mixed": 0.0145
+   },
+   "confidence": 0.354
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2611,
+    "memory": 0.6279,
+    "io": 0.083,
+    "mixed": 0.028
+   },
+   "confidence": 0.315
+  }
+ },
+ {
+  "program": "cpu_cell_grid_generations",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 98% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 3 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1517,
+    "memory": 0.7474,
+    "io": 0.0871,
+    "mixed": 0.0138
+   },
+   "confidence": 0.4407
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2322,
+    "memory": 0.6471,
+    "io": 0.0954,
+    "mixed": 0.0252
+   },
+   "confidence": 0.3235
+  }
+ },
+ {
+  "program": "cpu_dna_motif_hits",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 99% of the CPU time was spent in user code. Peak memory was 19 MB, and memory grew by 2 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 14 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1712,
+    "memory": 0.7298,
+    "io": 0.0844,
+    "mixed": 0.0145
+   },
+   "confidence": 0.4213
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2955,
+    "memory": 0.5761,
+    "io": 0.1029,
+    "mixed": 0.0254
+   },
+   "confidence": 0.2748
+  }
+ },
+ {
+  "program": "cpu_edit_distance",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.6 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 97% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 3 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1637,
+    "memory": 0.74,
+    "io": 0.0826,
+    "mixed": 0.0137
+   },
+   "confidence": 0.4345
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2731,
+    "memory": 0.5968,
+    "io": 0.1013,
+    "mixed": 0.0289
+   },
+   "confidence": 0.281
+  }
+ },
+ {
+  "program": "cpu_fib_recursive",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.4 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.02. 96% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 56 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2454,
+    "memory": 0.6591,
+    "io": 0.0819,
+    "mixed": 0.0136
+   },
+   "confidence": 0.363
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3094,
+    "memory": 0.5623,
+    "io": 0.0996,
+    "mixed": 0.0287
+   },
+   "confidence": 0.2655
+  }
+ },
+ {
+  "program": "cpu_formula_batch_evaluator",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 100% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 3 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1678,
+    "memory": 0.7403,
+    "io": 0.0788,
+    "mixed": 0.0131
+   },
+   "confidence": 0.4379
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2957,
+    "memory": 0.5826,
+    "io": 0.0979,
+    "mixed": 0.0238
+   },
+   "confidence": 0.2848
+  }
+ },
+ {
+  "program": "cpu_grid_path_costs",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.5 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 91% of the CPU time was spent in user code. Peak memory was 34 MB, and memory grew by 17 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 8 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2704,
+    "memory": 0.6328,
+    "io": 0.0818,
+    "mixed": 0.015
+   },
+   "confidence": 0.3429
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3214,
+    "memory": 0.5402,
+    "io": 0.1073,
+    "mixed": 0.0311
+   },
+   "confidence": 0.2462
+  }
+ },
+ {
+  "program": "cpu_json_roundtrip",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.0 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.99. 94% of the CPU time was spent in user code. Peak memory was 31 MB, and memory grew by 15 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 68 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2796,
+    "memory": 0.6149,
+    "io": 0.0895,
+    "mixed": 0.016
+   },
+   "confidence": 0.3237
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.4224,
+    "memory": 0.4307,
+    "io": 0.1166,
+    "mixed": 0.0303
+   },
+   "confidence": 0.2185
+  }
+ },
+ {
+  "program": "cpu_leaderboard_top_players",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 96% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 4 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1753,
+    "memory": 0.7217,
+    "io": 0.0884,
+    "mixed": 0.0146
+   },
+   "confidence": 0.4108
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.258,
+    "memory": 0.6176,
+    "io": 0.098,
+    "mixed": 0.0265
+   },
+   "confidence": 0.2996
+  }
+ },
+ {
+  "program": "cpu_log_validation",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 95% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 15 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2525,
+    "memory": 0.6652,
+    "io": 0.0681,
+    "mixed": 0.0142
+   },
+   "confidence": 0.3781
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2672,
+    "memory": 0.6149,
+    "io": 0.0892,
+    "mixed": 0.0286
+   },
+   "confidence": 0.3009
+  }
+ },
+ {
+  "program": "cpu_network_hop_distances",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.5 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 100% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 2 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 6 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1424,
+    "memory": 0.7619,
+    "io": 0.0819,
+    "mixed": 0.0137
+   },
+   "confidence": 0.46
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2538,
+    "memory": 0.6268,
+    "io": 0.0953,
+    "mixed": 0.0241
+   },
+   "confidence": 0.3115
+  }
+ },
+ {
+  "program": "cpu_pair_filter",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.9 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 98% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 9 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2337,
+    "memory": 0.6716,
+    "io": 0.0799,
+    "mixed": 0.0148
+   },
+   "confidence": 0.3714
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2625,
+    "memory": 0.6105,
+    "io": 0.0982,
+    "mixed": 0.0287
+   },
+   "confidence": 0.2915
+  }
+ },
+ {
+  "program": "cpu_polynomial_power_sums",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.9 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 97% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 64 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1621,
+    "memory": 0.7241,
+    "io": 0.0987,
+    "mixed": 0.0151
+   },
+   "confidence": 0.4081
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2149,
+    "memory": 0.6598,
+    "io": 0.0989,
+    "mixed": 0.0264
+   },
+   "confidence": 0.3295
+  }
+ },
+ {
+  "program": "cpu_prefix_sum_queries",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.5 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.96. 93% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 1220 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2503,
+    "memory": 0.668,
+    "io": 0.068,
+    "mixed": 0.0136
+   },
+   "confidence": 0.3814
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2707,
+    "memory": 0.6175,
+    "io": 0.0856,
+    "mixed": 0.0262
+   },
+   "confidence": 0.3094
+  }
+ },
+ {
+  "program": "cpu_prime_trial",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 95% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 101 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2508,
+    "memory": 0.6614,
+    "io": 0.0738,
+    "mixed": 0.0141
+   },
+   "confidence": 0.3706
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3379,
+    "memory": 0.5224,
+    "io": 0.1092,
+    "mixed": 0.0305
+   },
+   "confidence": 0.2396
+  }
+ },
+ {
+  "program": "cpu_quadratic_dedupe",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.04. 86% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 57 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2865,
+    "memory": 0.6218,
+    "io": 0.077,
+    "mixed": 0.0147
+   },
+   "confidence": 0.3414
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3112,
+    "memory": 0.5593,
+    "io": 0.1005,
+    "mixed": 0.029
+   },
+   "confidence": 0.2628
+  }
+ },
+ {
+  "program": "cpu_regex_backtracking",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 98% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 73 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1711,
+    "memory": 0.7305,
+    "io": 0.0843,
+    "mixed": 0.0141
+   },
+   "confidence": 0.4229
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.282,
+    "memory": 0.579,
+    "io": 0.1089,
+    "mixed": 0.03
+   },
+   "confidence": 0.2642
+  }
+ },
+ {
+  "program": "cpu_room_booking_requests",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.5 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 97% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 2 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 4 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2146,
+    "memory": 0.6918,
+    "io": 0.0796,
+    "mixed": 0.014
+   },
+   "confidence": 0.3894
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2801,
+    "memory": 0.5979,
+    "io": 0.0945,
+    "mixed": 0.0274
+   },
+   "confidence": 0.289
+  }
+ },
+ {
+  "program": "cpu_stock_span_scan",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 96% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 38 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2884,
+    "memory": 0.6131,
+    "io": 0.0832,
+    "mixed": 0.0153
+   },
+   "confidence": 0.3296
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3,
+    "memory": 0.572,
+    "io": 0.0992,
+    "mixed": 0.0288
+   },
+   "confidence": 0.2699
+  }
+ },
+ {
+  "program": "cpu_substring_search_loops",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.5 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 97% of the CPU time was spent in user code. Peak memory was 25 MB, and memory grew by 8 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 22 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1469,
+    "memory": 0.754,
+    "io": 0.0853,
+    "mixed": 0.0138
+   },
+   "confidence": 0.4491
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2381,
+    "memory": 0.6387,
+    "io": 0.0946,
+    "mixed": 0.0287
+   },
+   "confidence": 0.3126
+  }
+ },
+ {
+  "program": "cpu_tax_bracket_lookup",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.08. 92% of the CPU time was spent in user code. Peak memory was 21 MB, and memory grew by 4 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 32 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3196,
+    "memory": 0.578,
+    "io": 0.087,
+    "mixed": 0.0154
+   },
+   "confidence": 0.3088
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3564,
+    "memory": 0.4941,
+    "io": 0.1171,
+    "mixed": 0.0323
+   },
+   "confidence": 0.2223
+  }
+ },
+ {
+  "program": "cpu_ticket_agent_assignment",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.6 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 97% of the CPU time was spent in user code. Peak memory was 19 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 9 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1619,
+    "memory": 0.7372,
+    "io": 0.0858,
+    "mixed": 0.015
+   },
+   "confidence": 0.4278
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2513,
+    "memory": 0.6212,
+    "io": 0.0997,
+    "mixed": 0.0278
+   },
+   "confidence": 0.2987
+  }
+ },
+ {
+  "program": "cpu_triple_loop_matmul",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.05. 78% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 60 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2413,
+    "memory": 0.665,
+    "io": 0.0792,
+    "mixed": 0.0145
+   },
+   "confidence": 0.3677
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2688,
+    "memory": 0.6128,
+    "io": 0.0923,
+    "mixed": 0.0261
+   },
+   "confidence": 0.3015
+  }
+ },
+ {
+  "program": "cpu_with_big_ballast",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.9 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 93% of the CPU time was spent in user code. Peak memory was 259 MB, and memory grew by 229 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 53 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2162,
+    "memory": 0.6774,
+    "io": 0.0909,
+    "mixed": 0.0155
+   },
+   "confidence": 0.367
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2941,
+    "memory": 0.5663,
+    "io": 0.1084,
+    "mixed": 0.0313
+   },
+   "confidence": 0.2562
+  }
+ },
+ {
+  "program": "db_commit_per_row",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 8.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.19. 9% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 1.54 MB per second in 912.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 1188 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1823,
+    "memory": 0.7185,
+    "io": 0.0857,
+    "mixed": 0.0135
+   },
+   "confidence": 0.4111
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2986,
+    "memory": 0.5555,
+    "io": 0.1158,
+    "mixed": 0.03
+   },
+   "confidence": 0.248
+  }
+ },
+ {
+  "program": "db_email_lookup",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.0 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 99% of the CPU time was spent in user code. Peak memory was 25 MB, and memory grew by 8 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 6 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2676,
+    "memory": 0.6412,
+    "io": 0.0769,
+    "mixed": 0.0143
+   },
+   "confidence": 0.3539
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3833,
+    "memory": 0.5032,
+    "io": 0.088,
+    "mixed": 0.0254
+   },
+   "confidence": 0.2639
+  }
+ },
+ {
+  "program": "db_n_plus_one",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.02. 95% of the CPU time was spent in user code. Peak memory was 31 MB, and memory grew by 14 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 0 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1801,
+    "memory": 0.7199,
+    "io": 0.0874,
+    "mixed": 0.0125
+   },
+   "confidence": 0.4134
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2672,
+    "memory": 0.5897,
+    "io": 0.1145,
+    "mixed": 0.0286
+   },
+   "confidence": 0.2687
+  }
+ },
+ {
+  "program": "db_order_report",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 98% of the CPU time was spent in user code. Peak memory was 19 MB, and memory grew by 2 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 5 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2129,
+    "memory": 0.6922,
+    "io": 0.0807,
+    "mixed": 0.0142
+   },
+   "confidence": 0.3885
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2907,
+    "memory": 0.5729,
+    "io": 0.1073,
+    "mixed": 0.029
+   },
+   "confidence": 0.2638
+  }
+ },
+ {
+  "program": "db_python_side_join",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.02. 88% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 2 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 4 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2266,
+    "memory": 0.6807,
+    "io": 0.0788,
+    "mixed": 0.0139
+   },
+   "confidence": 0.3811
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3043,
+    "memory": 0.5689,
+    "io": 0.0993,
+    "mixed": 0.0275
+   },
+   "confidence": 0.2707
+  }
+ },
+ {
+  "program": "db_unindexed_lookup",
+  "true": "cpu",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 96% of the CPU time was spent in user code. Peak memory was 24 MB, and memory grew by 7 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 3 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1407,
+    "memory": 0.7602,
+    "io": 0.086,
+    "mixed": 0.0131
+   },
+   "confidence": 0.4574
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2598,
+    "memory": 0.6082,
+    "io": 0.105,
+    "mixed": 0.027
+   },
+   "confidence": 0.2882
+  }
+ },
+ {
+  "program": "io_ack_each_message",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 4.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.01. 50% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 79 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2549,
+    "memory": 0.6428,
+    "io": 0.0871,
+    "mixed": 0.0151
+   },
+   "confidence": 0.3446
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.4077,
+    "memory": 0.4506,
+    "io": 0.109,
+    "mixed": 0.0327
+   },
+   "confidence": 0.222
+  }
+ },
+ {
+  "program": "io_auth_token_per_request",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 4.5 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.01. 0% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 78 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.19,
+    "memory": 0.7034,
+    "io": 0.0928,
+    "mixed": 0.0138
+   },
+   "confidence": 0.3921
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3462,
+    "memory": 0.5156,
+    "io": 0.1152,
+    "mixed": 0.023
+   },
+   "confidence": 0.2465
+  }
+ },
+ {
+  "program": "io_backup_copy_with_verify",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.36. 16% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 1.79 MB per second in 218.8 write operations per second. Data read from disk: 2.69 MB per second. Voluntary context switches: 1390 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1803,
+    "memory": 0.7133,
+    "io": 0.0914,
+    "mixed": 0.0149
+   },
+   "confidence": 0.4003
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2424,
+    "memory": 0.5892,
+    "io": 0.1323,
+    "mixed": 0.0361
+   },
+   "confidence": 0.2478
+  }
+ },
+ {
+  "program": "io_bulk_write_sync",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 5.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.06. 16% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 105.74 MB per second in 100.8 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 81 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1502,
+    "memory": 0.7477,
+    "io": 0.0885,
+    "mixed": 0.0136
+   },
+   "confidence": 0.4409
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2548,
+    "memory": 0.6192,
+    "io": 0.0979,
+    "mixed": 0.0281
+   },
+   "confidence": 0.298
+  }
+ },
+ {
+  "program": "io_chunked_copy_fsync",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.12. 50% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 2.42 MB per second in 300.0 write operations per second. Data read from disk: 2.42 MB per second. Voluntary context switches: 953 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1206,
+    "memory": 0.7796,
+    "io": 0.0858,
+    "mixed": 0.0139
+   },
+   "confidence": 0.4809
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2342,
+    "memory": 0.6008,
+    "io": 0.1251,
+    "mixed": 0.0399
+   },
+   "confidence": 0.2537
+  }
+ },
+ {
+  "program": "io_existence_then_get",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.01. 0% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 88 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1979,
+    "memory": 0.6925,
+    "io": 0.0962,
+    "mixed": 0.0134
+   },
+   "confidence": 0.381
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3832,
+    "memory": 0.4719,
+    "io": 0.12,
+    "mixed": 0.0248
+   },
+   "confidence": 0.2295
+  }
+ },
+ {
+  "program": "io_fanin_gather_sequential",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 3.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.00. 100% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 66 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1805,
+    "memory": 0.7135,
+    "io": 0.0911,
+    "mixed": 0.0148
+   },
+   "confidence": 0.4008
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2779,
+    "memory": 0.5757,
+    "io": 0.1207,
+    "mixed": 0.0257
+   },
+   "confidence": 0.262
+  }
+ },
+ {
+  "program": "io_flaky_requests",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 4.6 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.00. 100% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 65 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.168,
+    "memory": 0.7249,
+    "io": 0.0921,
+    "mixed": 0.015
+   },
+   "confidence": 0.4117
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2629,
+    "memory": 0.5799,
+    "io": 0.1303,
+    "mixed": 0.0268
+   },
+   "confidence": 0.2571
+  }
+ },
+ {
+  "program": "io_fsync_log",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.11. 35% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 1 MB during the run. Data written to disk: 0.02 MB per second in 293.3 write operations per second. Data read from disk: 0.02 MB per second. Voluntary context switches: 895 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1882,
+    "memory": 0.7236,
+    "io": 0.0742,
+    "mixed": 0.0139
+   },
+   "confidence": 0.4222
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2421,
+    "memory": 0.6202,
+    "io": 0.1091,
+    "mixed": 0.0287
+   },
+   "confidence": 0.2908
+  }
+ },
+ {
+  "program": "io_fsync_per_file",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.16. 30% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.01 MB per second in 103.9 write operations per second. Data read from disk: 0.01 MB per second. Voluntary context switches: 923 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2185,
+    "memory": 0.6898,
+    "io": 0.0786,
+    "mixed": 0.0131
+   },
+   "confidence": 0.3904
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3209,
+    "memory": 0.5364,
+    "io": 0.1151,
+    "mixed": 0.0275
+   },
+   "confidence": 0.245
+  }
+ },
+ {
+  "program": "io_fsync_writes",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 7.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.05. 22% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.09 MB per second in 410.1 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 1237 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1636,
+    "memory": 0.7337,
+    "io": 0.0892,
+    "mixed": 0.0135
+   },
+   "confidence": 0.4251
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.341,
+    "memory": 0.5056,
+    "io": 0.1236,
+    "mixed": 0.0298
+   },
+   "confidence": 0.2247
+  }
+ },
+ {
+  "program": "io_localhost_sockets",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.9 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.08. 42% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.01 MB per second. Voluntary context switches: 124 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2049,
+    "memory": 0.6874,
+    "io": 0.0928,
+    "mixed": 0.0149
+   },
+   "confidence": 0.3755
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.293,
+    "memory": 0.5704,
+    "io": 0.1069,
+    "mixed": 0.0297
+   },
+   "confidence": 0.2618
+  }
+ },
+ {
+  "program": "io_n_plus_one_lookups",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 3.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.01. 50% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 71 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2151,
+    "memory": 0.6838,
+    "io": 0.0861,
+    "mixed": 0.0151
+   },
+   "confidence": 0.3762
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3563,
+    "memory": 0.5023,
+    "io": 0.11,
+    "mixed": 0.0314
+   },
+   "confidence": 0.2316
+  }
+ },
+ {
+  "program": "io_notification_fanout",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 3.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.00. 0% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 65 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1372,
+    "memory": 0.7496,
+    "io": 0.0995,
+    "mixed": 0.0136
+   },
+   "confidence": 0.4396
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2041,
+    "memory": 0.6533,
+    "io": 0.1203,
+    "mixed": 0.0224
+   },
+   "confidence": 0.3203
+  }
+ },
+ {
+  "program": "io_outbox_double_fsync",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.6 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.07. 57% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 123.9 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 511 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2177,
+    "memory": 0.6946,
+    "io": 0.0741,
+    "mixed": 0.0136
+   },
+   "confidence": 0.3966
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2622,
+    "memory": 0.6144,
+    "io": 0.0978,
+    "mixed": 0.0256
+   },
+   "confidence": 0.2994
+  }
+ },
+ {
+  "program": "io_paged_feeds",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 5.9 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.01. 67% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 65 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2039,
+    "memory": 0.6937,
+    "io": 0.0873,
+    "mixed": 0.0151
+   },
+   "confidence": 0.3839
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3069,
+    "memory": 0.5483,
+    "io": 0.1173,
+    "mixed": 0.0275
+   },
+   "confidence": 0.2482
+  }
+ },
+ {
+  "program": "io_per_step_json_checkpoint",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.51. 62% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 1.49 MB per second in 200.1 write operations per second. Data read from disk: 0.01 MB per second. Voluntary context switches: 827 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2169,
+    "memory": 0.6985,
+    "io": 0.0706,
+    "mixed": 0.014
+   },
+   "confidence": 0.402
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2989,
+    "memory": 0.5695,
+    "io": 0.0943,
+    "mixed": 0.0373
+   },
+   "confidence": 0.2593
+  }
+ },
+ {
+  "program": "io_read_modify_write_config",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.25. 47% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 0.06 MB per second in 109.2 write operations per second. Data read from disk: 0.06 MB per second. Voluntary context switches: 1034 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1991,
+    "memory": 0.7174,
+    "io": 0.0698,
+    "mixed": 0.0137
+   },
+   "confidence": 0.4198
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2852,
+    "memory": 0.5799,
+    "io": 0.1005,
+    "mixed": 0.0344
+   },
+   "confidence": 0.2638
+  }
+ },
+ {
+  "program": "io_reopen_fsync_appends",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.4 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.15. 25% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 1 MB during the run. Data written to disk: 0.01 MB per second in 208.9 write operations per second. Data read from disk: 0.01 MB per second. Voluntary context switches: 936 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1776,
+    "memory": 0.7376,
+    "io": 0.0721,
+    "mixed": 0.0128
+   },
+   "confidence": 0.4398
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2515,
+    "memory": 0.6164,
+    "io": 0.1048,
+    "mixed": 0.0274
+   },
+   "confidence": 0.2929
+  }
+ },
+ {
+  "program": "io_repeated_remote_lookups",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 4.6 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.00. 50% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 101 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1736,
+    "memory": 0.718,
+    "io": 0.0932,
+    "mixed": 0.0152
+   },
+   "confidence": 0.4037
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2786,
+    "memory": 0.5597,
+    "io": 0.129,
+    "mixed": 0.0328
+   },
+   "confidence": 0.2374
+  }
+ },
+ {
+  "program": "io_replica_writes_sequential",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.23. 31% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 0.03 MB per second in 131.4 write operations per second. Data read from disk: 0.03 MB per second. Voluntary context switches: 1078 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1771,
+    "memory": 0.743,
+    "io": 0.0675,
+    "mixed": 0.0124
+   },
+   "confidence": 0.449
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2636,
+    "memory": 0.6068,
+    "io": 0.1023,
+    "mixed": 0.0273
+   },
+   "confidence": 0.2887
+  }
+ },
+ {
+  "program": "io_sequential_manifest_lookup",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 3.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.00. 100% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 66 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1753,
+    "memory": 0.7175,
+    "io": 0.0923,
+    "mixed": 0.015
+   },
+   "confidence": 0.404
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2603,
+    "memory": 0.595,
+    "io": 0.1196,
+    "mixed": 0.0251
+   },
+   "confidence": 0.2744
+  }
+ },
+ {
+  "program": "io_serial_service_calls",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.00. 100% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 90 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1825,
+    "memory": 0.7149,
+    "io": 0.0875,
+    "mixed": 0.0151
+   },
+   "confidence": 0.4035
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2865,
+    "memory": 0.5636,
+    "io": 0.1226,
+    "mixed": 0.0273
+   },
+   "confidence": 0.252
+  }
+ },
+ {
+  "program": "io_simulated_network",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.9 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.00. 100% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 38 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1486,
+    "memory": 0.7424,
+    "io": 0.0938,
+    "mixed": 0.0152
+   },
+   "confidence": 0.43
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2325,
+    "memory": 0.6204,
+    "io": 0.1204,
+    "mixed": 0.0266
+   },
+   "confidence": 0.2882
+  }
+ },
+ {
+  "program": "io_small_files",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 32.9 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.18. 16% of the CPU time was spent in user code. Peak memory was 21 MB, and memory grew by 5 MB during the run. Data written to disk: 0.00 MB per second in 121.5 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 288 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2019,
+    "memory": 0.6972,
+    "io": 0.0876,
+    "mixed": 0.0133
+   },
+   "confidence": 0.3903
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2557,
+    "memory": 0.616,
+    "io": 0.1035,
+    "mixed": 0.0248
+   },
+   "confidence": 0.2977
+  }
+ },
+ {
+  "program": "io_small_page_size",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 3.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.00. 100% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 74 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1728,
+    "memory": 0.7238,
+    "io": 0.0887,
+    "mixed": 0.0146
+   },
+   "confidence": 0.4127
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2803,
+    "memory": 0.5707,
+    "io": 0.1224,
+    "mixed": 0.0265
+   },
+   "confidence": 0.2571
+  }
+ },
+ {
+  "program": "io_snapshot_files_per_item",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.21. 19% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 142.6 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 949 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2225,
+    "memory": 0.6924,
+    "io": 0.0718,
+    "mixed": 0.0133
+   },
+   "confidence": 0.3973
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2934,
+    "memory": 0.5793,
+    "io": 0.1021,
+    "mixed": 0.0252
+   },
+   "confidence": 0.2773
+  }
+ },
+ {
+  "program": "io_stage_spill_to_disk",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.6 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.22. 40% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 0 MB during the run. Data written to disk: 0.62 MB per second in 105.6 write operations per second. Data read from disk: 0.62 MB per second. Voluntary context switches: 823 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1762,
+    "memory": 0.7253,
+    "io": 0.0842,
+    "mixed": 0.0144
+   },
+   "confidence": 0.4171
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2696,
+    "memory": 0.5633,
+    "io": 0.1279,
+    "mixed": 0.0393
+   },
+   "confidence": 0.2304
+  }
+ },
+ {
+  "program": "io_unique_id_reservation",
+  "true": "io",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 3.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.00. 50% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 64 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1691,
+    "memory": 0.7096,
+    "io": 0.1053,
+    "mixed": 0.0159
+   },
+   "confidence": 0.3891
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.225,
+    "memory": 0.6255,
+    "io": 0.119,
+    "mixed": 0.0304
+   },
+   "confidence": 0.2867
+  }
+ },
+ {
+  "program": "mem_axis_swap_copies",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.04. 73% of the CPU time was spent in user code. Peak memory was 159 MB, and memory grew by 128 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 24 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.252,
+    "memory": 0.6464,
+    "io": 0.0866,
+    "mixed": 0.0151
+   },
+   "confidence": 0.3475
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3122,
+    "memory": 0.5536,
+    "io": 0.1043,
+    "mixed": 0.0298
+   },
+   "confidence": 0.256
+  }
+ },
+ {
+  "program": "mem_bytes_tail_slicing",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.4 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 36% of the CPU time was spent in user code. Peak memory was 88 MB, and memory grew by 57 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 90 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1473,
+    "memory": 0.752,
+    "io": 0.086,
+    "mixed": 0.0147
+   },
+   "confidence": 0.4449
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2264,
+    "memory": 0.6449,
+    "io": 0.1014,
+    "mixed": 0.0273
+   },
+   "confidence": 0.315
+  }
+ },
+ {
+  "program": "mem_column_stride",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.5 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 99% of the CPU time was spent in user code. Peak memory was 100 MB, and memory grew by 69 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 15 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1323,
+    "memory": 0.7618,
+    "io": 0.0915,
+    "mixed": 0.0144
+   },
+   "confidence": 0.4557
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2501,
+    "memory": 0.6192,
+    "io": 0.1027,
+    "mixed": 0.028
+   },
+   "confidence": 0.295
+  }
+ },
+ {
+  "program": "mem_column_subset_copies",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.5 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 81% of the CPU time was spent in user code. Peak memory was 77 MB, and memory grew by 46 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 4 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1649,
+    "memory": 0.725,
+    "io": 0.0962,
+    "mixed": 0.0139
+   },
+   "confidence": 0.4121
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3293,
+    "memory": 0.5306,
+    "io": 0.1089,
+    "mixed": 0.0311
+   },
+   "confidence": 0.2414
+  }
+ },
+ {
+  "program": "mem_copy_churn",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 71% of the CPU time was spent in user code. Peak memory was 153 MB, and memory grew by 123 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 31 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1404,
+    "memory": 0.7555,
+    "io": 0.0891,
+    "mixed": 0.015
+   },
+   "confidence": 0.4476
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2319,
+    "memory": 0.63,
+    "io": 0.1084,
+    "mixed": 0.0298
+   },
+   "confidence": 0.2964
+  }
+ },
+ {
+  "program": "mem_counts_matrix_realloc",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.0 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 43% of the CPU time was spent in user code. Peak memory was 154 MB, and memory grew by 123 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 8 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.21,
+    "memory": 0.6818,
+    "io": 0.0922,
+    "mixed": 0.0161
+   },
+   "confidence": 0.3688
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3154,
+    "memory": 0.5484,
+    "io": 0.1045,
+    "mixed": 0.0317
+   },
+   "confidence": 0.2507
+  }
+ },
+ {
+  "program": "mem_dense_adjacency",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.13. 40% of the CPU time was spent in user code. Peak memory was 222 MB, and memory grew by 191 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 13 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2357,
+    "memory": 0.6668,
+    "io": 0.0832,
+    "mixed": 0.0142
+   },
+   "confidence": 0.3665
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3772,
+    "memory": 0.4961,
+    "io": 0.0968,
+    "mixed": 0.0299
+   },
+   "confidence": 0.2451
+  }
+ },
+ {
+  "program": "mem_dtype_conversions",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 51% of the CPU time was spent in user code. Peak memory was 164 MB, and memory grew by 134 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 104 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1896,
+    "memory": 0.6965,
+    "io": 0.0979,
+    "mixed": 0.016
+   },
+   "confidence": 0.3791
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2584,
+    "memory": 0.6059,
+    "io": 0.1071,
+    "mixed": 0.0286
+   },
+   "confidence": 0.2829
+  }
+ },
+ {
+  "program": "mem_filter_chain_copies",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 4.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 74% of the CPU time was spent in user code. Peak memory was 207 MB, and memory grew by 177 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 80 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1453,
+    "memory": 0.7515,
+    "io": 0.0895,
+    "mixed": 0.0137
+   },
+   "confidence": 0.4447
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2316,
+    "memory": 0.6302,
+    "io": 0.1083,
+    "mixed": 0.0299
+   },
+   "confidence": 0.2963
+  }
+ },
+ {
+  "program": "mem_flags_as_int64",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.02. 85% of the CPU time was spent in user code. Peak memory was 443 MB, and memory grew by 412 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 16 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2078,
+    "memory": 0.6824,
+    "io": 0.0956,
+    "mixed": 0.0142
+   },
+   "confidence": 0.371
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3103,
+    "memory": 0.5492,
+    "io": 0.1105,
+    "mixed": 0.03
+   },
+   "confidence": 0.2492
+  }
+ },
+ {
+  "program": "mem_full_distance_matrix",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 67% of the CPU time was spent in user code. Peak memory was 229 MB, and memory grew by 198 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 293 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1884,
+    "memory": 0.6986,
+    "io": 0.0978,
+    "mixed": 0.0152
+   },
+   "confidence": 0.3826
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3316,
+    "memory": 0.5302,
+    "io": 0.1106,
+    "mixed": 0.0276
+   },
+   "confidence": 0.2462
+  }
+ },
+ {
+  "program": "mem_int_pipeline",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.4 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 57% of the CPU time was spent in user code. Peak memory was 168 MB, and memory grew by 137 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 6 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1929,
+    "memory": 0.712,
+    "io": 0.0813,
+    "mixed": 0.0139
+   },
+   "confidence": 0.4066
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2335,
+    "memory": 0.6465,
+    "io": 0.093,
+    "mixed": 0.027
+   },
+   "confidence": 0.3219
+  }
+ },
+ {
+  "program": "mem_large_buffers",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.97. 84% of the CPU time was spent in user code. Peak memory was 475 MB, and memory grew by 458 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 73 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2996,
+    "memory": 0.6014,
+    "io": 0.0836,
+    "mixed": 0.0154
+   },
+   "confidence": 0.3229
+  },
+  "described": {
+   "choice": "cpu",
+   "probabilities": {
+    "cpu": 0.4432,
+    "memory": 0.4244,
+    "io": 0.1024,
+    "mixed": 0.0301
+   },
+   "confidence": 0.2332
+  }
+ },
+ {
+  "program": "mem_neighbor_sums_rolled",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 51% of the CPU time was spent in user code. Peak memory was 153 MB, and memory grew by 123 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 149 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1755,
+    "memory": 0.7197,
+    "io": 0.0893,
+    "mixed": 0.0156
+   },
+   "confidence": 0.4066
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2414,
+    "memory": 0.6205,
+    "io": 0.1094,
+    "mixed": 0.0287
+   },
+   "confidence": 0.2908
+  }
+ },
+ {
+  "program": "mem_numpy_temporaries",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 58% of the CPU time was spent in user code. Peak memory was 214 MB, and memory grew by 184 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 4 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1742,
+    "memory": 0.7137,
+    "io": 0.0974,
+    "mixed": 0.0148
+   },
+   "confidence": 0.3982
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2793,
+    "memory": 0.5828,
+    "io": 0.1088,
+    "mixed": 0.0292
+   },
+   "confidence": 0.2676
+  }
+ },
+ {
+  "program": "mem_one_hot_dense",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.04. 73% of the CPU time was spent in user code. Peak memory was 314 MB, and memory grew by 284 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 6 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2243,
+    "memory": 0.6771,
+    "io": 0.0836,
+    "mixed": 0.0151
+   },
+   "confidence": 0.3725
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2937,
+    "memory": 0.5625,
+    "io": 0.1115,
+    "mixed": 0.0322
+   },
+   "confidence": 0.2507
+  }
+ },
+ {
+  "program": "mem_prefix_snapshots",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.03. 60% of the CPU time was spent in user code. Peak memory was 139 MB, and memory grew by 122 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 584 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2374,
+    "memory": 0.6687,
+    "io": 0.0792,
+    "mixed": 0.0147
+   },
+   "confidence": 0.37
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2946,
+    "memory": 0.5683,
+    "io": 0.1101,
+    "mixed": 0.027
+   },
+   "confidence": 0.2631
+  }
+ },
+ {
+  "program": "mem_ragged_padding",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 60% of the CPU time was spent in user code. Peak memory was 402 MB, and memory grew by 372 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 8 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1778,
+    "memory": 0.7072,
+    "io": 0.0997,
+    "mixed": 0.0152
+   },
+   "confidence": 0.3899
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3366,
+    "memory": 0.5106,
+    "io": 0.1226,
+    "mixed": 0.0303
+   },
+   "confidence": 0.226
+  }
+ },
+ {
+  "program": "mem_random_gather",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.0 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 94% of the CPU time was spent in user code. Peak memory was 146 MB, and memory grew by 115 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 5 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2793,
+    "memory": 0.634,
+    "io": 0.0722,
+    "mixed": 0.0145
+   },
+   "confidence": 0.3534
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3425,
+    "memory": 0.5439,
+    "io": 0.0856,
+    "mixed": 0.028
+   },
+   "confidence": 0.2723
+  }
+ },
+ {
+  "program": "mem_reorder_table_by_key",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.99. 71% of the CPU time was spent in user code. Peak memory was 153 MB, and memory grew by 123 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 18 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1922,
+    "memory": 0.7129,
+    "io": 0.0805,
+    "mixed": 0.0144
+   },
+   "confidence": 0.4069
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3266,
+    "memory": 0.5407,
+    "io": 0.1035,
+    "mixed": 0.0291
+   },
+   "confidence": 0.2529
+  }
+ },
+ {
+  "program": "mem_row_normalize_copies",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.06. 80% of the CPU time was spent in user code. Peak memory was 184 MB, and memory grew by 153 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 13 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2103,
+    "memory": 0.6916,
+    "io": 0.0837,
+    "mixed": 0.0143
+   },
+   "confidence": 0.3858
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3235,
+    "memory": 0.5593,
+    "io": 0.0888,
+    "mixed": 0.0285
+   },
+   "confidence": 0.2741
+  }
+ },
+ {
+  "program": "mem_slice_copies_before_reduce",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.02. 74% of the CPU time was spent in user code. Peak memory was 67 MB, and memory grew by 37 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 6 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1924,
+    "memory": 0.7109,
+    "io": 0.0827,
+    "mixed": 0.014
+   },
+   "confidence": 0.4044
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2491,
+    "memory": 0.6198,
+    "io": 0.0991,
+    "mixed": 0.032
+   },
+   "confidence": 0.2917
+  }
+ },
+ {
+  "program": "mem_stack_frames_then_mean",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.07. 88% of the CPU time was spent in user code. Peak memory was 327 MB, and memory grew by 296 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 0 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2202,
+    "memory": 0.6705,
+    "io": 0.0956,
+    "mixed": 0.0137
+   },
+   "confidence": 0.362
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3244,
+    "memory": 0.5404,
+    "io": 0.1062,
+    "mixed": 0.029
+   },
+   "confidence": 0.2508
+  }
+ },
+ {
+  "program": "mem_stage_arrays_kept",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 70% of the CPU time was spent in user code. Peak memory was 351 MB, and memory grew by 321 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 23 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2045,
+    "memory": 0.6895,
+    "io": 0.0916,
+    "mixed": 0.0143
+   },
+   "confidence": 0.3791
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3313,
+    "memory": 0.5111,
+    "io": 0.1249,
+    "mixed": 0.0328
+   },
+   "confidence": 0.2204
+  }
+ },
+ {
+  "program": "mem_strided_passes",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.6 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 86% of the CPU time was spent in user code. Peak memory was 174 MB, and memory grew by 144 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 5 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2422,
+    "memory": 0.6532,
+    "io": 0.0892,
+    "mixed": 0.0153
+   },
+   "confidence": 0.3499
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3175,
+    "memory": 0.5335,
+    "io": 0.118,
+    "mixed": 0.0309
+   },
+   "confidence": 0.236
+  }
+ },
+ {
+  "program": "mem_tile_broadcast",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 67% of the CPU time was spent in user code. Peak memory was 325 MB, and memory grew by 295 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 17 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2942,
+    "memory": 0.5963,
+    "io": 0.0933,
+    "mixed": 0.0162
+   },
+   "confidence": 0.3101
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3793,
+    "memory": 0.4585,
+    "io": 0.128,
+    "mixed": 0.0342
+   },
+   "confidence": 0.2038
+  }
+ },
+ {
+  "program": "mem_tile_concat_growth",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 40% of the CPU time was spent in user code. Peak memory was 128 MB, and memory grew by 98 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 125 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1802,
+    "memory": 0.7046,
+    "io": 0.0997,
+    "mixed": 0.0155
+   },
+   "confidence": 0.3869
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2396,
+    "memory": 0.6271,
+    "io": 0.1064,
+    "mixed": 0.0268
+   },
+   "confidence": 0.3
+  }
+ },
+ {
+  "program": "mem_transpose_strided_writes",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.02. 75% of the CPU time was spent in user code. Peak memory was 127 MB, and memory grew by 96 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 84 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2499,
+    "memory": 0.6437,
+    "io": 0.0913,
+    "mixed": 0.015
+   },
+   "confidence": 0.3423
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3255,
+    "memory": 0.5256,
+    "io": 0.1125,
+    "mixed": 0.0365
+   },
+   "confidence": 0.2282
+  }
+ },
+ {
+  "program": "mem_window_matrix",
+  "true": "memory",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 90% of the CPU time was spent in user code. Peak memory was 222 MB, and memory grew by 192 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 95 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1841,
+    "memory": 0.7005,
+    "io": 0.0994,
+    "mixed": 0.0159
+   },
+   "confidence": 0.3822
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.279,
+    "memory": 0.5769,
+    "io": 0.1143,
+    "mixed": 0.0299
+   },
+   "confidence": 0.2597
+  }
+ },
+ {
+  "program": "mixed_address_lookup_then_cluster",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 3.4 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.72. 99% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 24 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3216,
+    "memory": 0.5872,
+    "io": 0.0764,
+    "mixed": 0.0148
+   },
+   "confidence": 0.3248
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.4232,
+    "memory": 0.4658,
+    "io": 0.0847,
+    "mixed": 0.0263
+   },
+   "confidence": 0.2609
+  }
+ },
+ {
+  "program": "mixed_array_copy_then_wait",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.66. 74% of the CPU time was spent in user code. Peak memory was 99 MB, and memory grew by 69 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 45 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1785,
+    "memory": 0.7175,
+    "io": 0.0895,
+    "mixed": 0.0145
+   },
+   "confidence": 0.4062
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.292,
+    "memory": 0.5633,
+    "io": 0.1081,
+    "mixed": 0.0366
+   },
+   "confidence": 0.2467
+  }
+ },
+ {
+  "program": "mixed_array_save_each_pass",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.4 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.68. 65% of the CPU time was spent in user code. Peak memory was 222 MB, and memory grew by 191 MB during the run. Data written to disk: 55.35 MB per second in 13521.9 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 643 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1895,
+    "memory": 0.7077,
+    "io": 0.0873,
+    "mixed": 0.0155
+   },
+   "confidence": 0.396
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.319,
+    "memory": 0.542,
+    "io": 0.1005,
+    "mixed": 0.0385
+   },
+   "confidence": 0.2406
+  }
+ },
+ {
+  "program": "mixed_big_bytes_roundtrip_fsync",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.4 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.46. 77% of the CPU time was spent in user code. Peak memory was 146 MB, and memory grew by 115 MB during the run. Data written to disk: 85.82 MB per second in 2.9 write operations per second. Data read from disk: 85.82 MB per second. Voluntary context switches: 225 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1684,
+    "memory": 0.7251,
+    "io": 0.0904,
+    "mixed": 0.0162
+   },
+   "confidence": 0.4107
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2822,
+    "memory": 0.5693,
+    "io": 0.1103,
+    "mixed": 0.0382
+   },
+   "confidence": 0.2458
+  }
+ },
+ {
+  "program": "mixed_big_dict_then_lookups",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.0 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 96% of the CPU time was spent in user code. Peak memory was 211 MB, and memory grew by 194 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 10 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1661,
+    "memory": 0.7217,
+    "io": 0.097,
+    "mixed": 0.0151
+   },
+   "confidence": 0.4061
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2699,
+    "memory": 0.5867,
+    "io": 0.1153,
+    "mixed": 0.0281
+   },
+   "confidence": 0.2673
+  }
+ },
+ {
+  "program": "mixed_buffers_then_loops",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.0 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 70% of the CPU time was spent in user code. Peak memory was 168 MB, and memory grew by 137 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 79 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3081,
+    "memory": 0.6016,
+    "io": 0.0751,
+    "mixed": 0.0153
+   },
+   "confidence": 0.3315
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3449,
+    "memory": 0.5345,
+    "io": 0.0911,
+    "mixed": 0.0295
+   },
+   "confidence": 0.2613
+  }
+ },
+ {
+  "program": "mixed_catalog_fetch_then_search",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.56. 100% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 30 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2455,
+    "memory": 0.6642,
+    "io": 0.0758,
+    "mixed": 0.0146
+   },
+   "confidence": 0.3698
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.4041,
+    "memory": 0.4647,
+    "io": 0.1016,
+    "mixed": 0.0295
+   },
+   "confidence": 0.2364
+  }
+ },
+ {
+  "program": "mixed_checksum_loop_then_sync",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.9 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.55. 81% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 2.75 MB per second in 137.4 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 798 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1834,
+    "memory": 0.7351,
+    "io": 0.0678,
+    "mixed": 0.0136
+   },
+   "confidence": 0.4386
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2669,
+    "memory": 0.6096,
+    "io": 0.088,
+    "mixed": 0.0355
+   },
+   "confidence": 0.2883
+  }
+ },
+ {
+  "program": "mixed_compress_then_fsync",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.0 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.58. 95% of the CPU time was spent in user code. Peak memory was 21 MB, and memory grew by 4 MB during the run. Data written to disk: 0.28 MB per second in 11.7 write operations per second. Data read from disk: 0.28 MB per second. Voluntary context switches: 232 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2045,
+    "memory": 0.6959,
+    "io": 0.0857,
+    "mixed": 0.0139
+   },
+   "confidence": 0.3891
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3035,
+    "memory": 0.5254,
+    "io": 0.137,
+    "mixed": 0.034
+   },
+   "confidence": 0.2156
+  }
+ },
+ {
+  "program": "mixed_copies_then_fsync_log",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.79. 53% of the CPU time was spent in user code. Peak memory was 108 MB, and memory grew by 77 MB during the run. Data written to disk: 0.00 MB per second in 32.6 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 786 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2636,
+    "memory": 0.6227,
+    "io": 0.0969,
+    "mixed": 0.0169
+   },
+   "confidence": 0.3209
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3707,
+    "memory": 0.4562,
+    "io": 0.1333,
+    "mixed": 0.0398
+   },
+   "confidence": 0.19
+  }
+ },
+ {
+  "program": "mixed_cpu_io",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.62. 99% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 18 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2899,
+    "memory": 0.628,
+    "io": 0.0674,
+    "mixed": 0.0148
+   },
+   "confidence": 0.3543
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.321,
+    "memory": 0.56,
+    "io": 0.091,
+    "mixed": 0.028
+   },
+   "confidence": 0.2731
+  }
+ },
+ {
+  "program": "mixed_cpu_mem",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.9 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 97% of the CPU time was spent in user code. Peak memory was 133 MB, and memory grew by 116 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 6 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1693,
+    "memory": 0.7078,
+    "io": 0.1072,
+    "mixed": 0.0158
+   },
+   "confidence": 0.3868
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2402,
+    "memory": 0.6151,
+    "io": 0.1144,
+    "mixed": 0.0303
+   },
+   "confidence": 0.2819
+  }
+ },
+ {
+  "program": "mixed_encode_then_fsync_each",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.56. 95% of the CPU time was spent in user code. Peak memory was 21 MB, and memory grew by 4 MB during the run. Data written to disk: 2.46 MB per second in 167.0 write operations per second. Data read from disk: 2.46 MB per second. Voluntary context switches: 516 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1269,
+    "memory": 0.7675,
+    "io": 0.0919,
+    "mixed": 0.0136
+   },
+   "confidence": 0.464
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2709,
+    "memory": 0.577,
+    "io": 0.1167,
+    "mixed": 0.0354
+   },
+   "confidence": 0.2498
+  }
+ },
+ {
+  "program": "mixed_frames_stack_then_python_stats",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.04. 58% of the CPU time was spent in user code. Peak memory was 366 MB, and memory grew by 335 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 17 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.267,
+    "memory": 0.6321,
+    "io": 0.0864,
+    "mixed": 0.0145
+   },
+   "confidence": 0.3395
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3458,
+    "memory": 0.5113,
+    "io": 0.112,
+    "mixed": 0.0309
+   },
+   "confidence": 0.2333
+  }
+ },
+ {
+  "program": "mixed_interleaved_fetch_compute",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.9 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.52. 100% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 170 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.198,
+    "memory": 0.7204,
+    "io": 0.0679,
+    "mixed": 0.0137
+   },
+   "confidence": 0.4241
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2521,
+    "memory": 0.6331,
+    "io": 0.0898,
+    "mixed": 0.0251
+   },
+   "confidence": 0.3179
+  }
+ },
+ {
+  "program": "mixed_io_then_cpu",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 6.9 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.28. 90% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 0 MB during the run. Data written to disk: 0.06 MB per second in 290.7 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 900 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2431,
+    "memory": 0.6674,
+    "io": 0.0755,
+    "mixed": 0.0141
+   },
+   "confidence": 0.3733
+  },
+  "described": {
+   "choice": "cpu",
+   "probabilities": {
+    "cpu": 0.4364,
+    "memory": 0.4311,
+    "io": 0.1006,
+    "mixed": 0.032
+   },
+   "confidence": 0.2313
+  }
+ },
+ {
+  "program": "mixed_log_then_hash",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.38. 85% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 0 MB during the run. Data written to disk: 0.01 MB per second in 224.6 write operations per second. Data read from disk: 0.01 MB per second. Voluntary context switches: 704 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1844,
+    "memory": 0.734,
+    "io": 0.0686,
+    "mixed": 0.013
+   },
+   "confidence": 0.4381
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2796,
+    "memory": 0.5879,
+    "io": 0.1035,
+    "mixed": 0.029
+   },
+   "confidence": 0.2743
+  }
+ },
+ {
+  "program": "mixed_lookups_then_join",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 3.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.60. 99% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 290 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2555,
+    "memory": 0.6496,
+    "io": 0.0805,
+    "mixed": 0.0144
+   },
+   "confidence": 0.3559
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.4103,
+    "memory": 0.4672,
+    "io": 0.0956,
+    "mixed": 0.0269
+   },
+   "confidence": 0.2479
+  }
+ },
+ {
+  "program": "mixed_mem_io",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.9 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.10. 15% of the CPU time was spent in user code. Peak memory was 246 MB, and memory grew by 229 MB during the run. Data written to disk: 128.17 MB per second in 0.5 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 472 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.0976,
+    "memory": 0.7767,
+    "io": 0.1113,
+    "mixed": 0.0145
+   },
+   "confidence": 0.474
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2281,
+    "memory": 0.6265,
+    "io": 0.1142,
+    "mixed": 0.0311
+   },
+   "confidence": 0.2889
+  }
+ },
+ {
+  "program": "mixed_orders_fetch_then_rank",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.3 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.47. 99% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 39 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3004,
+    "memory": 0.6051,
+    "io": 0.0797,
+    "mixed": 0.0149
+   },
+   "confidence": 0.3295
+  },
+  "described": {
+   "choice": "cpu",
+   "probabilities": {
+    "cpu": 0.4696,
+    "memory": 0.3964,
+    "io": 0.1048,
+    "mixed": 0.0293
+   },
+   "confidence": 0.2343
+  }
+ },
+ {
+  "program": "mixed_pages_then_parse",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.64. 96% of the CPU time was spent in user code. Peak memory was 26 MB, and memory grew by 9 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 40 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2711,
+    "memory": 0.6275,
+    "io": 0.0859,
+    "mixed": 0.0154
+   },
+   "confidence": 0.3354
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3786,
+    "memory": 0.4929,
+    "io": 0.1002,
+    "mixed": 0.0284
+   },
+   "confidence": 0.244
+  }
+ },
+ {
+  "program": "mixed_poll_then_smooth",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.0 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.53. 99% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 33 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3351,
+    "memory": 0.5624,
+    "io": 0.086,
+    "mixed": 0.0165
+   },
+   "confidence": 0.3012
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.4044,
+    "memory": 0.4723,
+    "io": 0.0968,
+    "mixed": 0.0265
+   },
+   "confidence": 0.2478
+  }
+ },
+ {
+  "program": "mixed_prices_fetch_then_best_trade",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.2 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.57. 99% of the CPU time was spent in user code. Peak memory was 17 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 28 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2856,
+    "memory": 0.6231,
+    "io": 0.0768,
+    "mixed": 0.0145
+   },
+   "confidence": 0.3426
+  },
+  "described": {
+   "choice": "cpu",
+   "probabilities": {
+    "cpu": 0.4655,
+    "memory": 0.4026,
+    "io": 0.103,
+    "mixed": 0.029
+   },
+   "confidence": 0.2362
+  }
+ },
+ {
+  "program": "mixed_remote_rows_then_aggregate",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.56. 95% of the CPU time was spent in user code. Peak memory was 24 MB, and memory grew by 7 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 45 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2011,
+    "memory": 0.695,
+    "io": 0.0899,
+    "mixed": 0.014
+   },
+   "confidence": 0.3857
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.4036,
+    "memory": 0.4455,
+    "io": 0.1174,
+    "mixed": 0.0335
+   },
+   "confidence": 0.2125
+  }
+ },
+ {
+  "program": "mixed_report_rows_then_flush",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.69. 82% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 1 MB during the run. Data written to disk: 8.07 MB per second in 103.5 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 517 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2179,
+    "memory": 0.697,
+    "io": 0.0711,
+    "mixed": 0.014
+   },
+   "confidence": 0.4004
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3036,
+    "memory": 0.5729,
+    "io": 0.0906,
+    "mixed": 0.0329
+   },
+   "confidence": 0.2707
+  }
+ },
+ {
+  "program": "mixed_runs_to_disk_then_merge",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.4 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.42. 88% of the CPU time was spent in user code. Peak memory was 22 MB, and memory grew by 5 MB during the run. Data written to disk: 0.27 MB per second in 137.6 write operations per second. Data read from disk: 0.27 MB per second. Voluntary context switches: 533 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2145,
+    "memory": 0.6919,
+    "io": 0.0799,
+    "mixed": 0.0137
+   },
+   "confidence": 0.3899
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2853,
+    "memory": 0.5726,
+    "io": 0.1054,
+    "mixed": 0.0367
+   },
+   "confidence": 0.2531
+  }
+ },
+ {
+  "program": "mixed_schedule_fetch_then_conflicts",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.48. 96% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 0 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 40 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2631,
+    "memory": 0.6412,
+    "io": 0.0809,
+    "mixed": 0.0148
+   },
+   "confidence": 0.3494
+  },
+  "described": {
+   "choice": "cpu",
+   "probabilities": {
+    "cpu": 0.448,
+    "memory": 0.4198,
+    "io": 0.1015,
+    "mixed": 0.0306
+   },
+   "confidence": 0.2331
+  }
+ },
+ {
+  "program": "mixed_snapshots_then_pairs",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.1 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 70% of the CPU time was spent in user code. Peak memory was 90 MB, and memory grew by 74 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 80 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2277,
+    "memory": 0.6645,
+    "io": 0.0927,
+    "mixed": 0.0151
+   },
+   "confidence": 0.3563
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3088,
+    "memory": 0.5386,
+    "io": 0.1187,
+    "mixed": 0.0339
+   },
+   "confidence": 0.2326
+  }
+ },
+ {
+  "program": "mixed_sort_chunk_then_spill",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.5 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.64. 74% of the CPU time was spent in user code. Peak memory was 18 MB, and memory grew by 0 MB during the run. Data written to disk: 0.41 MB per second in 128.6 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 685 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2445,
+    "memory": 0.672,
+    "io": 0.0688,
+    "mixed": 0.0147
+   },
+   "confidence": 0.3812
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.3374,
+    "memory": 0.5248,
+    "io": 0.0965,
+    "mixed": 0.0413
+   },
+   "confidence": 0.2337
+  }
+ },
+ {
+  "program": "mixed_sqlite_commit_scan",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 3.5 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.56. 72% of the CPU time was spent in user code. Peak memory was 64 MB, and memory grew by 47 MB during the run. Data written to disk: 2.41 MB per second in 858.8 write operations per second. Data read from disk: 1.63 MB per second. Voluntary context switches: 665 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1414,
+    "memory": 0.7373,
+    "io": 0.1048,
+    "mixed": 0.0165
+   },
+   "confidence": 0.419
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2526,
+    "memory": 0.5978,
+    "io": 0.1095,
+    "mixed": 0.0401
+   },
+   "confidence": 0.2597
+  }
+ },
+ {
+  "program": "mixed_table_copies_then_row_loops",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 0.8 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.01. 92% of the CPU time was spent in user code. Peak memory was 92 MB, and memory grew by 62 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 9 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2576,
+    "memory": 0.6419,
+    "io": 0.0848,
+    "mixed": 0.0158
+   },
+   "confidence": 0.3446
+  },
+  "described": {
+   "choice": "cpu",
+   "probabilities": {
+    "cpu": 0.4361,
+    "memory": 0.4184,
+    "io": 0.111,
+    "mixed": 0.0346
+   },
+   "confidence": 0.2161
+  }
+ },
+ {
+  "program": "mixed_tuples_sort_key_passes",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 2.5 seconds. CPU utilisation (CPU time divided by elapsed time) was 1.00. 98% of the CPU time was spent in user code. Peak memory was 171 MB, and memory grew by 154 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 7 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.1333,
+    "memory": 0.7606,
+    "io": 0.0925,
+    "mixed": 0.0136
+   },
+   "confidence": 0.455
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2368,
+    "memory": 0.6324,
+    "io": 0.104,
+    "mixed": 0.0269
+   },
+   "confidence": 0.305
+  }
+ },
+ {
+  "program": "mixed_words_fetch_then_count",
+  "true": "mixed",
+  "state": "A Python program was run on a laptop and its resource use was measured. It ran for 1.7 seconds. CPU utilisation (CPU time divided by elapsed time) was 0.46. 96% of the CPU time was spent in user code. Peak memory was 19 MB, and memory grew by 2 MB during the run. Data written to disk: 0.00 MB per second in 0.0 write operations per second. Data read from disk: 0.00 MB per second. Voluntary context switches: 43 per second.",
+  "bare": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.2608,
+    "memory": 0.6291,
+    "io": 0.0946,
+    "mixed": 0.0155
+   },
+   "confidence": 0.3294
+  },
+  "described": {
+   "choice": "memory",
+   "probabilities": {
+    "cpu": 0.4262,
+    "memory": 0.4393,
+    "io": 0.1053,
+    "mixed": 0.0291
+   },
+   "confidence": 0.2318
+  }
+ }
+]

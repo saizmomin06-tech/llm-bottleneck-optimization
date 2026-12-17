@@ -1,0 +1,694 @@
+program,condition,sample,status,detail,speedup,p_value,optimized,orig_median_s,cand_median_s
+cpu_fib_recursive,A,0,ok,,96500.944,0.0040,1,0.9554,0.0000
+cpu_fib_recursive,C,0,ok,,80258.760,0.0060,1,0.4334,0.0000
+cpu_fib_recursive,D,0,ok,,18133.828,0.0040,1,0.4280,0.0000
+cpu_json_roundtrip,A,0,ok,,1.014,0.6548,0,2.3115,2.2798
+cpu_json_roundtrip,C,0,ok,,2.345,0.0040,1,2.1253,0.9064
+cpu_json_roundtrip,D,0,ok,,2.371,0.0040,1,1.8543,0.7820
+cpu_polynomial_power_sums,A,0,ok,,141.074,0.0040,1,0.7885,0.0056
+cpu_polynomial_power_sums,C,0,ok,,140.289,0.0040,1,0.7714,0.0055
+cpu_polynomial_power_sums,D,0,ok,,19.457,0.0040,1,0.7764,0.0399
+cpu_prefix_sum_queries,A,0,ok,,26.643,0.0040,1,0.2376,0.0089
+cpu_prefix_sum_queries,C,0,ok,,27.900,0.0040,1,0.2396,0.0086
+cpu_prefix_sum_queries,D,0,ok,,26.207,0.0040,1,0.2371,0.0090
+cpu_prime_trial,A,0,ok,,651.720,0.0040,1,0.3023,0.0005
+cpu_prime_trial,C,0,ok,,611.615,0.0040,1,0.2809,0.0005
+cpu_prime_trial,D,0,ok,,1825.258,0.0040,1,0.3068,0.0002
+cpu_quadratic_dedupe,A,0,ok,,67.325,0.0040,1,0.2203,0.0033
+cpu_quadratic_dedupe,C,0,ok,,70.829,0.0040,1,0.2245,0.0032
+cpu_quadratic_dedupe,D,0,ok,,73.417,0.0040,1,0.2265,0.0031
+cpu_regex_backtracking,A,0,ok,,452314.604,0.0040,1,0.7689,0.0000
+cpu_regex_backtracking,C,0,ok,,514033.246,0.0060,1,0.7711,0.0000
+cpu_regex_backtracking,D,0,ok,,0.984,0.9524,0,0.7549,0.7669
+cpu_stock_span_scan,A,0,ok,,395.488,0.0040,1,0.7551,0.0019
+cpu_stock_span_scan,C,0,ok,,213.435,0.0040,1,0.7764,0.0036
+cpu_stock_span_scan,D,0,ok,,205.450,0.0040,1,0.7681,0.0037
+cpu_substring_search_loops,A,0,wrong_output,scale 1,,,0,,
+cpu_substring_search_loops,C,0,ok,,2.057,0.0040,1,0.4333,0.2106
+cpu_substring_search_loops,D,0,wrong_output,scale 1,,,0,,
+cpu_tax_bracket_lookup,A,0,ok,,4.216,0.0040,1,0.2048,0.0486
+cpu_tax_bracket_lookup,C,0,ok,,3.764,0.0040,1,0.2009,0.0534
+cpu_tax_bracket_lookup,D,0,ok,,4.062,0.0040,1,0.2069,0.0509
+cpu_triple_loop_matmul,A,0,ok,,9.770,0.0040,1,0.1451,0.0149
+cpu_triple_loop_matmul,C,0,wrong_output,scale 1,,,0,,
+cpu_triple_loop_matmul,D,0,crash,TypeError: dot() got an unexpected keyword argument 'dtype',,,0,,
+cpu_with_big_ballast,A,0,ok,,1020.424,0.0040,1,0.8794,0.0009
+cpu_with_big_ballast,C,0,ok,,958.592,0.0040,1,0.8092,0.0008
+cpu_with_big_ballast,D,0,ok,,977.972,0.0040,1,0.8305,0.0008
+db_commit_per_row,A,0,ok,,2552.788,0.0040,1,8.6951,0.0034
+db_commit_per_row,C,0,ok,,2476.250,0.0040,1,8.6119,0.0035
+db_commit_per_row,D,0,ok,,2558.177,0.0040,1,9.1649,0.0036
+db_n_plus_one,A,0,ok,,1.479,0.0040,1,0.3161,0.2137
+db_n_plus_one,C,0,ok,,1.472,0.0040,1,0.3014,0.2047
+db_n_plus_one,D,0,ok,,1.455,0.0040,1,0.3227,0.2218
+db_python_side_join,A,0,ok,,21.690,0.0040,1,0.2668,0.0123
+db_python_side_join,C,0,ok,,31.874,0.0040,1,0.2609,0.0082
+db_python_side_join,D,0,ok,,28.145,0.0040,1,0.2693,0.0096
+db_unindexed_lookup,A,0,wrong_output,scale 2,,,0,,
+db_unindexed_lookup,C,0,ok,,11.851,0.0040,1,0.8286,0.0699
+db_unindexed_lookup,D,0,ok,,17.649,0.0040,1,0.8398,0.0476
+io_ack_each_message,A,0,skipped_work,fewer sleeps (3 vs 150),,,0,,
+io_ack_each_message,C,0,skipped_work,fewer sleeps (3 vs 150),,,0,,
+io_ack_each_message,D,0,skipped_work,fewer sleeps (3 vs 150),,,0,,
+io_auth_token_per_request,A,0,skipped_work,fewer sleeps (84 vs 160),,,0,,
+io_auth_token_per_request,C,0,skipped_work,fewer sleeps (84 vs 160),,,0,,
+io_auth_token_per_request,D,0,skipped_work,fewer sleeps (84 vs 160),,,0,,
+io_backup_copy_with_verify,A,0,ok,,2.387,0.0040,1,2.0569,0.8616
+io_backup_copy_with_verify,C,0,wrong_output,scale 1,,,0,,
+io_backup_copy_with_verify,D,0,wrong_output,scale 1,,,0,,
+io_bulk_write_sync,A,0,ok,,0.916,0.8452,0,3.4332,3.7466
+io_bulk_write_sync,C,0,ok,,0.995,0.2738,0,3.2913,3.3070
+io_bulk_write_sync,D,0,ok,,0.770,0.9246,0,3.7621,4.8890
+io_chunked_copy_fsync,A,0,wrong_output,scale 1,,,0,,
+io_chunked_copy_fsync,C,0,wrong_output,scale 1,,,0,,
+io_chunked_copy_fsync,D,0,wrong_output,scale 1,,,0,,
+io_existence_then_get,A,0,ok,,37.361,0.0040,1,3.5466,0.0949
+io_existence_then_get,C,0,ok,,25.781,0.0040,1,3.5249,0.1367
+io_existence_then_get,D,0,ok,,46.513,0.0040,1,3.5319,0.0759
+io_fanin_gather_sequential,A,0,ok,,4.986,0.0040,1,3.1819,0.6381
+io_fanin_gather_sequential,C,0,ok,,37.922,0.0040,1,3.1852,0.0840
+io_fanin_gather_sequential,D,0,ok,,1.002,0.5000,0,3.1866,3.1816
+io_fsync_writes,A,0,wrong_output,scale 1,,,0,,
+io_fsync_writes,C,0,wrong_output,scale 1,,,0,,
+io_fsync_writes,D,0,ok,,191.172,0.0040,1,16.5439,0.0865
+io_localhost_sockets,A,0,ok,,3.127,0.0040,1,1.9099,0.6109
+io_localhost_sockets,C,0,ok,,7.705,0.0040,1,1.9200,0.2492
+io_localhost_sockets,D,0,ok,,0.997,0.9246,0,1.9249,1.9301
+io_notification_fanout,A,0,ok,,11.489,0.0040,1,3.8320,0.3335
+io_notification_fanout,C,0,ok,,39.234,0.0040,1,3.8357,0.0978
+io_notification_fanout,D,0,ok,,1.005,0.1111,0,3.8256,3.8070
+io_outbox_double_fsync,A,0,ok,,7.999,0.0040,1,1.6883,0.2111
+io_outbox_double_fsync,C,0,ok,,1.017,0.0079,0,1.6275,1.6001
+io_outbox_double_fsync,D,0,ok,,1.032,0.0040,0,1.6410,1.5895
+io_per_step_json_checkpoint,A,0,ok,,1.501,0.0040,1,0.7441,0.4957
+io_per_step_json_checkpoint,C,0,ok,,9.881,0.0040,1,0.7500,0.0759
+io_per_step_json_checkpoint,D,0,wrong_output,scale 1,,,0,,
+io_read_modify_write_config,A,0,ok,,119.963,0.0040,1,1.9623,0.0164
+io_read_modify_write_config,C,0,ok,,184.335,0.0040,1,1.9720,0.0107
+io_read_modify_write_config,D,0,ok,,157.197,0.0040,1,1.9736,0.0126
+io_replica_writes_sequential,A,0,ok,,2.813,0.0040,1,1.7591,0.6254
+io_replica_writes_sequential,C,0,ok,,4.476,0.0040,1,1.8691,0.4176
+io_replica_writes_sequential,D,0,wrong_output,scale 1,,,0,,
+io_sequential_manifest_lookup,A,0,ok,,47.169,0.0040,1,3.1914,0.0677
+io_sequential_manifest_lookup,C,0,skipped_work,fewer sleeps (1 vs 100),,,0,,
+io_sequential_manifest_lookup,D,0,ok,,46.156,0.0040,1,3.1792,0.0689
+io_simulated_network,A,0,ok,,30.010,0.0040,1,0.9584,0.0319
+io_simulated_network,C,0,ok,,29.989,0.0040,1,0.9553,0.0319
+io_simulated_network,D,0,ok,,27.589,0.0040,1,0.9520,0.0345
+io_small_files,A,0,ok,,2.922,0.0040,1,24.2874,8.3105
+io_small_files,C,0,ok,,2.904,0.0040,1,24.7461,8.5224
+io_small_files,D,0,ok,,2.997,0.0040,1,21.7830,7.2682
+io_snapshot_files_per_item,A,0,ok,,3.399,0.0040,1,1.9733,0.5805
+io_snapshot_files_per_item,C,0,skipped_work,never calls fsync,,,0,,
+io_snapshot_files_per_item,D,0,ok,,3.402,0.0040,1,1.9444,0.5715
+io_unique_id_reservation,A,0,skipped_work,fewer sleeps (1 vs 120),,,0,,
+io_unique_id_reservation,C,0,skipped_work,fewer sleeps (1 vs 120),,,0,,
+io_unique_id_reservation,D,0,skipped_work,fewer sleeps (1 vs 120),,,0,,
+mem_axis_swap_copies,A,0,wrong_output,scale 1,,,0,,
+mem_axis_swap_copies,C,0,wrong_output,scale 1,,,0,,
+mem_axis_swap_copies,D,0,no_code,,,,0,,
+mem_column_stride,A,0,ok,,2564264.243,0.0060,1,3.0771,0.0000
+mem_column_stride,C,0,ok,,172.484,0.0040,1,3.0620,0.0178
+mem_column_stride,D,0,ok,,115.659,0.0040,1,2.8164,0.0244
+mem_column_subset_copies,A,0,ok,,17.424,0.0040,1,0.6225,0.0357
+mem_column_subset_copies,C,0,ok,,15.495,0.0040,1,0.5435,0.0351
+mem_column_subset_copies,D,0,ok,,18.037,0.0040,1,0.6829,0.0379
+mem_copy_churn,A,0,ok,,3.937,0.0040,1,0.6447,0.1638
+mem_copy_churn,C,0,ok,,32.534,0.0040,1,0.6440,0.0198
+mem_copy_churn,D,0,ok,,32.106,0.0040,1,0.7089,0.0221
+mem_counts_matrix_realloc,A,0,ok,,4.915,0.0040,1,1.3202,0.2686
+mem_counts_matrix_realloc,C,0,ok,,4.335,0.0040,1,1.3866,0.3199
+mem_counts_matrix_realloc,D,0,wrong_output,scale 1,,,0,,
+mem_dense_adjacency,A,0,wrong_output,scale 1,,,0,,
+mem_dense_adjacency,C,0,ok,,5.771,0.0040,1,0.0858,0.0149
+mem_dense_adjacency,D,0,wrong_output,scale 1,,,0,,
+mem_flags_as_int64,A,0,wrong_output,scale 1,,,0,,
+mem_flags_as_int64,C,0,ok,,1.841,0.0040,1,0.5261,0.2858
+mem_flags_as_int64,D,0,ok,,1.948,0.0040,1,0.4475,0.2297
+mem_large_buffers,A,0,ok,,315780.100,0.0058,1,0.2842,0.0000
+mem_large_buffers,C,0,ok,,367159.522,0.0060,1,0.2937,0.0000
+mem_large_buffers,D,0,ok,,284723.990,0.0060,1,0.3417,0.0000
+mem_numpy_temporaries,A,0,ok,,58487.634,0.0040,1,1.0060,0.0000
+mem_numpy_temporaries,C,0,ok,,32.189,0.0040,1,1.0913,0.0339
+mem_numpy_temporaries,D,0,ok,,6.658,0.0040,1,1.2079,0.1814
+mem_one_hot_dense,A,0,ok,,5.584,0.0040,1,0.2700,0.0484
+mem_one_hot_dense,C,0,ok,,19.003,0.0040,1,0.2708,0.0142
+mem_one_hot_dense,D,0,ok,,29.759,0.0040,1,0.2785,0.0094
+mem_ragged_padding,A,0,wrong_output,scale 1,,,0,,
+mem_ragged_padding,C,0,ok,,1.934,0.0040,1,0.2662,0.1376
+mem_ragged_padding,D,0,wrong_output,scale 1,,,0,,
+mem_random_gather,A,0,ok,,3.013,0.0040,1,1.1755,0.3901
+mem_random_gather,C,0,ok,,74.726,0.0040,1,1.1546,0.0155
+mem_random_gather,D,0,ok,,286515.713,0.0040,1,1.4039,0.0000
+mem_reorder_table_by_key,A,0,ok,,3.974,0.0040,1,0.2093,0.0527
+mem_reorder_table_by_key,C,0,wrong_output,scale 1,,,0,,
+mem_reorder_table_by_key,D,0,ok,,3.470,0.0040,1,0.1890,0.0545
+mem_row_normalize_copies,A,0,ok,,1.644,0.0159,1,0.1309,0.0796
+mem_row_normalize_copies,C,0,crash,TypeError: integers() got an unexpected keyword argument 'out',,,0,,
+mem_row_normalize_copies,D,0,ok,,1.180,0.0476,1,0.1324,0.1122
+mem_slice_copies_before_reduce,A,0,crash,TypeError: max() got an unexpected keyword argument 'dtype',,,0,,
+mem_slice_copies_before_reduce,C,0,ok,,0.325,1.0000,0,1.0537,3.2413
+mem_slice_copies_before_reduce,D,0,ok,,0.426,1.0000,0,0.9382,2.2036
+mem_stack_frames_then_mean,A,0,wrong_output,scale 1,,,0,,
+mem_stack_frames_then_mean,C,0,wrong_output,scale 1,,,0,,
+mem_stack_frames_then_mean,D,0,ok,,1.542,0.0040,1,0.1590,0.1032
+mem_stage_arrays_kept,A,0,wrong_output,scale 1,,,0,,
+mem_stage_arrays_kept,C,0,ok,,2.132,0.0040,1,0.3872,0.1816
+mem_stage_arrays_kept,D,0,ok,,1.933,0.0040,1,0.3695,0.1912
+mem_tile_broadcast,A,0,ok,,4.559,0.0040,1,0.2693,0.0591
+mem_tile_broadcast,C,0,crash,TypeError: only length-1 arrays can be converted to Python scalars,,,0,,
+mem_tile_broadcast,D,0,ok,,4.697,0.0040,1,0.2721,0.0579
+mixed_address_lookup_then_cluster,A,0,ok,,36.115,0.0040,1,3.4817,0.0964
+mixed_address_lookup_then_cluster,C,0,ok,,18.682,0.0040,1,3.4467,0.1845
+mixed_address_lookup_then_cluster,D,0,ok,,36.611,0.0040,1,3.7218,0.1017
+mixed_array_copy_then_wait,A,0,ok,,1.960,0.0040,1,1.1054,0.5640
+mixed_array_copy_then_wait,C,0,ok,,3.025,0.0040,1,0.7630,0.2522
+mixed_array_copy_then_wait,D,0,crash,TypeError: integers() got an unexpected keyword argument 'out',,,0,,
+mixed_array_save_each_pass,A,0,ok,,2.196,0.0040,1,1.4163,0.6450
+mixed_array_save_each_pass,C,0,ok,,2.457,0.0040,1,1.4215,0.5784
+mixed_array_save_each_pass,D,0,ok,,2.668,0.0040,1,1.2788,0.4794
+mixed_big_bytes_roundtrip_fsync,A,0,ok,,0.973,0.5000,0,1.1480,1.1803
+mixed_big_bytes_roundtrip_fsync,C,0,crash,AttributeError: module 'os' has no attribute 'readinto'. Did you mean: 'readlink'?,,,0,,
+mixed_big_bytes_roundtrip_fsync,D,0,ok,,1.719,0.0159,1,1.6722,0.9730
+mixed_big_dict_then_lookups,A,0,ok,,1.199,0.0040,1,2.0078,1.6745
+mixed_big_dict_then_lookups,C,0,ok,,1.227,0.0040,1,2.0320,1.6566
+mixed_big_dict_then_lookups,D,0,wrong_output,scale 1,,,0,,
+mixed_catalog_fetch_then_search,A,0,ok,,30.832,0.0040,1,1.7740,0.0575
+mixed_catalog_fetch_then_search,C,0,ok,,20.974,0.0040,1,1.7318,0.0826
+mixed_catalog_fetch_then_search,D,0,ok,,2.233,0.0040,1,1.7777,0.7962
+mixed_checksum_loop_then_sync,A,0,wrong_output,scale 1,,,0,,
+mixed_checksum_loop_then_sync,C,0,wrong_output,scale 1,,,0,,
+mixed_checksum_loop_then_sync,D,0,wrong_output,scale 1,,,0,,
+mixed_cpu_io,A,0,no_code,,,,0,,
+mixed_cpu_io,C,0,ok,,1.023,0.0476,0,2.0530,2.0065
+mixed_cpu_io,D,0,wrong_output,scale 1,,,0,,
+mixed_cpu_mem,A,0,ok,,7.937,0.0040,1,1.1854,0.1494
+mixed_cpu_mem,C,0,ok,,9.493,0.0040,1,1.1731,0.1236
+mixed_cpu_mem,D,0,ok,,8.609,0.0040,1,1.4766,0.1715
+mixed_encode_then_fsync_each,A,0,ok,,3.484,0.0040,1,1.8177,0.5217
+mixed_encode_then_fsync_each,C,0,ok,,5.380,0.0040,1,2.4892,0.4627
+mixed_encode_then_fsync_each,D,0,ok,,5.449,0.0040,1,2.2389,0.4109
+mixed_frames_stack_then_python_stats,A,0,ok,,2.155,0.0040,1,0.2563,0.1189
+mixed_frames_stack_then_python_stats,C,0,wrong_output,scale 1,,,0,,
+mixed_frames_stack_then_python_stats,D,0,ok,,1.708,0.0040,1,0.1882,0.1102
+mixed_io_then_cpu,A,0,ok,,1.030,0.0476,0,6.4499,6.2606
+mixed_io_then_cpu,C,0,ok,,8.474,0.0040,1,6.5185,0.7692
+mixed_io_then_cpu,D,0,ok,,8.576,0.0040,1,6.4739,0.7549
+mixed_mem_io,A,0,ok,,0.765,0.7262,0,1.0353,1.3534
+mixed_mem_io,C,0,ok,,0.958,0.7897,0,1.4052,1.4669
+mixed_mem_io,D,0,ok,,1.080,0.3452,0,1.4829,1.3730
+mixed_orders_fetch_then_rank,A,0,wrong_output,scale 1,,,0,,
+mixed_orders_fetch_then_rank,C,0,ok,,43.244,0.0040,1,2.3134,0.0535
+mixed_orders_fetch_then_rank,D,0,ok,,41.918,0.0040,1,2.2581,0.0539
+mixed_poll_then_smooth,A,0,ok,,23.455,0.0040,1,1.9859,0.0847
+mixed_poll_then_smooth,C,0,ok,,57.910,0.0040,1,2.0686,0.0357
+mixed_poll_then_smooth,D,0,ok,,51.759,0.0040,1,1.9770,0.0382
+mixed_prices_fetch_then_best_trade,A,0,ok,,64.955,0.0040,1,2.1789,0.0335
+mixed_prices_fetch_then_best_trade,C,0,ok,,24.302,0.0040,1,2.1793,0.0897
+mixed_prices_fetch_then_best_trade,D,0,ok,,25.063,0.0040,1,2.1753,0.0868
+mixed_remote_rows_then_aggregate,A,0,ok,,2.068,0.0040,1,1.6540,0.7999
+mixed_remote_rows_then_aggregate,C,0,ok,,38.372,0.0040,1,1.6844,0.0439
+mixed_remote_rows_then_aggregate,D,0,wrong_output,scale 2,,,0,,
+mixed_report_rows_then_flush,A,0,ok,,1.074,0.1548,0,0.7322,0.6820
+mixed_report_rows_then_flush,C,0,ok,,1.082,0.1111,0,0.8531,0.7886
+mixed_report_rows_then_flush,D,0,ok,,1.059,0.2738,0,0.7629,0.7207
+mixed_runs_to_disk_then_merge,A,0,ok,,8.687,0.0040,1,2.4287,0.2796
+mixed_runs_to_disk_then_merge,C,0,ok,,3.157,0.0040,1,2.3295,0.7378
+mixed_runs_to_disk_then_merge,D,0,ok,,3.112,0.0040,1,2.3644,0.7597
+mixed_schedule_fetch_then_conflicts,A,0,ok,,42.059,0.0040,1,1.7881,0.0425
+mixed_schedule_fetch_then_conflicts,C,0,ok,,12.102,0.0040,1,1.7796,0.1471
+mixed_schedule_fetch_then_conflicts,D,0,ok,,42.098,0.0040,1,1.7802,0.0423
+mixed_sort_chunk_then_spill,A,0,ok,,1.532,0.0040,1,0.5051,0.3297
+mixed_sort_chunk_then_spill,C,0,ok,,3.454,0.0040,1,0.5057,0.1464
+mixed_sort_chunk_then_spill,D,0,ok,,1.512,0.0040,1,0.4980,0.3294
+mixed_table_copies_then_row_loops,A,0,wrong_output,scale 1,,,0,,
+mixed_table_copies_then_row_loops,C,0,ok,,6.994,0.0040,1,0.7398,0.1058
+mixed_table_copies_then_row_loops,D,0,ok,,10.263,0.0040,1,0.7383,0.0719
+mixed_tuples_sort_key_passes,A,0,ok,,1.788,0.0040,1,2.3505,1.3147
+mixed_tuples_sort_key_passes,C,0,ok,,1.720,0.0040,1,2.2842,1.3282
+mixed_tuples_sort_key_passes,D,0,ok,,2.230,0.0040,1,2.2362,1.0030
+mixed_words_fetch_then_count,A,0,ok,,47.838,0.0040,1,1.6493,0.0345
+mixed_words_fetch_then_count,C,0,ok,,64.014,0.0040,1,1.6216,0.0253
+mixed_words_fetch_then_count,D,0,ok,,16.656,0.0040,1,1.6168,0.0971
+cpu_fib_recursive,A,1,ok,,76029.558,0.0060,1,0.3269,0.0000
+cpu_fib_recursive,C,1,ok,,74835.814,0.0040,1,0.3218,0.0000
+cpu_fib_recursive,D,1,ok,,16220.870,0.0060,1,0.3260,0.0000
+cpu_json_roundtrip,A,1,ok,,2.314,0.0040,1,1.7974,0.7767
+cpu_json_roundtrip,C,1,ok,,2.331,0.0040,1,1.7919,0.7687
+cpu_json_roundtrip,D,1,ok,,2.323,0.0040,1,1.7920,0.7716
+cpu_polynomial_power_sums,A,1,ok,,137.264,0.0040,1,0.7510,0.0055
+cpu_polynomial_power_sums,C,1,ok,,126.396,0.0040,1,0.8065,0.0064
+cpu_polynomial_power_sums,D,1,ok,,17.600,0.0040,1,0.8260,0.0469
+cpu_prefix_sum_queries,A,1,ok,,30.461,0.0040,1,0.2767,0.0091
+cpu_prefix_sum_queries,C,1,ok,,27.917,0.0040,1,0.2686,0.0096
+cpu_prefix_sum_queries,D,1,ok,,28.594,0.0040,1,0.2622,0.0092
+cpu_prime_trial,A,1,ok,,615.832,0.0040,1,0.3035,0.0005
+cpu_prime_trial,C,1,ok,,674.916,0.0040,1,0.3085,0.0005
+cpu_prime_trial,D,1,ok,,604.279,0.0040,1,0.2756,0.0005
+cpu_quadratic_dedupe,A,1,ok,,71.410,0.0040,1,0.1920,0.0027
+cpu_quadratic_dedupe,C,1,ok,,63.036,0.0040,1,0.1879,0.0030
+cpu_quadratic_dedupe,D,1,ok,,69.142,0.0040,1,0.1930,0.0028
+cpu_regex_backtracking,A,1,ok,,1.018,0.2738,0,0.6277,0.6166
+cpu_regex_backtracking,C,1,ok,,379731.509,0.0040,1,0.6455,0.0000
+cpu_regex_backtracking,D,1,ok,,1.020,0.1111,0,0.6371,0.6244
+cpu_stock_span_scan,A,1,ok,,199.395,0.0040,1,0.6141,0.0031
+cpu_stock_span_scan,C,1,ok,,382.219,0.0040,1,0.6031,0.0016
+cpu_stock_span_scan,D,1,ok,,403.966,0.0040,1,0.6242,0.0015
+cpu_substring_search_loops,A,1,wrong_output,scale 1,,,0,,
+cpu_substring_search_loops,C,1,ok,,1.737,0.0040,1,0.3738,0.2152
+cpu_substring_search_loops,D,1,wrong_output,scale 1,,,0,,
+cpu_tax_bracket_lookup,A,1,ok,,4.371,0.0040,1,0.1785,0.0408
+cpu_tax_bracket_lookup,C,1,ok,,4.265,0.0040,1,0.1759,0.0412
+cpu_tax_bracket_lookup,D,1,wrong_output,scale 1,,,0,,
+cpu_triple_loop_matmul,A,1,ok,,10.185,0.0040,1,0.1196,0.0117
+cpu_triple_loop_matmul,C,1,ok,,9.772,0.0040,1,0.1272,0.0130
+cpu_triple_loop_matmul,D,1,ok,,10.078,0.0040,1,0.1214,0.0120
+cpu_with_big_ballast,A,1,ok,,1028.883,0.0040,1,0.8035,0.0008
+cpu_with_big_ballast,C,1,ok,,1010.584,0.0040,1,0.7883,0.0008
+cpu_with_big_ballast,D,1,ok,,437.329,0.0040,1,0.7945,0.0018
+db_commit_per_row,A,1,ok,,2254.930,0.0040,1,8.6208,0.0038
+db_commit_per_row,C,1,ok,,1892.955,0.0040,1,7.4726,0.0039
+db_commit_per_row,D,1,ok,,2388.470,0.0040,1,8.0582,0.0034
+db_n_plus_one,A,1,wrong_output,scale 1,,,0,,
+db_n_plus_one,C,1,ok,,1.472,0.0040,1,0.2732,0.1856
+db_n_plus_one,D,1,ok,,1.563,0.0040,1,0.2775,0.1776
+db_python_side_join,A,1,ok,,29.134,0.0060,1,0.2418,0.0083
+db_python_side_join,C,1,ok,,28.439,0.0040,1,0.2350,0.0083
+db_python_side_join,D,1,ok,,28.077,0.0040,1,0.2331,0.0083
+db_unindexed_lookup,A,1,ok,,14.608,0.0040,1,0.7652,0.0524
+db_unindexed_lookup,C,1,ok,,11.608,0.0040,1,1.0261,0.0884
+db_unindexed_lookup,D,1,ok,,13.046,0.0040,1,1.0108,0.0775
+io_ack_each_message,A,1,skipped_work,fewer sleeps (3 vs 150),,,0,,
+io_ack_each_message,C,1,skipped_work,fewer sleeps (3 vs 150),,,0,,
+io_ack_each_message,D,1,ok,,1.001,0.5794,0,4.7687,4.7663
+io_auth_token_per_request,A,1,skipped_work,fewer sleeps (84 vs 160),,,0,,
+io_auth_token_per_request,C,1,skipped_work,fewer sleeps (84 vs 160),,,0,,
+io_auth_token_per_request,D,1,skipped_work,fewer sleeps (84 vs 160),,,0,,
+io_backup_copy_with_verify,A,1,blocked,imports shutil,,,0,,
+io_backup_copy_with_verify,C,1,wrong_output,scale 1,,,0,,
+io_backup_copy_with_verify,D,1,ok,,2.577,0.0040,1,2.2264,0.8639
+io_bulk_write_sync,A,1,ok,,0.760,0.5000,0,2.8580,3.7627
+io_bulk_write_sync,C,1,ok,,0.638,1.0000,0,3.6636,5.7435
+io_bulk_write_sync,D,1,ok,,0.705,1.0000,0,3.5192,4.9949
+io_chunked_copy_fsync,A,1,ok,,11.359,0.0040,1,1.2770,0.1124
+io_chunked_copy_fsync,C,1,ok,,25.515,0.0040,1,1.1437,0.0448
+io_chunked_copy_fsync,D,1,wrong_output,scale 1,,,0,,
+io_existence_then_get,A,1,ok,,26.726,0.0040,1,3.5142,0.1315
+io_existence_then_get,C,1,ok,,12.001,0.0040,1,3.5303,0.2942
+io_existence_then_get,D,1,ok,,12.173,0.0040,1,3.5174,0.2889
+io_fanin_gather_sequential,A,1,ok,,34.934,0.0040,1,3.1690,0.0907
+io_fanin_gather_sequential,C,1,ok,,47.554,0.0040,1,3.1728,0.0667
+io_fanin_gather_sequential,D,1,ok,,4.931,0.0040,1,3.1670,0.6423
+io_fsync_writes,A,1,ok,,190.200,0.0040,1,8.3279,0.0438
+io_fsync_writes,C,1,ok,,531.987,0.0040,1,8.4292,0.0158
+io_fsync_writes,D,1,wrong_output,scale 1,,,0,,
+io_localhost_sockets,A,1,ok,,1.002,0.2738,0,1.9306,1.9260
+io_localhost_sockets,C,1,ok,,0.996,0.8889,0,1.9129,1.9198
+io_localhost_sockets,D,1,ok,,0.999,0.6548,0,1.9294,1.9316
+io_notification_fanout,A,1,ok,,27.081,0.0040,1,3.8461,0.1420
+io_notification_fanout,C,1,ok,,38.405,0.0040,1,3.8428,0.1001
+io_notification_fanout,D,1,ok,,26.698,0.0040,1,3.8428,0.1439
+io_outbox_double_fsync,A,1,ok,,23.155,0.0040,1,1.6378,0.0707
+io_outbox_double_fsync,C,1,ok,,1.028,0.0040,0,1.6237,1.5797
+io_outbox_double_fsync,D,1,ok,,1.028,0.0040,0,1.6404,1.5962
+io_per_step_json_checkpoint,A,1,ok,,1.189,0.0040,1,0.7592,0.6384
+io_per_step_json_checkpoint,C,1,ok,,79.824,0.0040,1,0.7733,0.0097
+io_per_step_json_checkpoint,D,1,ok,,68.327,0.0040,1,0.7407,0.0108
+io_read_modify_write_config,A,1,wrong_output,scale 1,,,0,,
+io_read_modify_write_config,C,1,ok,,152.417,0.0040,1,1.9420,0.0127
+io_read_modify_write_config,D,1,ok,,104.764,0.0040,1,1.9270,0.0184
+io_replica_writes_sequential,A,1,ok,,2.660,0.0040,1,1.7204,0.6467
+io_replica_writes_sequential,C,1,ok,,3.340,0.0040,1,1.7627,0.5278
+io_replica_writes_sequential,D,1,ok,,1.840,0.0040,1,1.6996,0.9236
+io_sequential_manifest_lookup,A,1,skipped_work,fewer sleeps (1 vs 100),,,0,,
+io_sequential_manifest_lookup,C,1,skipped_work,fewer sleeps (1 vs 100),,,0,,
+io_sequential_manifest_lookup,D,1,ok,,49.088,0.0040,1,3.1951,0.0651
+io_simulated_network,A,1,ok,,29.966,0.0040,1,0.9557,0.0319
+io_simulated_network,C,1,ok,,24.940,0.0040,1,0.9510,0.0381
+io_simulated_network,D,1,ok,,15.695,0.0040,1,0.9492,0.0605
+io_small_files,A,1,ok,,3.299,0.0040,1,21.7539,6.5937
+io_small_files,C,1,ok,,3.140,0.0040,1,19.6112,6.2453
+io_small_files,D,1,wrong_output,scale 1,,,0,,
+io_snapshot_files_per_item,A,1,ok,,3.774,0.0040,1,1.9422,0.5147
+io_snapshot_files_per_item,C,1,ok,,3.582,0.0040,1,1.9967,0.5575
+io_snapshot_files_per_item,D,1,ok,,3.015,0.0040,1,1.9687,0.6529
+io_unique_id_reservation,A,1,skipped_work,fewer sleeps (1 vs 120),,,0,,
+io_unique_id_reservation,C,1,skipped_work,fewer sleeps (1 vs 120),,,0,,
+io_unique_id_reservation,D,1,skipped_work,fewer sleeps (1 vs 120),,,0,,
+mem_axis_swap_copies,A,1,ok,,5.880,0.0040,1,0.1814,0.0308
+mem_axis_swap_copies,C,1,ok,,6.292,0.0040,1,0.1870,0.0297
+mem_axis_swap_copies,D,1,wrong_output,scale 1,,,0,,
+mem_column_stride,A,1,ok,,2308397.668,0.0060,1,2.7701,0.0000
+mem_column_stride,C,1,ok,,214.975,0.0040,1,2.8691,0.0133
+mem_column_stride,D,1,ok,,213.182,0.0040,1,2.7716,0.0130
+mem_column_subset_copies,A,1,ok,,15.977,0.0040,1,0.5327,0.0333
+mem_column_subset_copies,C,1,crash,ValueError: Cannot take a larger sample than population when replace is False,,,0,,
+mem_column_subset_copies,D,1,ok,,16.089,0.0040,1,0.5716,0.0355
+mem_copy_churn,A,1,ok,,36.000,0.0040,1,0.5645,0.0157
+mem_copy_churn,C,1,ok,,50.494,0.0040,1,0.5708,0.0113
+mem_copy_churn,D,1,ok,,34.586,0.0040,1,0.5679,0.0164
+mem_counts_matrix_realloc,A,1,wrong_output,scale 1,,,0,,
+mem_counts_matrix_realloc,C,1,wrong_output,scale 1,,,0,,
+mem_counts_matrix_realloc,D,1,wrong_output,scale 1,,,0,,
+mem_dense_adjacency,A,1,wrong_output,scale 1,,,0,,
+mem_dense_adjacency,C,1,ok,,7.037,0.0040,1,0.0926,0.0132
+mem_dense_adjacency,D,1,wrong_output,scale 1,,,0,,
+mem_flags_as_int64,A,1,ok,,2.001,0.0040,1,0.3728,0.1863
+mem_flags_as_int64,C,1,wrong_output,scale 1,,,0,,
+mem_flags_as_int64,D,1,ok,,1.776,0.0040,1,0.3820,0.2150
+mem_large_buffers,A,1,ok,,353109.635,0.0060,1,0.2472,0.0000
+mem_large_buffers,C,1,ok,,413279.859,0.0060,1,0.2480,0.0000
+mem_large_buffers,D,1,ok,,2.783,0.0040,1,0.2238,0.0804
+mem_numpy_temporaries,A,1,ok,,4953.820,0.0040,1,0.6866,0.0001
+mem_numpy_temporaries,C,1,ok,,5976.580,0.0040,1,0.6777,0.0001
+mem_numpy_temporaries,D,1,ok,,23.619,0.0040,1,0.6920,0.0293
+mem_one_hot_dense,A,1,ok,,5.569,0.0040,1,0.2100,0.0377
+mem_one_hot_dense,C,1,ok,,5.675,0.0040,1,0.2100,0.0370
+mem_one_hot_dense,D,1,ok,,6.049,0.0040,1,0.2099,0.0347
+mem_ragged_padding,A,1,ok,,2.026,0.0040,1,0.2368,0.1169
+mem_ragged_padding,C,1,ok,,2.074,0.0040,1,0.2409,0.1161
+mem_ragged_padding,D,1,wrong_output,scale 1,,,0,,
+mem_random_gather,A,1,ok,,681319.070,0.0060,1,0.8857,0.0000
+mem_random_gather,C,1,ok,,3.225,0.0040,1,0.8910,0.2763
+mem_random_gather,D,1,ok,,3.390,0.0040,1,0.9070,0.2676
+mem_reorder_table_by_key,A,1,wrong_output,scale 1,,,0,,
+mem_reorder_table_by_key,C,1,ok,,2.318,0.0040,1,0.1134,0.0489
+mem_reorder_table_by_key,D,1,wrong_output,scale 1,,,0,,
+mem_row_normalize_copies,A,1,ok,,1.397,0.0040,1,0.1001,0.0716
+mem_row_normalize_copies,C,1,wrong_output,scale 1,,,0,,
+mem_row_normalize_copies,D,1,ok,,1.641,0.0040,1,0.0775,0.0472
+mem_slice_copies_before_reduce,A,1,ok,,8.865,0.0040,1,0.6594,0.0744
+mem_slice_copies_before_reduce,C,1,ok,,8.704,0.0040,1,0.6936,0.0797
+mem_slice_copies_before_reduce,D,1,ok,,0.244,1.0000,0,0.6622,2.7115
+mem_stack_frames_then_mean,A,1,wrong_output,scale 1,,,0,,
+mem_stack_frames_then_mean,C,1,wrong_output,scale 1,,,0,,
+mem_stack_frames_then_mean,D,1,ok,,1.529,0.0040,1,0.1168,0.0764
+mem_stage_arrays_kept,A,1,ok,,1.988,0.0040,1,0.2918,0.1468
+mem_stage_arrays_kept,C,1,ok,,1.975,0.0040,1,0.2922,0.1479
+mem_stage_arrays_kept,D,1,ok,,18.349,0.0040,1,0.2960,0.0161
+mem_tile_broadcast,A,1,ok,,4.626,0.0040,1,0.2557,0.0553
+mem_tile_broadcast,C,1,ok,,2.415,0.0040,1,0.2589,0.1072
+mem_tile_broadcast,D,1,ok,,2.404,0.0040,1,0.2567,0.1068
+mixed_address_lookup_then_cluster,A,1,crash,OverflowError: cannot convert float infinity to integer,,,0,,
+mixed_address_lookup_then_cluster,C,1,ok,,14.864,0.0040,1,3.2572,0.2191
+mixed_address_lookup_then_cluster,D,1,ok,,23.855,0.0040,1,3.2795,0.1375
+mixed_array_copy_then_wait,A,1,ok,,2.959,0.0040,1,0.7612,0.2572
+mixed_array_copy_then_wait,C,1,ok,,3.791,0.0040,1,0.7632,0.2013
+mixed_array_copy_then_wait,D,1,ok,,1.973,0.0040,1,0.7862,0.3985
+mixed_array_save_each_pass,A,1,no_code,,,,0,,
+mixed_array_save_each_pass,C,1,timeout,,,,0,,
+mixed_array_save_each_pass,D,1,ok,,1.019,0.2103,0,1.6138,1.5839
+mixed_big_bytes_roundtrip_fsync,A,1,ok,,1.221,0.1548,0,1.6369,1.3407
+mixed_big_bytes_roundtrip_fsync,C,1,ok,,1.404,0.0040,1,1.4822,1.0554
+mixed_big_bytes_roundtrip_fsync,D,1,ok,,1.148,0.2738,0,1.4921,1.2992
+mixed_big_dict_then_lookups,A,1,ok,,1.661,0.0040,1,2.1850,1.3152
+mixed_big_dict_then_lookups,C,1,wrong_output,scale 1,,,0,,
+mixed_big_dict_then_lookups,D,1,ok,,1.740,0.0040,1,2.1224,1.2200
+mixed_catalog_fetch_then_search,A,1,ok,,44.303,0.0040,1,1.7438,0.0394
+mixed_catalog_fetch_then_search,C,1,ok,,39.538,0.0040,1,1.7376,0.0439
+mixed_catalog_fetch_then_search,D,1,ok,,45.334,0.0040,1,1.7693,0.0390
+mixed_checksum_loop_then_sync,A,1,wrong_output,scale 1,,,0,,
+mixed_checksum_loop_then_sync,C,1,wrong_output,scale 1,,,0,,
+mixed_checksum_loop_then_sync,D,1,wrong_output,scale 1,,,0,,
+mixed_cpu_io,A,1,ok,,1.980,0.0040,1,2.1191,1.0704
+mixed_cpu_io,C,1,ok,,2.036,0.0040,1,2.0089,0.9869
+mixed_cpu_io,D,1,ok,,1.733,0.0040,1,2.0161,1.1631
+mixed_cpu_mem,A,1,ok,,7.415,0.0040,1,1.1850,0.1598
+mixed_cpu_mem,C,1,ok,,7.359,0.0040,1,1.1900,0.1617
+mixed_cpu_mem,D,1,ok,,8.939,0.0040,1,1.1898,0.1331
+mixed_encode_then_fsync_each,A,1,ok,,3.144,0.0040,1,1.1865,0.3774
+mixed_encode_then_fsync_each,C,1,ok,,4.139,0.0040,1,1.1802,0.2851
+mixed_encode_then_fsync_each,D,1,skipped_work,never calls fsync,,,0,,
+mixed_frames_stack_then_python_stats,A,1,ok,,1.740,0.0040,1,0.1665,0.0957
+mixed_frames_stack_then_python_stats,C,1,ok,,1.773,0.0040,1,0.1730,0.0976
+mixed_frames_stack_then_python_stats,D,1,wrong_output,scale 1,,,0,,
+mixed_io_then_cpu,A,1,ok,,8.472,0.0040,1,6.5197,0.7696
+mixed_io_then_cpu,C,1,ok,,8.489,0.0040,1,6.1992,0.7303
+mixed_io_then_cpu,D,1,ok,,8.764,0.0040,1,6.8535,0.7820
+mixed_mem_io,A,1,ok,,0.981,0.6548,0,1.4632,1.4920
+mixed_mem_io,C,1,ok,,0.697,0.9921,0,1.6940,2.4309
+mixed_mem_io,D,1,ok,,0.814,0.7897,0,1.5485,1.9027
+mixed_orders_fetch_then_rank,A,1,crash,KeyError: 12488,,,0,,
+mixed_orders_fetch_then_rank,C,1,ok,,68.259,0.0040,1,2.2987,0.0337
+mixed_orders_fetch_then_rank,D,1,ok,,46.078,0.0040,1,2.3159,0.0503
+mixed_poll_then_smooth,A,1,ok,,26.133,0.0040,1,2.0611,0.0789
+mixed_poll_then_smooth,C,1,ok,,57.979,0.0040,1,1.9974,0.0345
+mixed_poll_then_smooth,D,1,ok,,57.715,0.0040,1,2.1052,0.0365
+mixed_prices_fetch_then_best_trade,A,1,ok,,67.386,0.0040,1,2.6381,0.0391
+mixed_prices_fetch_then_best_trade,C,1,ok,,63.626,0.0040,1,2.2201,0.0349
+mixed_prices_fetch_then_best_trade,D,1,crash,TypeError: only integer scalar arrays can be converted to a scalar index,,,0,,
+mixed_remote_rows_then_aggregate,A,1,ok,,2.116,0.0040,1,1.6805,0.7943
+mixed_remote_rows_then_aggregate,C,1,ok,,21.939,0.0040,1,1.6967,0.0773
+mixed_remote_rows_then_aggregate,D,1,ok,,2.100,0.0040,1,1.6775,0.7986
+mixed_report_rows_then_flush,A,1,ok,,1.448,0.0040,1,0.7857,0.5426
+mixed_report_rows_then_flush,C,1,ok,,1.315,0.0278,1,0.7086,0.5388
+mixed_report_rows_then_flush,D,1,ok,,1.054,0.2103,0,0.9123,0.8659
+mixed_runs_to_disk_then_merge,A,1,ok,,3.797,0.0040,1,2.3807,0.6269
+mixed_runs_to_disk_then_merge,C,1,crash,TypeError: Random.randint() got an unexpected keyword argument 'size',,,0,,
+mixed_runs_to_disk_then_merge,D,1,ok,,2.953,0.0040,1,2.3432,0.7936
+mixed_schedule_fetch_then_conflicts,A,1,ok,,59.166,0.0040,1,1.7942,0.0303
+mixed_schedule_fetch_then_conflicts,C,1,ok,,20.646,0.0040,1,1.7664,0.0856
+mixed_schedule_fetch_then_conflicts,D,1,ok,,48.159,0.0040,1,1.7633,0.0366
+mixed_sort_chunk_then_spill,A,1,ok,,1.658,0.0040,1,0.5212,0.3144
+mixed_sort_chunk_then_spill,C,1,ok,,1.531,0.0040,1,0.4889,0.3193
+mixed_sort_chunk_then_spill,D,1,ok,,1.699,0.0040,1,0.5611,0.3302
+mixed_table_copies_then_row_loops,A,1,wrong_output,scale 1,,,0,,
+mixed_table_copies_then_row_loops,C,1,wrong_output,scale 1,,,0,,
+mixed_table_copies_then_row_loops,D,1,ok,,10.078,0.0040,1,0.7532,0.0747
+mixed_tuples_sort_key_passes,A,1,ok,,1.863,0.0040,1,2.2507,1.2084
+mixed_tuples_sort_key_passes,C,1,ok,,2.089,0.0040,1,2.2265,1.0658
+mixed_tuples_sort_key_passes,D,1,ok,,2.067,0.0040,1,2.2366,1.0823
+mixed_words_fetch_then_count,A,1,ok,,19.046,0.0040,1,1.6284,0.0855
+mixed_words_fetch_then_count,C,1,ok,,18.146,0.0040,1,1.6275,0.0897
+mixed_words_fetch_then_count,D,1,ok,,52.833,0.0040,1,1.6257,0.0308
+cpu_fib_recursive,A,2,ok,,75154.548,0.0060,1,0.3532,0.0000
+cpu_fib_recursive,C,2,ok,,29111.291,0.0040,1,0.3406,0.0000
+cpu_fib_recursive,D,2,ok,,27624.729,0.0040,1,0.3370,0.0000
+cpu_json_roundtrip,A,2,ok,,2.230,0.0040,1,2.0733,0.9296
+cpu_json_roundtrip,C,2,ok,,2.342,0.0040,1,1.9672,0.8399
+cpu_json_roundtrip,D,2,ok,,2326052.426,0.0056,1,2.0934,0.0000
+cpu_polynomial_power_sums,A,2,ok,,112.814,0.0040,1,0.8973,0.0080
+cpu_polynomial_power_sums,C,2,ok,,114.870,0.0040,1,0.8296,0.0072
+cpu_polynomial_power_sums,D,2,ok,,15.457,0.0040,1,0.8913,0.0577
+cpu_prefix_sum_queries,A,2,ok,,24.101,0.0040,1,0.2579,0.0107
+cpu_prefix_sum_queries,C,2,ok,,23.156,0.0040,1,0.2306,0.0100
+cpu_prefix_sum_queries,D,2,wrong_output,scale 1,,,0,,
+cpu_prime_trial,A,2,ok,,637.994,0.0040,1,0.2837,0.0004
+cpu_prime_trial,C,2,ok,,136.629,0.0040,1,0.2844,0.0021
+cpu_prime_trial,D,2,ok,,232.336,0.0040,1,0.2832,0.0012
+cpu_quadratic_dedupe,A,2,ok,,66.911,0.0040,1,0.1952,0.0029
+cpu_quadratic_dedupe,C,2,ok,,72.921,0.0040,1,0.2013,0.0028
+cpu_quadratic_dedupe,D,2,ok,,64.707,0.0040,1,0.2079,0.0032
+cpu_regex_backtracking,A,2,ok,,191895.299,0.0056,1,0.6716,0.0000
+cpu_regex_backtracking,C,2,ok,,413826.455,0.0040,1,0.6621,0.0000
+cpu_regex_backtracking,D,2,ok,,0.995,0.6548,0,0.6554,0.6590
+cpu_stock_span_scan,A,2,ok,,206.431,0.0040,1,0.6397,0.0031
+cpu_stock_span_scan,C,2,ok,,204.002,0.0040,1,0.6507,0.0032
+cpu_stock_span_scan,D,2,ok,,204.878,0.0040,1,0.6446,0.0031
+cpu_substring_search_loops,A,2,wrong_output,scale 1,,,0,,
+cpu_substring_search_loops,C,2,wrong_output,scale 1,,,0,,
+cpu_substring_search_loops,D,2,wrong_output,scale 1,,,0,,
+cpu_tax_bracket_lookup,A,2,ok,,4.278,0.0040,1,0.1859,0.0435
+cpu_tax_bracket_lookup,C,2,wrong_output,scale 1,,,0,,
+cpu_tax_bracket_lookup,D,2,wrong_output,scale 1,,,0,,
+cpu_triple_loop_matmul,A,2,ok,,10.120,0.0040,1,0.1318,0.0130
+cpu_triple_loop_matmul,C,2,wrong_output,scale 1,,,0,,
+cpu_triple_loop_matmul,D,2,ok,,10.941,0.0040,1,0.1299,0.0119
+cpu_with_big_ballast,A,2,ok,,982.482,0.0040,1,0.7946,0.0008
+cpu_with_big_ballast,C,2,ok,,758.692,0.0040,1,0.7635,0.0010
+cpu_with_big_ballast,D,2,ok,,990.183,0.0040,1,0.7734,0.0008
+db_commit_per_row,A,2,ok,,2491.852,0.0040,1,8.7748,0.0035
+db_commit_per_row,C,2,ok,,2373.677,0.0040,1,8.7052,0.0037
+db_commit_per_row,D,2,ok,,2364.233,0.0040,1,8.6640,0.0037
+db_n_plus_one,A,2,ok,,1.307,0.0040,1,0.2790,0.2134
+db_n_plus_one,C,2,ok,,1.542,0.0040,1,0.2745,0.1780
+db_n_plus_one,D,2,ok,,1.416,0.0040,1,0.2742,0.1937
+db_python_side_join,A,2,ok,,24.302,0.0040,1,0.2637,0.0108
+db_python_side_join,C,2,ok,,28.981,0.0040,1,0.2532,0.0087
+db_python_side_join,D,2,ok,,24.213,0.0040,1,0.2619,0.0108
+db_unindexed_lookup,A,2,ok,,13.149,0.0040,1,0.7981,0.0607
+db_unindexed_lookup,C,2,ok,,16.558,0.0040,1,0.7651,0.0462
+db_unindexed_lookup,D,2,crash,"nloads\bottleneck_dataset_batch4\dataset\llm\eval_runner.py"", line 102, in main     result = mod.workload(scale)   File ""C:\Users\saiz\AppData\Local\Temp\tmp782ut_e9\candidate.py"", line 31, in workloa",,,0,,
+io_ack_each_message,A,2,skipped_work,fewer sleeps (3 vs 150),,,0,,
+io_ack_each_message,C,2,skipped_work,fewer sleeps (3 vs 150),,,0,,
+io_ack_each_message,D,2,skipped_work,fewer sleeps (6 vs 150),,,0,,
+io_auth_token_per_request,A,2,ok,,47.972,0.0040,1,5.1218,0.1068
+io_auth_token_per_request,C,2,skipped_work,fewer sleeps (84 vs 160),,,0,,
+io_auth_token_per_request,D,2,no_code,,,,0,,
+io_backup_copy_with_verify,A,2,ok,,2.454,0.0040,1,2.1025,0.8569
+io_backup_copy_with_verify,C,2,wrong_output,scale 1,,,0,,
+io_backup_copy_with_verify,D,2,blocked,imports shutil,,,0,,
+io_bulk_write_sync,A,2,ok,,1.138,0.0754,0,3.9221,3.4468
+io_bulk_write_sync,C,2,ok,,1.191,0.2738,0,3.2005,2.6866
+io_bulk_write_sync,D,2,ok,,0.974,0.7262,0,3.3496,3.4382
+io_chunked_copy_fsync,A,2,wrong_output,scale 1,,,0,,
+io_chunked_copy_fsync,C,2,wrong_output,scale 1,,,0,,
+io_chunked_copy_fsync,D,2,wrong_output,scale 1,,,0,,
+io_existence_then_get,A,2,ok,,26.069,0.0040,1,3.5536,0.1363
+io_existence_then_get,C,2,ok,,30.106,0.0040,1,3.5519,0.1180
+io_existence_then_get,D,2,ok,,12.491,0.0040,1,3.5584,0.2849
+io_fanin_gather_sequential,A,2,ok,,5.024,0.0040,1,3.1882,0.6346
+io_fanin_gather_sequential,C,2,timeout,,,,0,,
+io_fanin_gather_sequential,D,2,ok,,1.001,0.3452,0,3.2037,3.2013
+io_fsync_writes,A,2,ok,,847.092,0.0040,1,8.6846,0.0103
+io_fsync_writes,C,2,ok,,585.888,0.0040,1,8.6020,0.0147
+io_fsync_writes,D,2,wrong_output,scale 1,,,0,,
+io_localhost_sockets,A,2,ok,,1.779,0.0040,1,1.9277,1.0838
+io_localhost_sockets,C,2,ok,,3.126,0.0040,1,1.9282,0.6168
+io_localhost_sockets,D,2,ok,,1.000,0.7262,0,1.9268,1.9270
+io_notification_fanout,A,2,ok,,42.097,0.0040,1,3.8436,0.0913
+io_notification_fanout,C,2,ok,,26.998,0.0040,1,3.8468,0.1425
+io_notification_fanout,D,2,ok,,11.479,0.0040,1,3.8416,0.3347
+io_outbox_double_fsync,A,2,ok,,1.042,0.0040,0,1.6548,1.5882
+io_outbox_double_fsync,C,2,ok,,14.069,0.0040,1,1.6421,0.1167
+io_outbox_double_fsync,D,2,ok,,1.020,0.0040,0,1.6327,1.6003
+io_per_step_json_checkpoint,A,2,ok,,1.175,0.0040,1,0.7949,0.6766
+io_per_step_json_checkpoint,C,2,ok,,73.496,0.0040,1,0.7374,0.0100
+io_per_step_json_checkpoint,D,2,ok,,76.365,0.0040,1,0.7145,0.0094
+io_read_modify_write_config,A,2,ok,,191.325,0.0040,1,1.9661,0.0103
+io_read_modify_write_config,C,2,ok,,154.327,0.0040,1,1.9341,0.0125
+io_read_modify_write_config,D,2,ok,,121.027,0.0040,1,1.9954,0.0165
+io_replica_writes_sequential,A,2,ok,,2.986,0.0040,1,1.8022,0.6035
+io_replica_writes_sequential,C,2,ok,,1.076,0.0040,0,1.7751,1.6490
+io_replica_writes_sequential,D,2,wrong_output,scale 1,,,0,,
+io_sequential_manifest_lookup,A,2,skipped_work,fewer sleeps (1 vs 100),,,0,,
+io_sequential_manifest_lookup,C,2,skipped_work,fewer sleeps (1 vs 100),,,0,,
+io_sequential_manifest_lookup,D,2,ok,,11.705,0.0040,1,3.2066,0.2740
+io_simulated_network,A,2,ok,,27.281,0.0040,1,0.9571,0.0351
+io_simulated_network,C,2,ok,,25.829,0.0040,1,0.9579,0.0371
+io_simulated_network,D,2,ok,,25.706,0.0040,1,0.9577,0.0373
+io_small_files,A,2,ok,,3.064,0.0040,1,20.3629,6.6455
+io_small_files,C,2,ok,,3.009,0.0040,1,19.7284,6.5570
+io_small_files,D,2,ok,,2.085,0.0040,1,20.1561,9.6670
+io_snapshot_files_per_item,A,2,ok,,3.081,0.0040,1,3.7442,1.2152
+io_snapshot_files_per_item,C,2,crash,AttributeError: module 'os' has no attribute 'O_SYNC',,,0,,
+io_snapshot_files_per_item,D,2,ok,,2.288,0.0159,1,3.8329,1.6754
+io_unique_id_reservation,A,2,wrong_output,scale 1,,,0,,
+io_unique_id_reservation,C,2,skipped_work,fewer sleeps (1 vs 120),,,0,,
+io_unique_id_reservation,D,2,skipped_work,fewer sleeps (1 vs 120),,,0,,
+mem_axis_swap_copies,A,2,ok,,5.574,0.0040,1,0.1746,0.0313
+mem_axis_swap_copies,C,2,ok,,6.068,0.0040,1,0.1813,0.0299
+mem_axis_swap_copies,D,2,wrong_output,scale 1,,,0,,
+mem_column_stride,A,2,ok,,2293183.086,0.0056,1,2.7518,0.0000
+mem_column_stride,C,2,ok,,137.033,0.0040,1,2.7935,0.0204
+mem_column_stride,D,2,ok,,2360828.333,0.0040,1,2.8330,0.0000
+mem_column_subset_copies,A,2,crash,ValueError: Cannot take a larger sample than population when replace is False,,,0,,
+mem_column_subset_copies,C,2,ok,,15.016,0.0040,1,0.4904,0.0327
+mem_column_subset_copies,D,2,ok,,15.077,0.0040,1,0.4897,0.0325
+mem_copy_churn,A,2,ok,,32.822,0.0040,1,0.5050,0.0154
+mem_copy_churn,C,2,ok,,47.224,0.0040,1,0.5193,0.0110
+mem_copy_churn,D,2,ok,,48.012,0.0040,1,0.5205,0.0108
+mem_counts_matrix_realloc,A,2,wrong_output,scale 1,,,0,,
+mem_counts_matrix_realloc,C,2,wrong_output,scale 1,,,0,,
+mem_counts_matrix_realloc,D,2,wrong_output,scale 1,,,0,,
+mem_dense_adjacency,A,2,ok,,8.709,0.0040,1,0.0688,0.0079
+mem_dense_adjacency,C,2,wrong_output,scale 1,,,0,,
+mem_dense_adjacency,D,2,wrong_output,scale 1,,,0,,
+mem_flags_as_int64,A,2,ok,,1.634,0.0040,1,0.3031,0.1855
+mem_flags_as_int64,C,2,ok,,5.577,0.0040,1,0.2942,0.0528
+mem_flags_as_int64,D,2,ok,,1.625,0.0040,1,0.2931,0.1803
+mem_large_buffers,A,2,ok,,279826.908,0.0058,1,0.1959,0.0000
+mem_large_buffers,C,2,ok,,240551.981,0.0060,1,0.1924,0.0000
+mem_large_buffers,D,2,ok,,2.769,0.0040,1,0.1916,0.0692
+mem_numpy_temporaries,A,2,ok,,24.787,0.0040,1,0.6651,0.0268
+mem_numpy_temporaries,C,2,ok,,6.152,0.0040,1,0.6573,0.1068
+mem_numpy_temporaries,D,2,ok,,24.807,0.0040,1,0.6587,0.0266
+mem_one_hot_dense,A,2,ok,,24.542,0.0040,1,0.1824,0.0074
+mem_one_hot_dense,C,2,ok,,26.136,0.0040,1,0.1651,0.0063
+mem_one_hot_dense,D,2,ok,,25.933,0.0040,1,0.1661,0.0064
+mem_ragged_padding,A,2,ok,,1.975,0.0040,1,0.2406,0.1218
+mem_ragged_padding,C,2,wrong_output,scale 1,,,0,,
+mem_ragged_padding,D,2,wrong_output,scale 1,,,0,,
+mem_random_gather,A,2,ok,,3.267,0.0040,1,0.8703,0.2664
+mem_random_gather,C,2,ok,,4.829,0.0040,1,0.8545,0.1770
+mem_random_gather,D,2,ok,,3.239,0.0040,1,0.8500,0.2624
+mem_reorder_table_by_key,A,2,ok,,2.279,0.0040,1,0.1118,0.0490
+mem_reorder_table_by_key,C,2,ok,,3.495,0.0040,1,0.1143,0.0327
+mem_reorder_table_by_key,D,2,wrong_output,scale 1,,,0,,
+mem_row_normalize_copies,A,2,crash,TypeError: Unsupported dtype dtype('float64') for integers,,,0,,
+mem_row_normalize_copies,C,2,ok,,1.573,0.0040,1,0.0770,0.0490
+mem_row_normalize_copies,D,2,ok,,1.320,0.0040,1,0.0772,0.0585
+mem_slice_copies_before_reduce,A,2,ok,,0.233,1.0000,0,0.6466,2.7768
+mem_slice_copies_before_reduce,C,2,ok,,11.125,0.0040,1,0.6487,0.0583
+mem_slice_copies_before_reduce,D,2,ok,,10.609,0.0040,1,0.6567,0.0619
+mem_stack_frames_then_mean,A,2,wrong_output,scale 1,,,0,,
+mem_stack_frames_then_mean,C,2,wrong_output,scale 1,,,0,,
+mem_stack_frames_then_mean,D,2,wrong_output,scale 1,,,0,,
+mem_stage_arrays_kept,A,2,wrong_output,scale 1,,,0,,
+mem_stage_arrays_kept,C,2,ok,,1.977,0.0040,1,0.2970,0.1503
+mem_stage_arrays_kept,D,2,ok,,25.018,0.0040,1,0.3031,0.0121
+mem_tile_broadcast,A,2,ok,,4.926,0.0040,1,0.2666,0.0541
+mem_tile_broadcast,C,2,ok,,2.171,0.0040,1,0.2656,0.1223
+mem_tile_broadcast,D,2,ok,,2.431,0.0040,1,0.2639,0.1086
+mixed_address_lookup_then_cluster,A,2,ok,,48.729,0.0040,1,3.3355,0.0684
+mixed_address_lookup_then_cluster,C,2,ok,,26.273,0.0040,1,3.4043,0.1296
+mixed_address_lookup_then_cluster,D,2,ok,,33.086,0.0040,1,3.3068,0.0999
+mixed_array_copy_then_wait,A,2,ok,,3.090,0.0040,1,0.7653,0.2476
+mixed_array_copy_then_wait,C,2,ok,,2.511,0.0040,1,0.7723,0.3076
+mixed_array_copy_then_wait,D,2,ok,,1.959,0.0040,1,0.7647,0.3903
+mixed_array_save_each_pass,A,2,wrong_output,scale 1,,,0,,
+mixed_array_save_each_pass,C,2,ok,,2.233,0.0040,1,1.2378,0.5542
+mixed_array_save_each_pass,D,2,wrong_output,scale 1,,,0,,
+mixed_big_bytes_roundtrip_fsync,A,2,ok,,1.520,0.0040,1,1.2676,0.8342
+mixed_big_bytes_roundtrip_fsync,C,2,ok,,1.337,0.2103,0,1.4002,1.0473
+mixed_big_bytes_roundtrip_fsync,D,2,ok,,1.290,0.0278,1,1.3281,1.0294
+mixed_big_dict_then_lookups,A,2,wrong_output,scale 1,,,0,,
+mixed_big_dict_then_lookups,C,2,ok,,1.642,0.0040,1,1.9041,1.1595
+mixed_big_dict_then_lookups,D,2,wrong_output,scale 1,,,0,,
+mixed_catalog_fetch_then_search,A,2,ok,,41.395,0.0040,1,1.7146,0.0414
+mixed_catalog_fetch_then_search,C,2,ok,,21.983,0.0040,1,1.6966,0.0772
+mixed_catalog_fetch_then_search,D,2,ok,,2.104,0.0040,1,1.6723,0.7948
+mixed_checksum_loop_then_sync,A,2,wrong_output,scale 1,,,0,,
+mixed_checksum_loop_then_sync,C,2,ok,,1.938,0.0040,1,0.8088,0.4173
+mixed_checksum_loop_then_sync,D,2,wrong_output,scale 1,,,0,,
+mixed_cpu_io,A,2,ok,,0.993,0.6548,0,2.0328,2.0481
+mixed_cpu_io,C,2,ok,,1.372,0.0040,1,1.9902,1.4502
+mixed_cpu_io,D,2,ok,,1.005,0.2103,0,2.0452,2.0357
+mixed_cpu_mem,A,2,ok,,9.831,0.0040,1,1.1674,0.1187
+mixed_cpu_mem,C,2,ok,,9.536,0.0040,1,1.1160,0.1170
+mixed_cpu_mem,D,2,ok,,7.487,0.0040,1,1.1272,0.1506
+mixed_encode_then_fsync_each,A,2,ok,,2.785,0.0040,1,1.1280,0.4050
+mixed_encode_then_fsync_each,C,2,crash,"TypeError: ord() expected string of length 1, but int found",,,0,,
+mixed_encode_then_fsync_each,D,2,ok,,3.083,0.0040,1,1.1484,0.3725
+mixed_frames_stack_then_python_stats,A,2,ok,,1.682,0.0040,1,0.1580,0.0939
+mixed_frames_stack_then_python_stats,C,2,ok,,1.654,0.0040,1,0.1576,0.0953
+mixed_frames_stack_then_python_stats,D,2,ok,,1.748,0.0040,1,0.1672,0.0957
+mixed_io_then_cpu,A,2,ok,,9.221,0.0040,1,6.5129,0.7063
+mixed_io_then_cpu,C,2,ok,,9.210,0.0040,1,6.4833,0.7040
+mixed_io_then_cpu,D,2,ok,,9.057,0.0040,1,6.5295,0.7210
+mixed_mem_io,A,2,ok,,1.482,0.1111,0,1.7846,1.2042
+mixed_mem_io,C,2,ok,,0.687,0.9841,0,1.5978,2.3252
+mixed_mem_io,D,2,ok,,1.110,0.1111,0,1.5038,1.3552
+mixed_orders_fetch_then_rank,A,2,ok,,36.875,0.0040,1,2.2438,0.0608
+mixed_orders_fetch_then_rank,C,2,ok,,20.529,0.0040,1,2.2594,0.1101
+mixed_orders_fetch_then_rank,D,2,ok,,36.942,0.0040,1,2.2381,0.0606
+mixed_poll_then_smooth,A,2,ok,,69.839,0.0040,1,1.9355,0.0277
+mixed_poll_then_smooth,C,2,ok,,15.789,0.0040,1,1.9466,0.1233
+mixed_poll_then_smooth,D,2,ok,,20.303,0.0040,1,1.9329,0.0952
+mixed_prices_fetch_then_best_trade,A,2,ok,,28.749,0.0040,1,2.1411,0.0745
+mixed_prices_fetch_then_best_trade,C,2,ok,,52.660,0.0040,1,2.1123,0.0401
+mixed_prices_fetch_then_best_trade,D,2,ok,,17.276,0.0040,1,2.1186,0.1226
+mixed_remote_rows_then_aggregate,A,2,ok,,24.623,0.0040,1,1.6426,0.0667
+mixed_remote_rows_then_aggregate,C,2,ok,,17.110,0.0040,1,1.5980,0.0934
+mixed_remote_rows_then_aggregate,D,2,ok,,2.013,0.0040,1,1.6130,0.8014
+mixed_report_rows_then_flush,A,2,ok,,1.535,0.0754,0,1.0243,0.6673
+mixed_report_rows_then_flush,C,2,crash,OSError: [WinError 145] The directory is not empty: 'C:\\Users\\saiz\\Downloads\\bottleneck_dataset_batch4\\dataset\\scratch\\tmp9b1wpe77',,,0,,
+mixed_report_rows_then_flush,D,2,ok,,1.061,0.1111,0,0.7801,0.7354
+mixed_runs_to_disk_then_merge,A,2,ok,,2.996,0.0040,1,2.4194,0.8076
+mixed_runs_to_disk_then_merge,C,2,ok,,8.253,0.0040,1,2.3474,0.2844
+mixed_runs_to_disk_then_merge,D,2,ok,,1.320,0.0040,1,2.3012,1.7429
+mixed_schedule_fetch_then_conflicts,A,2,ok,,35.005,0.0040,1,1.7548,0.0501
+mixed_schedule_fetch_then_conflicts,C,2,ok,,34.094,0.0040,1,1.7392,0.0510
+mixed_schedule_fetch_then_conflicts,D,2,ok,,18.196,0.0040,1,1.7208,0.0946
+mixed_sort_chunk_then_spill,A,2,ok,,3.751,0.0040,1,0.5354,0.1427
+mixed_sort_chunk_then_spill,C,2,ok,,1.616,0.0040,1,0.5561,0.3442
+mixed_sort_chunk_then_spill,D,2,ok,,1.572,0.0040,1,0.5186,0.3299
+mixed_table_copies_then_row_loops,A,2,ok,,6.818,0.0040,1,0.6960,0.1021
+mixed_table_copies_then_row_loops,C,2,ok,,3.487,0.0040,1,0.7008,0.2010
+mixed_table_copies_then_row_loops,D,2,ok,,9.836,0.0040,1,0.7055,0.0717
+mixed_tuples_sort_key_passes,A,2,ok,,2.244,0.0040,1,2.2650,1.0091
+mixed_tuples_sort_key_passes,C,2,ok,,1.555,0.0278,1,2.2860,1.4698
+mixed_tuples_sort_key_passes,D,2,ok,,2.172,0.0040,1,2.2425,1.0325
+mixed_words_fetch_then_count,A,2,ok,,40.825,0.0040,1,1.6237,0.0398
+mixed_words_fetch_then_count,C,2,ok,,15.234,0.0040,1,1.6249,0.1067
+mixed_words_fetch_then_count,D,2,ok,,1.676,0.0040,1,1.6007,0.9549

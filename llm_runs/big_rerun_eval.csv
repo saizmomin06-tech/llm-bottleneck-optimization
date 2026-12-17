@@ -1,0 +1,27 @@
+program,condition,sample,status,detail,speedup,p_value,optimized,orig_median_s,cand_median_s
+bigapp_document_search,C,0,ok,,25.917,0.0040,1,6.8104,0.2628
+bigapp_document_search,D,0,ok,,2.274,0.0040,1,6.7705,2.9776
+bigapp_order_fulfilment,B,0,ok,,23.558,0.0040,1,0.9976,0.0423
+bigapp_order_fulfilment,C,0,ok,,19.506,0.0040,1,1.0508,0.0539
+chatgpt_2_tile_processor,B,0,ok,,1.350,0.0040,1,0.6089,0.4512
+chatgpt_3_payment_reconciliation,D,0,wrong_output,scale 1,,,0,,
+bigapp_document_search,A,1,ok,,5.848,0.0040,1,7.4079,1.2667
+bigapp_document_search,C,1,ok,,29.650,0.0040,1,7.1631,0.2416
+bigapp_document_search,D,1,ok,,2.586,0.0040,1,7.7824,3.0091
+bigapp_log_analytics,B,1,ok,,1.380,0.0040,1,1.2279,0.8897
+bigapp_log_analytics,C,1,ok,,9.874,0.0040,1,1.1161,0.1130
+bigapp_order_fulfilment,C,1,ok,,20.033,0.0040,1,1.2371,0.0618
+bigapp_sensor_timeseries,C,1,wrong_output,scale 1,,,0,,
+chatgpt_2_tile_processor,B,1,ok,,1.086,0.0079,0,0.7436,0.6850
+chatgpt_2_tile_processor,D,1,ok,,1.212,0.0040,1,0.7191,0.5932
+chatgpt_4_product_recommender,C,1,wrong_output,scale 1,,,0,,
+bigapp_log_analytics,C,2,ok,,10.226,0.0040,1,1.1238,0.1099
+bigapp_order_fulfilment,A,2,ok,,24.083,0.0040,1,1.2593,0.0523
+bigapp_order_fulfilment,B,2,crash,KeyError: 'SKU00799',,,0,,
+bigapp_order_fulfilment,C,2,crash,AttributeError: '_thread._local' object has no attribute 'set',,,0,,
+bigapp_order_fulfilment,D,2,ok,,21.558,0.0040,1,1.3026,0.0604
+bigapp_sensor_timeseries,C,2,crash,IndexError: index 699 is out of bounds for axis 0 with size 699,,,0,,
+chatgpt_2_tile_processor,C,2,ok,,1.944,0.0040,1,0.7093,0.3649
+chatgpt_2_tile_processor,D,2,ok,,1.201,0.0040,1,0.7755,0.6457
+chatgpt_4_product_recommender,A,2,ok,,1.984,0.0040,1,15.1767,7.6498
+chatgpt_4_product_recommender,D,2,wrong_output,scale 1,,,0,,
