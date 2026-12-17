@@ -20,16 +20,43 @@ This repo lets you:
 You need Python 3.
 
 ```
-pip install psutil numpy scikit-learn
-```
-
-Then check that your machine can run everything:
-
-```
+pip install -r requirements.txt
 python check_env.py
 ```
 
-This tests the imports, tells you which metrics your machine can report, and runs every program once. It writes `check_env_report.txt`. Run it before collecting any data.
+`check_env.py` tests the imports, tells you which metrics your machine can report, and runs every program once. It writes `check_env_report.txt`. Run it before collecting any data.
+
+## What is in the repo
+
+| Path | What it is |
+|---|---|
+| `programs/` | The 132 benchmark programs, one file per program (122 small ones and 10 larger ones: `bigapp_*` and `chatgpt_*`) |
+| `batches/` | The small programs in text batches, used by `add_programs.py` |
+| `big_programs.txt`, `extra_programs.txt`, `full_programs.txt`, `new_programs*.txt` | More program batches in text form |
+| `manifest.csv` | One row per program: label, difficulty, cause, resource class |
+| `profiles.csv` | One row per profiling run (132 programs x 3 scales x 3 repeats = 1,188 rows) |
+| `predictions.csv`, `predicted_labels_random_forest.json` | Classifier output: held-out predictions for every program |
+| `llm/` | The LLM experiment code (prompts, API client, runner, evaluator, analysis). See `llm/README.md` |
+| `llm_runs/` | Saved model outputs and evaluation tables |
+| `analysis/` | Extra analysis scripts (see `analysis/README.md`) |
+| `runner.py`, `collect.py`, `profile_functions.py`, `check_env.py` | Profiling harness |
+| `classify.py` | Bottleneck classifiers |
+| `add_programs.py` | Checks new programs before they are added |
+| `merge_results.py` | Merges result folders from separate collection runs |
+| `laya_zero_shot_orders.py` | Zero-shot test of the Laya model on the profiles |
+| `test_api.py` | Quick check of the LLM API connection |
+| `validation_report_batch2.csv`, `validation_report_batch3.csv` | Validation reports for batches 2 and 3 |
+| `AUTHORS_AND_CHANGES.md` | Who wrote which programs, and edits made |
+
+`llm_runs/` contents:
+
+| File | What it holds |
+|---|---|
+| `main.jsonl`, `main_eval.csv` | Main run: the first 45 programs under all five conditions (A to E), with the model replies and the evaluation of each |
+| `extra.jsonl`, `extra_eval.csv` | The other 77 programs under conditions A, C and D (together with the main run, all 122 programs) |
+| `big.jsonl`, `big_eval.csv` | Larger-program pilot, first run (some replies were cut off by the output token limit) |
+| `big_rerun.jsonl`, `big_rerun_eval.csv` | The calls that were cut off, rerun with a higher limit |
+| `laya_raw.json`, `laya_raw_orders.json` | Raw Laya outputs |
 
 ## How to use it
 
@@ -39,12 +66,7 @@ This tests the imports, tells you which metrics your machine can report, and run
 python collect.py
 ```
 
-Runs every program in `programs/` at scales 1, 2 and 3 (one warm-up run plus three timed repeats each) and writes the results to `results/`:
-
-- `results/manifest.csv` has one row per program.
-- `results/profiles.csv` has one row per run.
-
-To write somewhere else, use `--out <folder>`. To run only some programs, put their names in a text file and use `--names-file <file>`.
+Runs every program in `programs/` at scales 1, 2 and 3 (one warm-up run plus three timed repeats each) and writes `results/manifest.csv` and `results/profiles.csv`. Use `--out <folder>` to write somewhere else, and `--names-file <file>` to run only the programs named in a text file. The data already in this repo is the result of this step on all 132 programs.
 
 ### 2. Get per-function profiles
 
@@ -57,19 +79,20 @@ Saves the top functions for each program (scale 2 by default) using cProfile. Th
 ### 3. Classify the bottlenecks
 
 ```
-python classify.py --results-dir results
+python classify.py --results-dir . --out .
 ```
 
-Compares a threshold rule, logistic regression, a decision tree, a random forest and gradient boosting (and xgboost if it is installed). Each model is tested on programs it has not seen (leave-one-program-out), and the score is accuracy at scale 2 with a 95% Wilson interval. Output goes to `classifier_results/`, including `predicted_labels_<model>.json`, which holds each model's predictions for the held-out programs.
+This reads `manifest.csv` and `profiles.csv` from the folder you give it. It compares a threshold rule, logistic regression, a decision tree, a random forest and gradient boosting (and xgboost if installed). Each model is tested on programs it has not seen (leave-one-program-out), and the score is accuracy at scale 2 with a 95% Wilson interval. With `--out .` it writes `predictions.csv` and `predicted_labels_random_forest.json` next to the code, and a report, `classifier_report.txt`. The random forest gets 124 of 132 programs right.
 
 ### 4. Run the LLM experiment
 
+The code is in `llm/`, and `llm/README.md` explains how to run it. You need an API key for the model provider. Check the connection first:
+
 ```
-python test_api.py     # checks that your API connection works
-python pilot.py        # runs the optimization experiment
+python test_api.py
 ```
 
-`pilot.py` asks the model to rewrite each slow program under different hints:
+The experiment asks the model to rewrite each slow program under different hints:
 
 | Condition | What the model sees |
 |---|---|
@@ -77,17 +100,21 @@ python pilot.py        # runs the optimization experiment
 | B | the code and a summary of its top functions from the profile |
 | C | the code and the true bottleneck label |
 | D | the code and a deliberately wrong label |
-| E | the code and the label predicted by your classifier |
+| E | the code and the label predicted by the classifier (`predicted_labels_random_forest.json`) |
 
-Each rewrite is run and checked. It counts as a success if the output is still correct at scales 1 to 3 and it runs at least 2x faster. You need an API key for your model provider. Run `python pilot.py --help` or read the top of `pilot.py` for its options. Saved model outputs and evaluation tables are in `llm/`.
+Each rewrite is run and checked. It counts as a success if the output is still correct at scales 1 to 3 and it runs at least 2x faster. Results go in `llm_runs/`, and `llm/analyze.py` computes success rates and confidence intervals.
 
-### 5. Merge results
+### 5. Extra analyses
 
-If you collected data in several runs, `merge_results.py` combines the result folders into one. Check its top lines for its arguments.
+```
+python analysis/a4.py
+```
+
+See `analysis/README.md` for what each script shows.
 
 ## Adding your own programs
 
-A program is one Python file in `programs/`. It has two things: a `META` dictionary and a `workload(scale)` function that does the slow work, doing more of it as `scale` grows. For example:
+A program is one Python file in `programs/`. It has a `META` dictionary and a `workload(scale)` function that does the slow work, doing more of it as `scale` grows. For example:
 
 ```python
 META = {
@@ -105,7 +132,7 @@ def workload(scale):
     return total
 ```
 
-Rules of thumb: the result must be the same every run, the program must only touch a temp folder and localhost, and its name should not hint at why it is slow.
+Rules of thumb: the result must be the same every run, the program must use only the standard library and numpy, it must only touch a temp folder and localhost, and its name should not hint at why it is slow.
 
 To check a batch of new programs before adding them:
 
@@ -126,34 +153,19 @@ Then collect profiles for the new programs only:
 python collect.py --names-file new_programs.txt --out <folder>
 ```
 
-## What is in the repo
-
-| Path | What it is |
-|---|---|
-| `programs/` | The benchmark programs |
-| `batches/`, `*_programs*.txt`, `three.txt` | Batches of programs in text form, used by `add_programs.py` |
-| `llm/` | Saved LLM outputs and evaluation tables |
-| `runner.py` | Runs one workload in a fresh process and prints its metrics as JSON (used by `collect.py`) |
-| `collect.py` | Profiles every program |
-| `profile_functions.py` | Per-function cProfile summaries |
-| `check_env.py` | Checks your machine |
-| `classify.py` | Bottleneck classifiers |
-| `pilot.py`, `test_api.py` | LLM experiment and API check |
-| `add_programs.py`, `validation_report_batch*.csv` | Validating new programs, and the reports for earlier batches |
-| `merge_results.py` | Merges result folders |
-| `AUTHORS_AND_CHANGES.md` | Who wrote which programs, and edits made |
-
 ## About the data
 
-There are 132 programs: 122 small ones and 10 larger ones (118 to 338 lines). Each program has:
+There are 132 programs: 122 small ones and 10 larger ones (118 to 338 lines). Who wrote which is in `AUTHORS_AND_CHANGES.md`. Each program has:
 
 - `label`: the intended cause of slowness,
-- `resource_class`: the main resource the code uses (`cpu`, `memory`, `io` or `mixed`), decided by reading the code. This is the class the classifier predicts.
+- `resource_class`: the main resource the code uses (`cpu`, `memory`, `io` or `mixed`), decided by reading the code. This is the class the classifier predicts. Programs labeled `db` are mapped to `cpu` or `io` here.
 - `difficulty`: `obvious` or `subtle`, how visible the cause is from the code.
 
 For every run the harness records wall, user and system time, CPU utilization, peak memory, bytes and call counts for reads and writes, context switches, page faults and system-wide I/O wait.
 
 ## Platform notes
+
+Run `python check_env.py` before collecting anything.
 
 - **Linux:** all metrics are available.
 - **Windows:** some metrics do not exist (I/O wait, major page faults, read and write character counts), and the rest are measured differently, so do not compare numbers with Linux. CPU time is coarse for runs under 0.1 s.
