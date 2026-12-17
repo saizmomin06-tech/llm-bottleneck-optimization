@@ -1,0 +1,6 @@
+numpy
+pandas
+scipy
+scikit-learn
+psutil
+# optional: xgboost (classify.py adds it to the comparison if installed)
