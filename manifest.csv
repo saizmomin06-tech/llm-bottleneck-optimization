@@ -23,3 +23,111 @@ mixed_cpu_io,mixed,subtle,"CPU bursts alternating with I/O waits; roughly half c
 mixed_cpu_mem,mixed,subtle,large Python-object footprint combined with comparison-heavy sorting,mixed
 mixed_io_then_cpu,mixed,subtle,an I/O-bound phase followed by a CPU-bound phase; neither dominates overall,mixed
 mixed_mem_io,mixed,subtle,a large allocation (memory) followed by a forced disk write (I/O),mixed
+cpu_edit_distance,cpu,obvious,recursive edit distance recomputes the same suffix pairs exponentially many times,cpu
+cpu_log_validation,cpu,subtle,regex with nested optional groups backtracks exponentially on lines that fail to match; it looks like cheap validation,cpu
+cpu_pair_filter,cpu,obvious,tests every pair of points in pure Python (quadratic) instead of bucketing points spatially,cpu
+db_email_lookup,db,obvious,unindexed text lookup scans the whole table for every query,cpu
+db_order_report,db,subtle,"N+1 pattern: three queries per order, one of them an unindexed scan of the items table",cpu
+io_fsync_log,io,obvious,forces every record to disk with its own fsync; the JSON formatting looks expensive but is not the bottleneck,io
+io_paged_feeds,io,subtle,feeds are fetched strictly one after another although they are independent; each page waits on network latency,io
+mem_int_pipeline,memory,obvious,copies a 48 MB array on every update step instead of updating in place or combining the offsets,memory
+mem_strided_passes,memory,subtle,"sums columns of a row-major array one at a time, so every access strides across memory",memory
+mixed_log_then_hash,mixed,subtle,a per-record fsync phase followed by an inherently sequential hash chain; fixing only one phase leaves the other,mixed
+cpu_access_log_rollup,cpu,subtle,per-endpoint totals live in a list of rows that is scanned linearly for every log line instead of being looked up in a dict,cpu
+cpu_account_balance_queries,cpu,obvious,every balance query re-adds the whole ledger instead of sorting once and using running totals with a binary search,cpu
+cpu_cell_grid_generations,cpu,obvious,pure-Python per-cell neighbour counting with modulo arithmetic and nested loops instead of whole-grid array operations,cpu
+cpu_dna_motif_hits,cpu,subtle,each window is checked against a list of motifs with a linear membership test and index lookup instead of a dict keyed by motif,cpu
+cpu_formula_batch_evaluator,cpu,subtle,every evaluation re-tokenizes and re-parses the formula text character by character instead of compiling each formula once,cpu
+cpu_grid_path_costs,cpu,subtle,the memo table is created inside each query so nothing is shared between queries and the same cells are recomputed again and again,cpu
+cpu_leaderboard_top_players,cpu,subtle,"the full score table is re-sorted after every batch just to read the top five, instead of maintaining the leaders incrementally",cpu
+cpu_network_hop_distances,cpu,subtle,"the breadth-first search tests visited nodes with a membership scan over a growing list, making every edge check linear",cpu
+cpu_room_booking_requests,cpu,obvious,each request is checked against every accepted booking one by one instead of searching a sorted structure,cpu
+cpu_ticket_agent_assignment,cpu,obvious,all agents are fully sorted for every ticket just to find the least loaded one instead of using a heap,cpu
+io_flaky_requests,io,subtle,"independent requests run strictly one after another, each followed by fixed waits before its retries",io
+io_fsync_per_file,io,subtle,each of the many small files is flushed to disk with its own fsync before the next one is started,io
+io_n_plus_one_lookups,io,subtle,"one remote call is made per order line although the service also offers a batch call, so run time is dominated by waiting on round trips",io
+io_reopen_fsync_appends,io,obvious,the journal is reopened and forced to disk with fsync after every single entry,io
+io_repeated_remote_lookups,io,obvious,"the same few currency pairs are requested from the remote service again for every transaction, with no reuse of earlier answers",io
+io_serial_service_calls,io,subtle,"three independent remote calls per user and many users are made one after another, so the run waits on latency without using the CPU",io
+io_small_page_size,io,subtle,"records are requested ten at a time although the service accepts pages of up to 200, so most of the run is round-trip waiting",io
+io_stage_spill_to_disk,io,subtle,"every stage writes its full output to a file, forces it to disk with fsync, and the next stage reads it back instead of passing the data on in memory",io
+mem_bytes_tail_slicing,memory,subtle,"each loop step slices off the unread tail of an immutable bytes object, copying all remaining data every time",memory
+mem_dtype_conversions,memory,subtle,"every call converts the whole block to a new float64 array and allocates two more temporaries, so each pass is dominated by allocating and filling large arrays",memory
+mem_filter_chain_copies,memory,subtle,"each rule filters the array into a new nearly full-size copy, so a long rule list is a long series of 48 MB copies instead of one combined mask",memory
+mem_full_distance_matrix,memory,subtle,"a full n by n distance matrix and several same-size temporaries are built at once, so memory use and traffic grow with n squared",memory
+mem_neighbor_sums_rolled,memory,subtle,"each neighbour is fetched with two np.roll calls that each copy the whole 32 MB grid, so a pass is a long series of full-size copies",memory
+mem_prefix_snapshots,memory,obvious,"a full copy of the 20,000-counter board is stored at every step although only every twentieth step is ever read",memory
+mem_tile_concat_growth,memory,obvious,"the series is rebuilt with np.concatenate after every batch, copying everything collected so far each time",memory
+mem_transpose_strided_writes,memory,subtle,"the transpose copies row i into column i, so every write jumps a full row length and misses the cache",memory
+mem_window_matrix,memory,subtle,"all overlapping windows are materialised as one large 2D array before summing, so memory use is the window length times the series length",memory
+mixed_buffers_then_loops,mixed,subtle,the series is grown by repeated concatenation (large copies) and then scored one element at a time in a Python loop (interpreter CPU),mixed
+mixed_compress_then_fsync,mixed,subtle,"every block is compressed at the slowest level (CPU) and then written to its own file and flushed with fsync (disk waits), strictly one after another",mixed
+mixed_copies_then_fsync_log,mixed,subtle,the 40 MB table is copied for every day (memory traffic) and each day's checkpoint line is forced to disk with fsync (disk waits),mixed
+mixed_interleaved_fetch_compute,mixed,subtle,"each item waits for its remote fetch and then burns CPU on mixing, one item at a time, so neither the waiting nor the computing overlaps",mixed
+mixed_snapshots_then_pairs,mixed,subtle,"a full copy of the 8,000-counter board is kept at every step (memory growth) and equal pairs are then counted with a quadratic nested loop (CPU)",mixed
+mixed_lookups_then_join,mixed,subtle,one remote call is made per order (waiting on latency) and orders are then matched to stock by scanning a list for each order (CPU),mixed
+mixed_pages_then_parse,mixed,subtle,"pages are fetched one at a time (waiting on latency), and the distinct-key count then scans a growing list for every line (CPU)",mixed
+mixed_sqlite_commit_scan,mixed,subtle,"every early event is committed on its own (disk waits), then the whole table is pulled into Python and totalled with a nested loop (CPU)",mixed
+cpu_polynomial_power_sums,cpu,subtle,each term is built with its own power computation for every point instead of folding the coefficients in one pass,cpu
+cpu_prefix_sum_queries,cpu,obvious,every query re-adds all the values in its range one by one instead of using running totals,cpu
+cpu_stock_span_scan,cpu,subtle,"each day walks backwards through the earlier days one at a time, so rising prices make the total work quadratic instead of using a stack",cpu
+cpu_substring_search_loops,cpu,subtle,"every position of the text is compared against each pattern with a new slice, instead of jumping from match to match with a search routine",cpu
+cpu_tax_bracket_lookup,cpu,obvious,each income is matched to its bracket by scanning the whole bracket list instead of a binary search,cpu
+cpu_triple_loop_matmul,cpu,obvious,the product is computed with three nested pure-Python loops over lists instead of an array library,cpu
+io_ack_each_message,io,subtle,"each message is sent alone and its acknowledgement awaited before the next, although the queue accepts up to 50 messages per call",io
+io_auth_token_per_request,io,subtle,"a new token is requested from the remote service before every single data request, although one token works for all of a user's requests",io
+io_backup_copy_with_verify,io,subtle,"every small file is copied with its own fsync and then immediately read back for comparison, so each file costs a disk flush and an extra pair of reads",io
+io_chunked_copy_fsync,io,subtle,files are copied in 4 KB pieces and forced to disk after every piece instead of after the whole file,io
+io_existence_then_get,io,obvious,"every id is first checked with a separate existence call and then fetched with a second call, doubling the round trips",io
+io_fanin_gather_sequential,io,subtle,the five shards are asked one after another for every query although the shard calls are independent,io
+io_notification_fanout,io,obvious,subscribers are contacted strictly one after another although the deliveries are independent,io
+io_outbox_double_fsync,io,subtle,"two log lines per message are each forced to disk with fsync, one before and one after the remote call, so most of the run is waiting on storage",io
+io_per_step_json_checkpoint,io,subtle,"the full balance table is written to a file and forced to disk at every step, although only the final state is read",io
+io_read_modify_write_config,io,subtle,"the settings file is read, changed, rewritten and forced to disk again for every single change instead of applying all changes first",io
+io_replica_writes_sequential,io,subtle,each record is written and forced to disk in the three replicas one after another although the replicas are independent,io
+io_sequential_manifest_lookup,io,subtle,"the manifest service is asked about one name per call, while it can answer a whole list of names in a single call",io
+io_snapshot_files_per_item,io,obvious,"each item's result file is flushed to disk with its own fsync, and the results are only read after all items are done",io
+io_unique_id_reservation,io,obvious,one remote call reserves a single id for each record although the service can reserve a block of ids in one call,io
+mem_axis_swap_copies,memory,subtle,"every axis swap is followed by a full contiguous copy of the 64 MB block, although the later steps could work on the permuted view",memory
+mem_column_subset_copies,memory,subtle,"each selection builds a new table with a copy of the chosen columns before summing, so the run is dominated by copying data",memory
+mem_counts_matrix_realloc,memory,obvious,a new 4000 by 4000 table of zeros (128 MB) is allocated and cleared for every batch instead of reusing one,memory
+mem_dense_adjacency,memory,subtle,"the links are stored in a dense node-by-node int64 table, so memory grows with nodes squared although there are only a few links per node",memory
+mem_flags_as_int64,memory,subtle,every yes/no check is stored as a full int64 array (8 bytes per flag) and all six stay alive until the end,memory
+mem_one_hot_dense,memory,subtle,"the labels are expanded into a dense table with one column per category, so the table is far larger than the data and every region slice copies part of it",memory
+mem_ragged_padding,memory,subtle,"all sequences are padded to the length of the longest one in a dense table, so the table is mostly padding",memory
+mem_reorder_table_by_key,memory,subtle,"the whole 100-column table is physically reordered for each key, although only a few values are read afterwards",memory
+mem_row_normalize_copies,memory,subtle,"each step of the standardisation creates a new full-size array (centred, scaled, shifted, clipped) instead of updating one array in place",memory
+mem_slice_copies_before_reduce,memory,subtle,"every window is copied out of the series before its maximum is taken, so the run moves far more data than it reads",memory
+mem_stack_frames_then_mean,memory,obvious,"all frames are kept in a list and then stacked into one big array, so memory use is two copies of every frame at once",memory
+mem_stage_arrays_kept,memory,obvious,"the output array of every stage is kept in a list for the whole run, although only the last one is ever read",memory
+mem_tile_broadcast,memory,subtle,"the weight vector is tiled into a table as large as the data before multiplying, so each pass builds and reads extra full-size arrays",memory
+mixed_address_lookup_then_cluster,mixed,subtle,"the coordinate lookups are made one at a time (waiting on latency), and the closest pair is then found by testing every pair of points (CPU)",mixed
+mixed_array_copy_then_wait,mixed,subtle,each batch copies several 30 MB arrays (memory traffic) and then waits for its remote acknowledgement before the next batch starts (waiting on latency),mixed
+mixed_array_save_each_pass,mixed,subtle,each pass allocates several 40 MB temporaries (memory traffic) and a 10 MB checkpoint is then saved and forced to disk with fsync (disk waits),mixed
+mixed_big_bytes_roundtrip_fsync,mixed,subtle,a 30 MB block is built and converted to bytes in memory every round (memory traffic) and written with fsync and read back in full (disk waits),mixed
+mixed_big_dict_then_lookups,mixed,subtle,"a dictionary of several hundred thousand records with string keys has a large footprint, and every lookup then runs a Python-level rule over the record (CPU)",mixed
+mixed_catalog_fetch_then_search,mixed,subtle,catalogue pages are fetched one at a time (waiting on latency) and every search scans the whole catalogue in a Python loop (CPU),mixed
+mixed_checksum_loop_then_sync,mixed,subtle,the checksum of every block is computed byte by byte in Python (CPU) and each block is then written and flushed with its own fsync (disk waits),mixed
+mixed_encode_then_fsync_each,mixed,subtle,every record is built with character-by-character formatting (CPU) and then flushed to disk with its own fsync (disk waits),mixed
+mixed_frames_stack_then_python_stats,mixed,subtle,all frames are kept and stacked into one big array (memory) and the spread is then computed value by value in Python over several rows (CPU),mixed
+mixed_orders_fetch_then_rank,mixed,subtle,one remote call per customer (waiting on latency) and a rank computed by comparing each customer with every other one (CPU),mixed
+mixed_poll_then_smooth,mixed,subtle,readings are polled one batch at a time (waiting on latency) and each moving average re-adds its whole window in a Python loop (CPU),mixed
+mixed_prices_fetch_then_best_trade,mixed,subtle,the series is downloaded in many small pieces one at a time (waiting on latency) and the best trade is found by testing every buy day against every later day (CPU),mixed
+mixed_remote_rows_then_aggregate,mixed,subtle,each store is queried in a separate remote call (waiting on latency) and totals are built by scanning all rows once per product (CPU),mixed
+mixed_report_rows_then_flush,mixed,subtle,rows are padded and joined with repeated string concatenation (CPU) and every page is flushed to disk with its own fsync (disk waits),mixed
+mixed_runs_to_disk_then_merge,mixed,subtle,every sorted run is written in pieces with an fsync after each piece (disk waits) and the merge repeatedly scans the heads of all runs in Python (CPU),mixed
+mixed_schedule_fetch_then_conflicts,mixed,subtle,windows are fetched one person at a time (waiting on latency) and conflicts are counted by comparing every pair of windows (CPU),mixed
+mixed_sort_chunk_then_spill,mixed,subtle,each chunk is sorted with a quadratic insertion sort in Python (CPU) and then written and flushed to disk with fsync before the next chunk starts (disk waits),mixed
+mixed_table_copies_then_row_loops,mixed,subtle,the table is copied in full for every day (memory traffic) and sampled rows are then processed value by value in Python (CPU),mixed
+mixed_tuples_sort_key_passes,mixed,subtle,a list of hundreds of thousands of Python tuples is held in memory (large footprint) and sorted three times with a Python key function (CPU),mixed
+mixed_words_fetch_then_count,mixed,subtle,snippets are fetched one at a time (waiting on latency) and every word is counted by scanning the full word list again (CPU),mixed
+bigapp_customer_sync,io,subtle,"profile and balance requests to the remote services are issued strictly one after another although they are independent, and every staged record is forced to disk with its own fsync before the next is written",io
+bigapp_document_search,mixed,subtle,"article metadata is fetched one document at a time (waiting on latency), and every query then scores every document by re-counting terms in its text instead of using the index (CPU)",mixed
+bigapp_frame_pipeline,memory,subtle,"the calibration builds several full-size float64 copies per frame, the batch is grown by repeated concatenation, and the gain map is tiled to full frame size before every multiply, so the run is dominated by allocating and copying large arrays",memory
+bigapp_log_analytics,cpu,subtle,"three of the many stages are quadratic: duplicate removal checks membership in a list, the top-pages ranking recounts every path for every distinct path, and the latency percentiles re-sort the whole window for each query",cpu
+bigapp_order_fulfilment,cpu,subtle,"the discount rule for every order line is found by scanning the whole rule list, the warehouse choice re-sorts and re-scans all warehouses for every line, and the audit compares every invoice with every other invoice",cpu
+bigapp_sensor_timeseries,memory,subtle,"every window is copied out of the series into a new array, the standardisation builds several full-size temporaries, the pairwise comparison materialises repeated copies of the whole matrix, and the feature table is grown by repeated concatenation",memory
+chatgpt_1_library_lending,cpu,subtle,"Loan enrichment searches the full catalog for each loan, and member summaries rescan all loans for every member.",cpu
+chatgpt_2_tile_processor,memory,subtle,Tile processing creates oversized intermediate arrays and repeatedly copies large raster buffers during normalization and mosaic construction.,memory
+chatgpt_3_payment_reconciliation,io,subtle,Independent transaction requests are processed sequentially and settlement records are durably written one small entry at a time.,io
+chatgpt_4_product_recommender,mixed,subtle,Product metadata requests are processed sequentially and recommendation ranking performs repeated expensive similarity calculations across product combinations.,mixed
