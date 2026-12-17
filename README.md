@@ -9,7 +9,6 @@ This repo lets you:
 - ask an LLM to speed up the programs with or without a bottleneck hint, and check whether the result is correct and faster,
 - add your own programs to the benchmark.
 
-
 ## Results at a glance
 
 - A random forest on nine runtime features classifies the bottleneck correctly for 124 of 132 programs (94%).
@@ -106,14 +105,27 @@ The experiment asks the model to rewrite each slow program under different hints
 C, D and E use the same sentence template, so only the label differs. Run it in steps:
 
 ```
-python llm/pilot.py --dry-run                       # writes every prompt to llm_runs/dryrun_prompts/, estimates tokens
-python llm/pilot.py --max-calls 12                  # a small first batch
-python llm/pilot.py                                 # the rest (resumable, stops at the daily limit)
-python llm/evaluate.py llm_runs/<run>.jsonl         # checks and times every patch (resumable, about 15 s per patch)
-python llm/analyze.py llm_runs/<run>_eval.csv       # success rates and bootstrap intervals
+python llm/pilot.py --results-dir . --dry-run          # writes every prompt to llm_runs/dryrun_prompts/, estimates tokens, no API calls
+python llm/pilot.py --results-dir . --max-calls 12     # a small first batch
+python llm/pilot.py --results-dir . --programs all     # the rest (resumable, stops at the daily limit)
+python llm/evaluate.py llm_runs/pilot.jsonl            # checks and times every patch (resumable, about 15 s per patch)
+python llm/analyze.py llm_runs/pilot_eval.csv          # success rates and bootstrap intervals
 ```
 
-Run `python llm/pilot.py --help` to see all options, including `--results-dir`. The scripts read `manifest.csv` and `profiles.csv` from a results folder. In this repo they are in the root, so pass `--results-dir .` if a script can't find them.
+`pilot.py` options:
+
+| Option | Meaning |
+|---|---|
+| `--results-dir` | Folder with `manifest.csv` and `profiles.csv`. The default is `results/`, so use `--results-dir .` in this repo |
+| `--programs` / `--programs-file` | Program names, `all`, or a text file with one name per line. The default is a 10-program pilot |
+| `--conditions` | Conditions to run. The default is `A B C D`. Use `--conditions A B C D E` for all five |
+| `--predicted` | JSON of predicted labels for condition E, for example `predicted_labels_random_forest.json` |
+| `--samples` | Samples per program and condition (default 3) |
+| `--out` | Output file (default `llm_runs/pilot.jsonl`) |
+| `--model`, `--temperature`, `--max-tokens` | Defaults: `openai/gpt-oss-120b`, 0.7, 2500 |
+| `--max-calls`, `--dry-run` | Stop after N new calls, or only write the prompts |
+
+Every call is appended to the output file as soon as it finishes. If you run the same command again, finished calls are skipped, so an interrupted run can be resumed.
 
 What `evaluate.py` checks:
 
